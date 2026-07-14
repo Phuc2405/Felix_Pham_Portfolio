@@ -1,0 +1,74 @@
+site_name: Felix Pham's Portfolio
+site_url: https://mydomain.org/mysite
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.instant.preview
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - toc.integrate
+    - toc.follow
+    - navigation.top
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.select
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+nav:
+  - Home: README.md
+  - Tags: tags.md
+  # - Code Docs:
+  #     - Code Doc 1: coding/my_first_java_file.md
+  # - Blog:
+  #     - Post 1: blog/index.md
+  - Portfolio:
+      - Overview: portfolio/README.md
+      - Software Tester Portfolio:
+          - Software Tester portfolio overview: portfolio/testing_portfolio/README.md
+          - UPH Transit: portfolio/testing_portfolio/transit.md
+
+      - IT Business Analyst Portfolio:
+          - ITBA portfolio overview: portfolio/ITBA_portfolio/README.md
+          - UPH Transit: portfolio/ITBA_portfolio/transit.md
+plugins:
+  - search
+  # - git-revision-date
+  - blog
+  - tags:
+      enabled: true
+      tags_slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+      tags_slugify_separator: _
+      tags_slugify_format: "{slug}"
+      tags_sort_by: !!python/name:material.plugins.tags.tag_name_casefold
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+extra_css:
+  - stylesheets/extra.css
+extra:
+  generator: false
