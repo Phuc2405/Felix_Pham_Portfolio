@@ -23,12 +23,13 @@ theme:
     - content.tabs.link
     - content.tooltips
   palette:
-    scheme: default
+    scheme: slate
     primary: custom
     accent: custom
 
 # Three tabs: About me · Skills · Projects. Each project page splits into role views
 # (Product, BA, UX, Dev, QA, Security); deep pages sit under the project.
+# Every project and role page reads in three levels: overview, how it works, detail.
 nav:
   - About me: index.md
   - Skills: skills.md
@@ -53,6 +54,7 @@ nav:
           - Engineering: projects/processville/engineering.md
           - Testing: projects/processville/testing.md
           - Security: projects/processville/security.md
+          - SEO: projects/processville/seo.md
       - Home-service marketplace:
           - projects/housing-service/index.md
           - Product: projects/housing-service/product.md
@@ -62,7 +64,7 @@ nav:
           - projects/haven/index.md
           - Business requirements: projects/haven/brd.md
       - Astrology trend radar: projects/astrology-trends/index.md
-      - Audio Summary: projects/live-summary/index.md
+      - Offline Study and Meeting Assistant: projects/live-summary/index.md
 
 not_in_nav: |
   tags.md
@@ -113,6 +115,9 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/portfolio.css
+
+extra_javascript:
+  - javascripts/portfolio.js
 
 extra:
   generator: false

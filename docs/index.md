@@ -35,7 +35,7 @@ I start from the business problem and work down to the test that proves it is so
 </div>
 
 <div class="aside" markdown>
-**On my personal projects.** I run them with a role-based AI workflow I set up myself. I decide the goals and requirements, have an assistant draft the work for each role, and then review, correct and sign off every piece. Each project page says what I decided.
+**On my personal projects.** I run them with a role-based AI workflow I designed and built myself. I wrote the rule book each role follows and the process every project goes through: what each role must deliver, how work is handed from one role to the next, and what is checked before anything is released. That keeps every project to the same standard. I decide the goals and requirements, have an assistant draft the work for each role, and then review, correct and sign off every piece. Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects).
 </div>
 
 ## Experience
