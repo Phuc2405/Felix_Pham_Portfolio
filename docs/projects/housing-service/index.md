@@ -6,10 +6,12 @@ hide:
 
 # Home-service marketplace
 
-<div class="pmeta"><span><b>Role</b> Product owner, BA</span><span><b>Status</b> Demo offline for now</span><span><b>Built with</b> React Native, TypeScript, Supabase</span></div>
+<div class="pmeta"><span><b>Role</b> Product owner, BA</span><span><b>Status</b> Live demo</span><span><b>Built with</b> React Native, TypeScript, Supabase</span></div>
 
 <p class="lede">A marketplace for home services in Vietnam. Customers book a repair or cleaning job, providers accept and do it, and both sides talk in the app.</p>
 
+
+<div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Good providers are found by word of mouth, and prices get renegotiated at the door.</div>
@@ -17,6 +19,8 @@ hide:
   <div><span class="label">The model</span>Cash first, like ride-hailing: the provider keeps a prepaid wallet and the fee is taken when the job is done.</div>
 </div>
 
+
+<figure class="shot shot--phone"><img src="../../images/projects/housing-service.jpg" alt="Customer home screen of the home-service app: verified providers nearby with ratings and hourly prices" loading="lazy"><figcaption>Customer view in the demo: providers near the customer, with ratings, skills and hourly price.</figcaption></figure>
 
 ## What's inside
 
