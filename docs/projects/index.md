@@ -33,7 +33,7 @@ One case study from work and the products I build on my own. Open a project to s
   </a>
 
   <a class="card" href="housing-service/">
-    <span class="label">Personal project</span>
+    <span class="label">Live demo</span>
     <span class="card__title">Home-service marketplace</span>
     <span class="card__text">Customers book a repair or cleaning job, providers accept it, and the app keeps the price and the money flow honest.</span>
     <span class="card__roles">Product · BA · Engineering</span>
