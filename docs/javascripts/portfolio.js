@@ -1,4 +1,4 @@
-/* Portfolio behaviour: the BPMN process diagrams running behind the page, cards that carry
+/* Portfolio behaviour: the network of neurons firing behind the page, cards that carry
    you into a page and back, cards that open into a sheet, folds that open in place.
    Works with Material's instant navigation (document$). No dependencies. */
 (function () {
@@ -12,73 +12,37 @@
   var EASE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
 
   /* ------------------------------------------------------------------
-     1. Background: BPMN process diagrams. Each band holds one process:
-        start event, tasks, exclusive gateways that split and join, an
-        end event, joined by sequence flows with arrowheads. Tokens run
-        the process and light each element they pass.
+     1. Background: a network of neurons. Each neuron is a small cell
+        body with a few short dendrites, joined to its nearest neighbours
+        by curved fibres. A neuron that fires sends a signal down some of
+        its fibres; a signal that arrives fires the next neuron, a little
+        weaker each time, so a burst spreads and dies out.
+        The pointer is part of it: neurons near it lean towards it and are
+        joined to it by a line, passing close to one fires it, pressing
+        fires every neuron in reach, and dragging pulls the net along.
+        Letting go lets it spring back.
      ------------------------------------------------------------------ */
-  var GRID = 48, INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
-  var TASK_W = 46, TASK_H = 28, EVENT_R = 8, GATE_R = 12;
+  var INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
+  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48;
   var canvas = document.createElement('canvas');
   canvas.id = 'bg-flow';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(canvas, document.body.firstChild);
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, procs = [], tokens = [], raf = 0, last = 0;
-  var pointer = { x: -9999, y: -9999 };
+  var W = 0, H = 0, cells = [], fibres = [], signals = [], raf = 0, last = 0, clock = 0, nextSpark = 1;
+  var pointer = { x: -9999, y: -9999, down: false, grab: 0 };
+  var pullOut = { x: 0, y: 0 };
 
   function rand(a, b) { return a + Math.random() * (b - a); }
-  function halfWidth(kind) { return kind === 'task' ? TASK_W / 2 : kind === 'gate' ? GATE_R : EVENT_R; }
 
-  function mkPath(pts) {
-    var L = [0];
-    for (var k = 1; k < pts.length; k++) {
-      L.push(L[k - 1] + Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]));
-    }
-    return { P: pts, L: L, len: L[L.length - 1] };
-  }
-
-  function makeProcess(y, band) {
-    var nodes = [], flows = [], main = [], alt = [], branched = false;
-    var STEP = W < 700 ? 92 : 124;
-    var x0 = Math.round(rand(26, 70)), endX = W - Math.round(rand(26, 70));
-    function node(kind, nx, ny) { var nd = { kind: kind, x: nx, y: ny, hot: 0 }; nodes.push(nd); return nd; }
-    function link(a, b) { flows.push([[a.x + halfWidth(a.kind), a.y], [b.x - halfWidth(b.kind), b.y]]); }
-    function both(p) { main.push(p); alt.push(p); }
-
-    var prev = node('start', x0, y), sinceGate = 0;
-    both([x0, y]);
-    for (;;) {
-      var room = endX - prev.x;
-      if (room < STEP * 1.7) break;
-      if (sinceGate >= 1 && room > STEP * 3.9 && Math.random() < 0.6) {
-        // exclusive gateway: one path goes straight on, the other drops or rises a row, then they join
-        var dir = Math.random() < 0.5 ? -1 : 1;
-        var drop = Math.min(GRID * 1.1, band * 0.3);
-        if (y - drop < 84) dir = 1;            // keep a branch clear of the page header
-        var by = y + dir * drop;
-        var g1 = node('gate', prev.x + STEP * 0.8, y);
-        var t1 = node('task', g1.x + STEP * 0.95, y);
-        var t2 = node('task', g1.x + STEP * 0.95, by);
-        var g2 = node('gate', t1.x + STEP * 0.95, y);
-        link(prev, g1); link(g1, t1); link(t1, g2);
-        flows.push([[g1.x, y + dir * GATE_R], [g1.x, by], [t2.x - TASK_W / 2, by]]);
-        flows.push([[t2.x + TASK_W / 2, by], [g2.x, by], [g2.x, y + dir * GATE_R]]);
-        main.push([g1.x, y], [t1.x, y], [g2.x, y]);
-        alt.push([g1.x, y], [g1.x, by], [g2.x, by], [g2.x, y]);
-        prev = g2; sinceGate = 0; branched = true;
-      } else {
-        var kind = sinceGate >= 1 && Math.random() < 0.14 ? 'mid' : 'task';
-        var t = node(kind, prev.x + STEP * (prev.kind === 'task' ? 1 : 0.86), y);
-        link(prev, t); both([t.x, y]);
-        prev = t; sinceGate++;
-      }
-    }
-    var end = node('end', prev.x + STEP * 0.86, y);
-    link(prev, end); both([end.x, y]);
-    var paths = [mkPath(main)];
-    if (branched) paths.push(mkPath(alt));
-    return { y: y, band: band, nodes: nodes, flows: flows, paths: paths };
+  // how far a point resting at (hx, hy) is drawn towards the pointer
+  function pull(hx, hy) {
+    var dx = pointer.x - hx, dy = pointer.y - hy;
+    var R = 210 + 90 * pointer.grab, d2 = dx * dx + dy * dy;
+    if (d2 >= R * R) { pullOut.x = 0; pullOut.y = 0; return 0; }
+    var w = 1 - Math.sqrt(d2) / R, k = (0.5 + 0.28 * pointer.grab) * w * w;
+    pullOut.x = dx * k; pullOut.y = dy * k;
+    return w;
   }
 
   function build() {
@@ -86,141 +50,200 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    procs = []; tokens = [];
-    var n = Math.max(2, Math.floor(H / 172));
-    var band = H / n;
-    for (var i = 0; i < n; i++) {
-      var p = makeProcess(Math.round(band * (i + 0.5)), band);
-      procs.push(p);
-      var count = Math.random() < 0.4 ? 2 : 1;
-      for (var t = 0; t < count; t++) {
-        var path = p.paths[Math.floor(Math.random() * p.paths.length)];
-        tokens.push({ proc: p, path: path, d: rand(0, path.len), v: rand(22, 42) });
+    cells = []; fibres = []; signals = [];
+
+    // one neuron per cell of a loose grid, so the net covers the page evenly without looking ruled
+    var want = Math.max(16, Math.min(90, Math.round(W * H / 24000)));
+    var size = Math.sqrt(W * H / want);
+    var cols = Math.max(2, Math.round(W / size)), rows = Math.max(2, Math.round(H / size));
+    var cw = W / cols, ch = H / rows;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var cell = {
+          hx: (c + 0.5) * cw + rand(-0.38, 0.38) * cw, hy: (r + 0.5) * ch + rand(-0.38, 0.38) * ch,
+          x: 0, y: 0, vx: 0, vy: 0, r: rand(2.4, 4.4), hot: 0, rest: 0, fibres: [], twigs: [],
+          ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6)
+        };
+        cell.x = cell.hx; cell.y = cell.hy;
+        for (var d = Math.floor(rand(2, 5)); d > 0; d--) cell.twigs.push({ a: rand(0, 6.28), l: rand(7, 15), k: rand(-0.6, 0.6) });
+        cells.push(cell);
+      }
+    }
+
+    // each neuron reaches for its two or three nearest neighbours
+    var seen = {};
+    for (var i = 0; i < cells.length; i++) {
+      var near = [];
+      for (var j = 0; j < cells.length; j++) {
+        if (j === i) continue;
+        var dx = cells[j].hx - cells[i].hx, dy = cells[j].hy - cells[i].hy;
+        near.push({ j: j, d: Math.sqrt(dx * dx + dy * dy) });
+      }
+      near.sort(function (p, q) { return p.d - q.d; });
+      var take = Math.random() < 0.55 ? 3 : 2;
+      for (var n = 0; n < take && n < near.length; n++) {
+        if (near[n].d > Math.max(cw, ch) * 2.1) break;
+        var key = Math.min(i, near[n].j) + '-' + Math.max(i, near[n].j);
+        if (seen[key]) continue;
+        seen[key] = true;
+        var fibre = { a: cells[i], b: cells[near[n].j], bend: rand(-0.22, 0.22) };
+        fibres.push(fibre); fibre.a.fibres.push(fibre); fibre.b.fibres.push(fibre);
+      }
+    }
+    for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
+  }
+
+  // the control point of a fibre's curve, from where its two ends are now
+  function knee(fb, out) {
+    var ax = fb.a.x, ay = fb.a.y, bx = fb.b.x, by = fb.b.y;
+    out.x = (ax + bx) / 2 - (by - ay) * fb.bend;
+    out.y = (ay + by) / 2 + (bx - ax) * fb.bend;
+  }
+  function along(fb, k, u, out) {
+    var m = 1 - u;
+    out.x = m * m * fb.a.x + 2 * m * u * k.x + u * u * fb.b.x;
+    out.y = m * m * fb.a.y + 2 * m * u * k.y + u * u * fb.b.y;
+  }
+
+  // a neuron fires: it lights, rests for a moment, and passes the signal on, weaker, down some of its other fibres
+  function fire(cell, energy, via) {
+    if (cell.rest > 0) return;
+    cell.hot = 1; cell.rest = 1.1;
+    for (var i = 0; i < cell.fibres.length; i++) {
+      var fb = cell.fibres[i];
+      if (fb === via || signals.length >= MAX_SIGNALS) continue;
+      if (Math.random() < Math.min(0.8, energy * 0.44)) {
+        var dx = fb.b.hx - fb.a.hx, dy = fb.b.hy - fb.a.hy;
+        signals.push({ fb: fb, from: cell, t: 0, v: rand(95, 150) / (Math.sqrt(dx * dx + dy * dy) || 1), energy: energy * 0.82 });
       }
     }
   }
 
-  function pointAt(route, d) {
-    var P = route.P, L = route.L;
-    if (d <= 0) return P[0];
-    for (var k = 1; k < P.length; k++) {
-      if (d <= L[k]) {
-        var f = (d - L[k - 1]) / ((L[k] - L[k - 1]) || 1);
-        return [P[k - 1][0] + (P[k][0] - P[k - 1][0]) * f, P[k - 1][1] + (P[k][1] - P[k - 1][1]) * f];
+  function step(dt) {
+    clock += dt;
+    pointer.grab += ((pointer.down ? 1 : 0) - pointer.grab) * Math.min(1, dt * 8);
+    var live = pointer.x > -999;
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      // a slow drift around the resting place, plus the pointer's pull, followed on a spring
+      var tx = c.hx + Math.sin(clock * c.f1 + c.ph) * 5, ty = c.hy + Math.cos(clock * c.f2 + c.ph) * 5;
+      if (live) { pull(c.hx, c.hy); tx += pullOut.x; ty += pullOut.y; }
+      c.vx += ((tx - c.x) * SPRING - c.vx * DAMP) * dt;
+      c.vy += ((ty - c.y) * SPRING - c.vy * DAMP) * dt;
+      c.x += c.vx * dt; c.y += c.vy * dt;
+      c.hot = Math.max(0, c.hot - dt * 1.3);
+      c.rest = Math.max(0, c.rest - dt);
+      if (live && c.rest <= 0) {                 // passing close to a neuron fires it
+        var dx = c.x - pointer.x, dy = c.y - pointer.y;
+        if (dx * dx + dy * dy < 46 * 46) fire(c, 1, null);
       }
     }
-    return P[P.length - 1];
-  }
-
-  function roundedRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function drawNode(nd, stroke) {
-    var x = nd.x, y = nd.y;
-    ctx.fillStyle = PAPER;
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1;
-    if (nd.kind === 'task') {
-      roundedRect(x - TASK_W / 2, y - TASK_H / 2, TASK_W, TASK_H, 6);
-      ctx.fill(); ctx.stroke();
-    } else if (nd.kind === 'gate') {
-      ctx.beginPath();
-      ctx.moveTo(x, y - GATE_R); ctx.lineTo(x + GATE_R, y); ctx.lineTo(x, y + GATE_R); ctx.lineTo(x - GATE_R, y);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.beginPath();                      // the X of an exclusive gateway
-      ctx.moveTo(x - 3.5, y - 3.5); ctx.lineTo(x + 3.5, y + 3.5);
-      ctx.moveTo(x + 3.5, y - 3.5); ctx.lineTo(x - 3.5, y + 3.5);
-      ctx.stroke();
-    } else {
-      if (nd.kind === 'end') ctx.lineWidth = 2.6;   // an end event has a thick ring
-      ctx.beginPath(); ctx.arc(x, y, EVENT_R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      if (nd.kind === 'mid') {                      // an intermediate event has a double ring
-        ctx.beginPath(); ctx.arc(x, y, EVENT_R - 3, 0, Math.PI * 2); ctx.stroke();
+    for (var s = signals.length - 1; s >= 0; s--) {
+      var sg = signals[s];
+      sg.t += sg.v * dt;
+      if (sg.t >= 1) {
+        signals.splice(s, 1);
+        fire(sg.from === sg.fb.a ? sg.fb.b : sg.fb.a, sg.energy, sg.fb);
       }
-      ctx.lineWidth = 1;
+    }
+    nextSpark -= dt;
+    if (nextSpark <= 0 && cells.length) {         // the net is never quite silent
+      nextSpark = rand(1.1, 2.4);
+      fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
     }
   }
+
+  var K = { x: 0, y: 0 }, P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
 
   function draw(dt) {
     ctx.clearRect(0, 0, W, H);
+    if (dt > 0) step(dt);
+    var live = dt > 0 && pointer.x > -999;
+    var i, c;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 1;
 
-    // dot grid of a modelling canvas, drifting a little with the scroll
-    var oy = -((window.scrollY || 0) * 0.12) % GRID;
-    ctx.fillStyle = 'rgba(' + INK + ',0.10)';
-    for (var gx = GRID; gx < W; gx += GRID) {
-      for (var gy = oy; gy < H + GRID; gy += GRID) ctx.fillRect(gx - 0.5, gy - 0.5, 1.2, 1.2);
+    // fibres
+    ctx.strokeStyle = 'rgba(' + INK + ',0.13)';
+    ctx.beginPath();
+    for (i = 0; i < fibres.length; i++) {
+      var fb = fibres[i];
+      knee(fb, K);
+      ctx.moveTo(fb.a.x, fb.a.y);
+      ctx.quadraticCurveTo(K.x, K.y, fb.b.x, fb.b.y);
     }
+    ctx.stroke();
 
-    ctx.lineJoin = 'round';
-    for (var i = 0; i < procs.length; i++) {
-      var p = procs[i];
-
-      // the pool around the process, with its header strip on the left
-      var top = p.y - p.band * 0.43, ph = p.band * 0.86;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(' + INK + ',0.07)';
-      ctx.strokeRect(8.5, Math.round(top) + 0.5, W - 17, Math.round(ph));
-      ctx.beginPath(); ctx.moveTo(26.5, top); ctx.lineTo(26.5, top + ph); ctx.stroke();
-
-      // sequence flows, each ending in an arrowhead
-      for (var f = 0; f < p.flows.length; f++) {
-        var pts = p.flows[f];
-        ctx.strokeStyle = 'rgba(' + INK + ',0.17)';
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (var k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
-        ctx.stroke();
-        var a = pts[pts.length - 2], b = pts[pts.length - 1];
-        var ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-        ctx.fillStyle = 'rgba(' + INK + ',0.34)';
-        ctx.beginPath();
-        ctx.moveTo(b[0], b[1]);
-        ctx.lineTo(b[0] - 6 * Math.cos(ang - 0.42), b[1] - 6 * Math.sin(ang - 0.42));
-        ctx.lineTo(b[0] - 6 * Math.cos(ang + 0.42), b[1] - 6 * Math.sin(ang + 0.42));
-        ctx.closePath(); ctx.fill();
+    // dendrites: a few short curved twigs on every cell body
+    ctx.strokeStyle = 'rgba(' + INK + ',0.16)';
+    ctx.beginPath();
+    for (i = 0; i < cells.length; i++) {
+      c = cells[i];
+      for (var t = 0; t < c.twigs.length; t++) {
+        var tw = c.twigs[t], ex = c.x + Math.cos(tw.a) * tw.l, ey = c.y + Math.sin(tw.a) * tw.l;
+        ctx.moveTo(c.x, c.y);
+        ctx.quadraticCurveTo(c.x + Math.cos(tw.a + tw.k) * tw.l * 0.6, c.y + Math.sin(tw.a + tw.k) * tw.l * 0.6, ex, ey);
       }
+    }
+    ctx.stroke();
 
-      for (var j = 0; j < p.nodes.length; j++) {
-        var nd = p.nodes[j];
-        nd.hot = Math.max(0, nd.hot - dt * 0.8);
-        var dx = nd.x - pointer.x, dy = nd.y - pointer.y;
-        var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 180);
-        drawNode(nd, nd.hot > 0.02
-          ? 'rgba(' + BRASS + ',' + Math.min(1, 0.35 + nd.hot * 0.65) + ')'
-          : 'rgba(' + INK + ',' + (0.30 + near * 0.45) + ')');
+    // lines from the pointer to the neurons in reach
+    var linked = false;
+    if (live) {
+      var reach = 190 + 80 * pointer.grab;
+      for (i = 0; i < cells.length; i++) {
+        c = cells[i];
+        var cd = Math.sqrt((c.x - pointer.x) * (c.x - pointer.x) + (c.y - pointer.y) * (c.y - pointer.y));
+        if (cd >= reach) continue;
+        linked = true;
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.34 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.06) + ')';
+        ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(c.x, c.y); ctx.stroke();
       }
     }
 
-    // tokens with a short tail; at a gateway a token takes one of the two paths
-    for (var t = 0; t < tokens.length; t++) {
-      var tk = tokens[t];
-      tk.d += tk.v * dt;
-      if (tk.d > tk.path.len + 60) {
-        tk.path = tk.proc.paths[Math.floor(Math.random() * tk.proc.paths.length)];
-        tk.d = -rand(30, 220);
-      }
-      if (tk.d < 0 || tk.d > tk.path.len) continue;
-      var pos = pointAt(tk.path, tk.d), nodes = tk.proc.nodes;
-      for (var m = 0; m < nodes.length; m++) {
-        if (Math.abs(nodes[m].x - pos[0]) < 6 && Math.abs(nodes[m].y - pos[1]) < 6) nodes[m].hot = 1;
-      }
-      var TAIL = 60, STEPS = 10, prev = pointAt(tk.path, tk.d - TAIL);
-      ctx.lineWidth = 1.2;
+    // signals: a bright head with a fading tail, running along the fibre's curve
+    ctx.lineWidth = 1.4;
+    for (i = 0; i < signals.length; i++) {
+      var sg = signals[i], back = sg.from === sg.fb.b, TAIL = 0.22, STEPS = 7;
+      knee(sg.fb, K);
+      var u0 = Math.max(0, sg.t - TAIL);
+      along(sg.fb, K, back ? 1 - u0 : u0, P1);
       for (var q = 1; q <= STEPS; q++) {
-        var pt = pointAt(tk.path, tk.d - TAIL + (TAIL * q) / STEPS);
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (0.55 * q / STEPS) + ')';
-        ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
-        prev = pt;
+        var u = u0 + (sg.t - u0) * q / STEPS;
+        along(sg.fb, K, back ? 1 - u : u, P2);
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (0.75 * q / STEPS) + ')';
+        ctx.beginPath(); ctx.moveTo(P1.x, P1.y); ctx.lineTo(P2.x, P2.y); ctx.stroke();
+        P1.x = P2.x; P1.y = P2.y;
       }
       ctx.fillStyle = 'rgba(' + BRASS + ',0.95)';
-      ctx.beginPath(); ctx.arc(pos[0], pos[1], 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(P2.x, P2.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.lineWidth = 1;
+
+    // cell bodies; one that has just fired fills with brass and sends out a ring
+    for (i = 0; i < cells.length; i++) {
+      c = cells[i];
+      var dx = c.x - pointer.x, dy = c.y - pointer.y;
+      var near = live ? Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 190) : 0;
+      ctx.fillStyle = PAPER;
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+      if (c.hot > 0.02) {
+        ctx.fillStyle = 'rgba(' + BRASS + ',' + Math.min(1, c.hot) + ')';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (c.hot * 0.5) + ')';
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + (1 - c.hot) * 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      }
+      ctx.strokeStyle = near > 0.05 || c.hot > 0.02
+        ? 'rgba(' + BRASS + ',' + Math.min(1, 0.35 + near * 0.5 + c.hot * 0.5) + ')'
+        : 'rgba(' + INK + ',0.36)';
+      ctx.stroke();
+    }
+
+    if (linked) {                                  // the pointer becomes a neuron of its own
+      ctx.strokeStyle = 'rgba(' + BRASS + ',0.8)';
+      ctx.fillStyle = PAPER;
+      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 3 + 2 * pointer.grab, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
   }
 
@@ -236,13 +259,32 @@
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
+  function away() { pointer.x = -9999; pointer.y = -9999; pointer.down = false; }
+  // pressing fires every neuron in reach at once
+  function burst() {
+    for (var i = 0; i < cells.length; i++) {
+      var dx = cells[i].x - pointer.x, dy = cells[i].y - pointer.y;
+      if (dx * dx + dy * dy < 150 * 150) { cells[i].rest = 0; fire(cells[i], 1.2, null); }
+    }
+  }
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { build(); start(); }, 160);
   });
   window.addEventListener('pointermove', function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-  window.addEventListener('scroll', function () { if (reduce.matches) draw(0); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    pointer.down = true; pointer.x = e.clientX; pointer.y = e.clientY;
+    if (!reduce.matches) burst();
+  }, { passive: true });
+  window.addEventListener('pointerup', function (e) {
+    pointer.down = false;
+    if (e.pointerType !== 'mouse') away();         // a finger that lifts leaves nothing behind
+  }, { passive: true });
+  window.addEventListener('pointercancel', away, { passive: true });
+  window.addEventListener('blur', away);
+  document.documentElement.addEventListener('mouseleave', away);
   document.addEventListener('visibilitychange', start);
   if (reduce.addEventListener) reduce.addEventListener('change', start);
   build(); start();
