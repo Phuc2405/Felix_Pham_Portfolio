@@ -1,10 +1,10 @@
 ---
-title: Testing · Ngũ Thuật learning app
+title: Testing · Ngũ Thuật
 hide:
   - toc
 ---
 
-<p class="crumb"><a href="../">Ngũ Thuật learning app</a></p>
+<p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
 # Testing
 
@@ -21,4 +21,4 @@ The last round passed with no defects. The three early failures were mistakes in
 - Source check: 825 of 825 quotes found in the book
 
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../ai/">AI</a><a href="../security/">Security</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../security/">Security and privacy</a></div>

@@ -1,10 +1,10 @@
 ---
-title: Product · Ngũ Thuật learning app
+title: Product · Ngũ Thuật
 hide:
   - toc
 ---
 
-<p class="crumb"><a href="../">Ngũ Thuật learning app</a></p>
+<p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
 # Product
 
@@ -21,4 +21,4 @@ I cut each learning screen to one main action and one order: summary, then the b
 - Weekly one-page status
 
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../ai/">AI</a><a href="../testing/">Testing</a><a href="../security/">Security</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../security/">Security and privacy</a></div>
