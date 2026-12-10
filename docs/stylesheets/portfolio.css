@@ -92,6 +92,18 @@
 .md-tabs__link { font-size: 0.78rem; font-weight: 500; opacity: 0.65; }
 .md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { opacity: 1; color: var(--ink); }
 .md-tabs__item--active .md-tabs__link { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.55rem; text-decoration-thickness: 2px; }
+/* The header always shows the site name; the page's own title is not repeated beside the tabs. */
+.md-header__title .md-header__topic:first-child { opacity: 1 !important; transform: none !important; pointer-events: auto !important; transition: none; }
+.md-header__title .md-header__topic + .md-header__topic { display: none; }
+/* Wide screens: the three tabs sit in the header row, next to the name, not on a row of their own. */
+@media screen and (min-width: 76.25em) {
+  .md-header .md-tabs { position: absolute; top: 0; left: 0; right: 0; height: 2.4rem; background: transparent; border-bottom: 0; overflow: visible; pointer-events: none; }
+  .md-header .md-tabs .md-grid { height: 100%; }
+  .md-header .md-tabs__list { height: 100%; width: max-content; margin: 0 0 0 8.2rem; align-items: center; overflow: visible; contain: none; pointer-events: auto; }
+  .md-header .md-tabs__item { height: auto; }
+  .md-header .md-tabs__link { margin-top: 0; }
+  .md-tabs__item--active .md-tabs__link { text-underline-offset: 0.5rem; }
+}
 .md-search__form { background: var(--panel); border: 1px solid var(--line); }
 .md-search__form:hover { background: var(--panel-2); }
 .md-footer { border-top: 1px solid var(--line); }
