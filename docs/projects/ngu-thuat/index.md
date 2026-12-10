@@ -27,7 +27,7 @@ hide:
   <div class="card card--plain"><span class="card__title">Zi Wei chart</span><span class="card__text">Enter a birth date and time and get the twelve-palace chart, read from the classic method.</span></div>
   <div class="card card--plain"><span class="card__title">Six Lines hexagram</span><span class="card__text">Cast a hexagram and see its lines and their relations laid out the traditional way.</span></div>
   <div class="card card--plain"><span class="card__title">Learn the Mountain art</span><span class="card__text">Picture lessons on Daoist classics and health cultivation, step by step, each with its source.</span></div>
-  <div class="card card--plain"><span class="card__title">My notebook</span><span class="card__text">Save charts and hexagrams to an account and open them again on any device.</span></div>
+  <div class="card card--plain"><span class="card__title">My notebook</span><span class="card__text">Save charts and hexagrams to an account, open them on any device, and delete the account with all its data.</span></div>
   <div class="card card--plain"><span class="card__title">Made to be read</span><span class="card__text">Vietnamese and English, larger or smaller text, several paper themes, and a short guided tour.</span></div>
 </div>
 
