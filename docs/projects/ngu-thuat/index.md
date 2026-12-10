@@ -23,7 +23,7 @@ hide:
 ## What's inside
 
 <div class="cards cards--inside">
-  <div class="card card--plain"><span class="card__title">Lunar calendar</span><span class="card__text">Solar and lunar dates side by side, solar terms, auspicious hours, and good and bad days by day or by month.</span></div>
+  <div class="card card--plain"><span class="card__title">Lunar calendar</span><span class="card__text">Solar and lunar dates side by side, when the next solar term begins, upcoming new and full moon days, and good and bad days.</span></div>
   <div class="card card--plain"><span class="card__title">Zi Wei chart</span><span class="card__text">Enter a birth date and time and get the twelve-palace chart, read from the classic method.</span></div>
   <div class="card card--plain"><span class="card__title">Six Lines hexagram</span><span class="card__text">Cast a hexagram and see its lines and their relations laid out the traditional way.</span></div>
   <div class="card card--plain"><span class="card__title">Learn the Mountain art</span><span class="card__text">Picture lessons on Daoist classics and health cultivation, step by step, each with its source.</span></div>
