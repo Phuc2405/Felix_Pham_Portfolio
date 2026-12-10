@@ -1,61 +1,80 @@
-site_name: Felix Pham's Portfolio
-site_url: https://mydomain.org/mysite
+site_name: Felix Pham
+site_description: Business Analyst & QA portfolio of Felix (Nguyen Thien Phuc) Pham — requirements, process models, test design and the products behind them.
+site_url: https://phuc2405.github.io/Felix_Pham_Portfolio/
+copyright: © 2026 Felix Pham · Built with MkDocs Material
+
 theme:
   name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
   features:
     - navigation.instant
-    - navigation.instant.prefetch
     - navigation.instant.progress
-    - navigation.instant.preview
     - navigation.tracking
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
-    - navigation.path
-    - toc.integrate
+    - navigation.indexes
     - toc.follow
-    - navigation.top
-    - navigation.expand
     - search.suggest
     - search.highlight
-    - search.share
-    - content.code.copy
-    - content.code.select
+    - content.tabs.link
+    - content.tooltips
   palette:
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-night
-        name: Switch to light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to dark mode
-nav:
-  - Home: README.md
-  - Tags: tags.md
-  # - Code Docs:
-  #     - Code Doc 1: coding/my_first_java_file.md
-  # - Blog:
-  #     - Post 1: blog/index.md
-  - Portfolio:
-      - Overview: portfolio/README.md
-      - Software Tester Portfolio:
-          - Software Tester portfolio overview: portfolio/testing_portfolio/README.md
-          - UPH Transit: portfolio/testing_portfolio/transit.md
+    scheme: default
+    primary: custom
+    accent: custom
 
-      - IT Business Analyst Portfolio:
-          - ITBA portfolio overview: portfolio/ITBA_portfolio/README.md
-          - UPH Transit: portfolio/ITBA_portfolio/transit.md
+# Three tabs: About me · Skills · Projects. Each project page splits into role views
+# (Product, BA, UX, Dev, QA, Security); deep pages sit under the project.
+nav:
+  - About me: index.md
+  - Skills: skills.md
+  - Projects:
+      - projects/index.md
+      - UPH Transit Payments:
+          - projects/uph-transit/index.md
+          - Business analysis: projects/uph-transit/ba.md
+          - Testing: projects/uph-transit/qa.md
+      - Ngũ Thuật learning app:
+          - projects/ngu-thuat/index.md
+          - Product: projects/ngu-thuat/product.md
+          - Business analysis: projects/ngu-thuat/business-analysis.md
+          - UX design: projects/ngu-thuat/ux.md
+          - Engineering: projects/ngu-thuat/engineering.md
+          - AI: projects/ngu-thuat/ai.md
+          - Testing: projects/ngu-thuat/testing.md
+          - Security: projects/ngu-thuat/security.md
+      - Processville:
+          - projects/processville/index.md
+          - Product: projects/processville/product.md
+          - Business analysis: projects/processville/business-analysis.md
+          - Engineering: projects/processville/engineering.md
+          - Testing: projects/processville/testing.md
+          - Security: projects/processville/security.md
+      - Home-service marketplace:
+          - projects/housing-service/index.md
+          - Product: projects/housing-service/product.md
+          - Business analysis: projects/housing-service/business-analysis.md
+          - Engineering: projects/housing-service/engineering.md
+      - Haven:
+          - projects/haven/index.md
+          - Business requirements: projects/haven/brd.md
+      - Astrology trend radar: projects/astrology-trends/index.md
+      - Live meeting summary: projects/live-summary/index.md
+
+not_in_nav: |
+  tags.md
+  coding/*
+  blog/*
+
 plugins:
   - search
-  # - git-revision-date
+  - bpmn-js
   - blog
   - tags:
-      enabled: true
       tags_slugify: !!python/object/apply:pymdownx.slugs.slugify
         kwds:
           case: lower
@@ -64,11 +83,37 @@ plugins:
       tags_sort_by: !!python/name:material.plugins.tags.tag_name_casefold
 
 markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/portfolio.css
+
 extra:
   generator: false

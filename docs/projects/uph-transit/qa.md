@@ -760,7 +760,7 @@ The 7 requirements above map to **40 test cases**. Every non-happy-path branch (
 
 <div id="tc-mpgs-003"> <code>TC-MPGS-003</code> - First Tap Failed: Issuer returns Soft Decline (within retry limit)</div>
 
-**Precondition:** First Tap decline reason should be configured to return <acard href="#decline_first_tap">Soft Decline</a>. The card either has no outstanding debt, or has outstanding debt from a prior First Tap Soft Decline with at least one retry attempt remaining.
+**Precondition:** First Tap decline reason should be configured to return <a href="#decline_first_tap">Soft Decline</a>. The card either has no outstanding debt, or has outstanding debt from a prior First Tap Soft Decline with at least one retry attempt remaining.
 
 <table>
   <thead>
@@ -1979,6 +1979,7 @@ The **40 testcases cover** 95% of normal testcase operation. The remaining testc
 <a class="qa-download" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>&#8681; Download Test Case Pack (.xlsx)</a>
 
 The workbook mirrors this page exactly: **Requirements**, **RTM**, **Test Cases** (one row per case, ready to paste into a test management tool) and **Gap Analysis** tabs.
-<div class="back_RTM">
-<a href="../" class="button_index"> ⬅ Back</a>
-</div>
+
+---
+
+[Back to UPH Transit overview](index.md)
