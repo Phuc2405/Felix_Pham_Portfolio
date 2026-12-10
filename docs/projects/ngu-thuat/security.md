@@ -1,24 +1,24 @@
 ---
-title: Security · Ngũ Thuật learning app
+title: Security and privacy · Ngũ Thuật
 hide:
   - toc
 ---
 
-<p class="crumb"><a href="../">Ngũ Thuật learning app</a></p>
+<p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
-# Security
+# Security and privacy
 
-<p class="lede">What could go wrong with an app that has an AI assistant inside?</p>
+<p class="lede">The app stores birth dates. What does that require before strangers sign up?</p>
 
-Twenty automated attack tests confirm no other machine or web page can reach it.
+On the security side, a stranger who is not logged in cannot read any table (8 of 8 checked against the live site), and the site sends strict content and transport security headers.
 
-The open risk is prompt injection: a document could tell the assistant to send notes elsewhere, so the next step is to limit which sites it may open.
+On the legal side, a memo against Vietnam's 2025 personal data law listed what was missing. The live site now has a privacy notice, terms of use, an unticked consent box at sign-up, an age limit, and fonts served from the site itself so visitors' addresses are not sent to a third party.
 
 ## What I produced
 
 - Scope and security report
-- 20 automated attack tests
-- Legal memo on personal data before opening the web version
+- Automated access tests against the live database
+- Legal memo with each gap, its risk and the cheapest fix
+- Privacy notice and terms of use, in Vietnamese and English
 
-
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../ai/">AI</a><a href="../testing/">Testing</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a></div>

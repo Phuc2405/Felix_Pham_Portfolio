@@ -1,10 +1,10 @@
 ---
-title: UX design · Ngũ Thuật learning app
+title: UX design · Ngũ Thuật
 hide:
   - toc
 ---
 
-<p class="crumb"><a href="../">Ngũ Thuật learning app</a></p>
+<p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
 # UX design
 
@@ -21,4 +21,4 @@ All colour pairs pass contrast checks.
 - Heuristic review report
 
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">Engineering</a><a href="../ai/">AI</a><a href="../testing/">Testing</a><a href="../security/">Security</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../security/">Security and privacy</a></div>

@@ -38,15 +38,14 @@ nav:
           - projects/uph-transit/index.md
           - Business analysis: projects/uph-transit/ba.md
           - Testing: projects/uph-transit/qa.md
-      - Ngũ Thuật learning app:
+      - Ngũ Thuật:
           - projects/ngu-thuat/index.md
           - Product: projects/ngu-thuat/product.md
           - Business analysis: projects/ngu-thuat/business-analysis.md
           - UX design: projects/ngu-thuat/ux.md
           - Engineering: projects/ngu-thuat/engineering.md
-          - AI: projects/ngu-thuat/ai.md
           - Testing: projects/ngu-thuat/testing.md
-          - Security: projects/ngu-thuat/security.md
+          - Security and privacy: projects/ngu-thuat/security.md
       - Processville:
           - projects/processville/index.md
           - Product: projects/processville/product.md
@@ -63,7 +62,7 @@ nav:
           - projects/haven/index.md
           - Business requirements: projects/haven/brd.md
       - Astrology trend radar: projects/astrology-trends/index.md
-      - Live meeting summary: projects/live-summary/index.md
+      - Audio Summary: projects/live-summary/index.md
 
 not_in_nav: |
   tags.md

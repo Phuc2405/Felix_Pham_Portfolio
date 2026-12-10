@@ -19,10 +19,10 @@ One case study from work and the products I build on my own. Open a project to s
   </a>
 
   <a class="card" href="ngu-thuat/">
-    <span class="label">Personal project</span>
-    <span class="card__title">Ngũ Thuật learning app</span>
-    <span class="card__text">A study app that teaches classical Eastern texts step by step, with every quote traced back to its line in the book.</span>
-    <span class="card__roles">Product · BA · UX · Engineering · AI · Testing · Security</span>
+    <span class="label">Live</span>
+    <span class="card__title">Ngũ Thuật</span>
+    <span class="card__text">Lunar calendar, Zi Wei charts, hexagrams and a picture-first course in the classics, all worked out in the browser.</span>
+    <span class="card__roles">Product · BA · UX · Engineering · Testing · Security</span>
   </a>
 
   <a class="card" href="processville/">
@@ -55,8 +55,8 @@ One case study from work and the products I build on my own. Open a project to s
 
   <a class="card" href="live-summary/">
     <span class="label">Coming soon</span>
-    <span class="card__title">Live meeting summary</span>
-    <span class="card__text">Transcribes a meeting as it happens and keeps short notes, all on a laptop with nothing sent to the cloud.</span>
+    <span class="card__title">Audio Summary</span>
+    <span class="card__text">Transcribes and summarises meetings, lectures and books, all on a laptop with nothing sent to the cloud.</span>
     <span class="card__roles">Engineering · AI</span>
   </a>
 
