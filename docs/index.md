@@ -43,7 +43,7 @@ I start from the business problem and work down to the test that proves it is so
 <div class="timeline">
   <div class="tl-item">
     <div class="tl-date">Apr 2024 – Mar 2025</div>
-    <div><div class="tl-title">IT Business Analyst <span class="tl-org">· ALTTEKGLOBAL</span></div>
+    <div><div class="tl-title">IT Business Analyst <span class="tl-org">· Payments technology company</span></div>
     <p>Requirement analysis, API testing and documentation for the Ho Chi Minh City transit Unified Payment Hub and EMV 3DS 2.0 compliance.</p></div>
   </div>
   <div class="tl-item">
