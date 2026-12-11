@@ -116,7 +116,7 @@ What I can do, and where you can see me doing it. Each link opens the matching v
   <div class="skill">
     <div><div class="skill__name">Card payments</div><div class="skill__level">Working knowledge</div></div>
     <div class="skill__body">
-      <p>Card payment flows on Mastercard Gateway, EMV 3DS 2.0, and fare recovery when a card is declined after the ride.</p>
+      <p>Card payment flows through a payment gateway, EMV 3DS 2.0, and fare recovery when a card is declined after the ride.</p>
       <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/uph-transit/">UPH Transit</a><a href="../projects/processville/">Processville</a></div>
     </div>
   </div>

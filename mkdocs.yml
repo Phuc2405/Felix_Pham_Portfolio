@@ -39,6 +39,7 @@ nav:
           - projects/uph-transit/index.md
           - Business analysis: projects/uph-transit/ba.md
           - Testing: projects/uph-transit/qa.md
+          - Engineering: projects/uph-transit/engineering.md
       - Ngũ Thuật:
           - projects/ngu-thuat/index.md
           - Product: projects/ngu-thuat/product.md
