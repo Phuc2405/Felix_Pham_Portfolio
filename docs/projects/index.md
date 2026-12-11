@@ -19,7 +19,7 @@ One case study from work, the products I build on my own, and one requirements s
     <span class="label">Work case study</span>
     <span class="card__title">UPH Transit Payments</span>
     <span class="card__text">Tap-on, tap-off bank card payments for city transit, and how to recover a fare when the card is declined after the ride.</span>
-    <span class="card__roles">Business analysis · Testing</span>
+    <span class="card__roles">Business analysis · Testing · Engineering</span>
   </a>
 
 </div>
