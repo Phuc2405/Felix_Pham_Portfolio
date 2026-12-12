@@ -515,6 +515,14 @@
 .md-typeset .wide p { margin: 0; }
 .md-typeset .wide img.flow { max-width: none; margin: 0; }
 
+/* a set of diagrams shown at once: each card shows the top of its drawing and opens it in the lightbox */
+.cards.cards--diagrams { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin: 0.6rem 0 1.4rem; }
+.md-typeset .cards--diagrams .card { padding: 0.7rem 0.7rem 0.85rem; }
+.md-typeset .cards--diagrams .card img {
+  display: block; width: 100%; height: 9.5rem; object-fit: cover; object-position: top center;
+  border: 1px solid var(--line); border-radius: 4px; background: #f5f6f8; margin-bottom: 0.3rem;
+}
+
 /* numbered outcomes inside a table cell */
 .md-typeset td ol.outcomes { margin: 0 0 0 1.1rem; padding: 0; }
 .md-typeset td ol.outcomes li { margin: 0 0 0.3rem; padding-left: 0.1rem; }
