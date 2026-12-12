@@ -113,7 +113,7 @@ The learning tab opened with 132 things to press. The plan brings that under 40 
 | OPP-04 | Long left panel → collapse the secondary sections | Should | Shipped |
 | OPP-05 | Phone: squeezed text, long banner → fix the layout, one-line banner | Must | Ready |
 | OPP-06 | No numbers → an event plan | Should | Dropped: page views only, no events |
-| OPP-07 | A computer with no email app cannot send feedback → show the address with a copy button | Must | Ready, waits on the owner |
+| OPP-07 | A computer with no email app cannot send feedback → show the address with a copy button | Must | Agreed 13 Dec 2026, being built |
 | OPP-08 | Changing device loses progress → export and import a file, no server | Won't now | When three people ask |
 
 </details>

@@ -116,7 +116,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | REQ-ACC1 | No account: progress, records and settings stay in the browser on this device; nothing is sent to a server; every feature works without signing in | Must |
 | REQ-ACC2 | The first start after 10 Dec 2026 removes the old sign-in keys and the old scoreboard copy, and keeps progress. Clearing the site's data removes everything; "Start over" clears the days run, the ledger and progress | Must |
 | REQ-ACC3 | Retired 10 Dec 2026: nicknames, as there is no public scoreboard | Won't |
-| REQ-FB1 | Feedback opens the user's own email app with the message written; the user attaches any screenshot; Processville sends and stores nothing | Should |
+| REQ-FB1 | Feedback opens the user's own email app with the message written, and always shows the address with Copy buttons; the user attaches any screenshot; Processville sends and stores nothing | Should |
 | REQ-LG1 | Privacy and terms pages are public, linked from the app, and say that no personal data is collected | Must |
 | REQ-LG2 | Processville collects, stores and transfers no personal data to any server, so no cross-border transfer arises under Luật 91/2025/QH15 and Decree 356/2025 | Must |
 | REQ-MOB1 | Phone held upright: the process is read in a sheet under the map with three stops; the top bar stays on one row | Must |
@@ -152,7 +152,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | UC-01 Learn a process step by step | Overview with the map dimmed; choose a role and its desk lights; each step lights its route; value and risk; watch it run with the postings | Back returns one stage. Switching process restarts at the overview. On a phone the panel is a three-stop sheet |
 | UC-02 Work a shift at a desk | A case appears; decide; see the consequence, posting and accuracy; next case; at the end, your record is saved on the device if it is better | A sudden question covers the desk with a countdown. A trial run saves no record |
 | UC-03 Keep progress on the device | On start, remove the old account keys; read progress, settings and records; save each change at once | Nothing saved yet: start from the beginning. Storage blocked: works for this visit only |
-| UC-04 Send feedback by email | Choose the kind, write, add up to 3 screenshots; the user's email app opens with the message; the user attaches and sends | Too long or a wrong image: refused with the reason. No email app on the computer: no fallback yet (Q-08) |
+| UC-04 Send feedback by email | Choose the kind, write, add up to 3 screenshots; the user's email app opens with the message; the user attaches and sends | Typing or pasting past 5,000 characters: the box stops at 5,000, with no warning. Wrong image: refused with the reason. No email app on the computer: Copy address and Copy message, then send from webmail |
 
 </details>
 
@@ -165,15 +165,15 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | BR-02 | Every finished transaction posts balanced double entries. A rejected one, or a customer who gave up waiting (code 68), posts nothing | A 100 dollar withdrawal: debit customer deposits 100, credit teller cash 100 |
 | BR-03 | Retired 10 Dec 2026: nickname length and characters | — |
 | BR-04 | A record is saved only when it beats the old one: fewer days to director is better; for the other tables, higher is better. Trial runs save nothing | Record 12 days; a new career reaches director in 15: the record stays 12 |
-| BR-05 | Customers are let in until 16:45; at 17:00 the doors close and anyone still waiting leaves. A day replays exactly from its seed | A customer arriving at 16:50 is turned away |
+| BR-05 | Customers are let in before 16:45; at 17:00 the branch closes; anyone who already holds a ticket is served until 17:15. A day replays exactly from its seed | A customer arriving at 16:45 is turned away; one who took a ticket at 16:40 and is still waiting at 17:15 is asked to come back |
 | BR-06 | A sudden question has a time limit; the day's clock does not stop; running out of time counts as a wrong answer | — |
 | BR-07 | No account and no personal data on any server; clearing the site's data removes everything; under 13 with a parent or guardian | — |
-| BR-08 | Feedback: message up to 5,000 characters; up to 3 JPG or PNG images of 5 MB each; nothing is uploaded | A fourth image is refused, with the reason |
+| BR-08 | Feedback: message up to 5,000 characters; up to 3 JPG or PNG images of 5 MB (5,242,880 bytes) each; nothing is uploaded | An image of exactly 5,242,880 bytes is accepted; one byte more is refused, with the reason |
 
 </details>
 
 <details class="fold" markdown>
-<summary>Change log and open questions <span class="fold__n">5 changes, 3 questions</span></summary>
+<summary>Change log and open questions <span class="fold__n">9 changes, 3 questions</span></summary>
 
 | ID | Date | Change and reason |
 |---|---|---|
@@ -182,12 +182,16 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | CH-03 | 27 Nov 2026 | The top bar keeps search, library, feedback and sound: the owner uses them often |
 | CH-04 | 29 Nov 2026 | Sudden question with a countdown, phone sheet, map zoom with the step: the phone and game round |
 | CH-05 | 10 Dec 2026 | No account, database, scoreboard, admin or feedback form. A foreign server counts as a cross-border transfer under Luật 91/2025/QH15. Released 12 Dec 2026 |
+| CH-06 | 1 Dec 2026, recorded 13 Dec | Expert mode walks the same stages as a newcomer, with an extra "expert detail" stage before "watch it run" |
+| CH-07 | 13 Dec 2026 | Three rules made measurable without changing their meaning: 5 MB in bytes, "no desk hidden" as a measure, the 3D triangle budget as numbers. Raised by QA while writing test cases |
+| CH-08 | 13 Dec 2026 | Two rules rewritten to match the app, approved by the owner: the bank's three times (let in before 16:45, closes 17:00, served until 17:15), and the message box simply stops at 5,000 characters |
+| CH-09 | 13 Dec 2026 | Feedback always shows the address with Copy address and Copy message, so a computer with no email app can still send by hand. Agreed by the owner (Q-08) |
 
 | ID | Question for the owner |
 |---|---|
+| Q-03 | Should "Later" on the welcome box really close it, with the tour only after a mode is chosen? |
+| Q-04 | The "Learn" tab and the "Academy" button sound alike: rename one? |
 | Q-06 | When a sudden question runs out of time: count it wrong, skip it, or a different penalty? |
-| Q-07 | Is a way to move progress to another device needed: export and import one file, with no server? |
-| Q-08 | On a computer with no email app, should feedback show the address with a copy button? |
 
 </details>
 
