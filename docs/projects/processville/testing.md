@@ -22,8 +22,8 @@ Each test case starts from a requirement, goes through a technique chosen for wh
 <div class="facts">
   <div class="fact"><div class="fact__num">28</div><div class="fact__label">live requirements, each traced to its test cases</div></div>
   <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
-  <div class="fact"><div class="fact__num">46</div><div class="fact__label">test cases, each naming the technique it comes from</div></div>
-  <div class="fact"><div class="fact__num">7</div><div class="fact__label">gaps found while writing them, each with an action</div></div>
+  <div class="fact"><div class="fact__num">50</div><div class="fact__label">test cases, each naming the technique it comes from</div></div>
+  <div class="fact"><div class="fact__num">8</div><div class="fact__label">gaps found while writing them; 6 now settled</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -43,7 +43,7 @@ Each test case starts from a requirement, goes through a technique chosen for wh
 | Technique | What it means | Where I used it here |
 |---|---|---|
 | Equivalence partitioning (EP) | Split the inputs into groups the app treats the same way; one value stands for its whole group | Feedback images: JPG or PNG accepted, anything else refused. Screens: one phone, one tablet, one laptop width |
-| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more. The bank's last entry: 16:44, 16:45, 16:46 |
+| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more. The bank's last entry: 16:44, 16:45, 16:46; closing: 17:00, 17:14, 17:15 |
 | Decision table | List every combination of conditions and the outcome each one must give | A file that breaks two rules at once: which reason the user sees. A record: which board, better or worse, normal play or practice |
 | State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | A customer from arrival to posted or gone; a rejected payment must never be posted |
 
@@ -125,23 +125,24 @@ How the tests are designed, how they trace back, and the state model they walk. 
     </div>
 
 <details class="fold" markdown>
-<summary>Gaps found while writing the test cases <span class="fold__n">7 gaps</span></summary>
+<summary>Gaps found while writing the test cases <span class="fold__n">8 gaps</span></summary>
 
-| Gap | Risk if left | Action |
+| Gap | Risk if left | How it was settled |
 |---|---|---|
-| The form stops typing at 5,000 characters without saying so, while the requirement says it warns | A learner who pastes a long text loses its end without knowing | BA decides: change the criterion, or add a counter |
-| "5 MB" is not stated in bytes | A file one computer calls under 5 MB is refused | State the limit in bytes in the rule |
-| Is a customer arriving at exactly 16:45 let in? | Two readers expect two answers | BA fixes the edge; TC-SIM-05 tests 16:44, 16:45, 16:46 |
-| Closing time: 17:00 in the rule, 17:15 in the app's report | The lesson and the simulation teach two times | BA aligns the rule and the app |
-| A sudden question with no answer is still being clarified | TC-GM-03's expected result can change | Close the open question, then confirm the case |
-| "No desk hidden" has no measure | Two testers judge the same view differently | A measurable rule, so TC-LP-04 can be automated |
-| The 3D triangle budget has no number | No test case can check it from outside | BA states it, or leaves it to the developer's checks |
+| The form stops typing at 5,000 characters without saying so, while the requirement says it warns | A learner who pastes a long text loses its end without knowing | The owner kept the app: the box simply stops, no warning; the criterion was rewritten (CH-08) |
+| "5 MB" is not stated in bytes | A file one computer calls under 5 MB is refused | The rule now says 5,242,880 bytes (CH-07) |
+| Is a customer arriving at exactly 16:45 let in? | Two readers expect two answers | Let in before 16:45 only; TC-SIM-05 tests 16:44, 16:45, 16:46 (CH-08) |
+| Closing time: 17:00 in the rule, 17:15 in the app's report | The lesson and the simulation teach two times | Both are right: the branch closes at 17:00 and ticket holders are served until 17:15; the rule now says so, and TC-SIM-12 tests both edges (CH-08) |
+| A sudden question with no answer is still being clarified | TC-GM-03's expected result can change | Still open with the owner (Q-06); the case waits for the answer |
+| "No desk hidden" has no measure | Two testers judge the same view differently | Each desk's box must sit inside the visible map, measured once the card has opened (CH-07), so TC-LP-04 can be automated |
+| The 3D triangle budget has no number | No test case can check it from outside | The rule now gives the numbers (CH-07). They are counted per 3D model, so the developer's unit checks cover them, not a test from the screen |
+| What "Copy message" copies: the message alone, or the whole prepared email | A hand-sent email may lose the type or the screenshot list | Still open: the feature is being built; TC-PRV-14 expects the whole prepared text |
 
 </details>
 
 ## Download
 
-The test case pack has the requirements and rules, the RTM, all 46 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list. The diagrams come as PNG pictures anyone can open.
+The test case pack has the requirements and rules, the RTM, all 50 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list. The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn" href="../../../downloads/Processville-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

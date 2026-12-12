@@ -118,7 +118,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 <details class="fold" markdown>
 <summary>Assumptions and limits <span class="fold__n">what it cannot do</span></summary>
 
-**Assumed.** A day runs from opening to 17:00, with the last customer let in at 16:45. Rules, fees and limits are simplified for teaching; they are not one bank's real figures.
+**Assumed.** Customers are let in before 16:45, the branch closes at 17:00, and anyone with a ticket is served until 17:15. Rules, fees and limits are simplified for teaching; they are not one bank's real figures.
 
 **Limits.** Progress stays on one device: clearing the browser's data or changing device starts again. Nothing tells me when the app fails on a learner's machine, because reporting errors would mean sending data out. Page views are counted; what learners do inside the app is not.
 
