@@ -1,12 +1,12 @@
 ---
-title: Engineering · UPH Transit Payments
+title: System development · UPH Transit Payments
 tags:
     - Unified Payment Hub
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
 
-# Engineering
+# System development
 
 <p class="lede">Does the case study hold up when it has to run?</p>
 
@@ -18,12 +18,12 @@ tags:
 
 After the engagement I turned the public case study into a working simulation. Pick one of 25 scenarios, choose the code the bank answers with, and watch each message move between the six parties, step by step. You can also ride freely with a test card, or send 32 deliberately wrong API calls. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
 
-The same 40 test cases from the [test page](qa.md) run against it, along with tests for the gaps that page lists and complete rides from start to finish. Building it surfaced two rules the case study had not settled, and I decided both.
+It is built straight from the [business analysis](ba.md): the seven requirements, the six processes and the state diagrams on the [QA page](qa.md). Building it surfaced two rules the case study had not settled; the worked example below shows one.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">40 / 40</div><div class="fact__label">case-study test cases pass on the simulation</div></div>
-  <div class="fact"><div class="fact__num">68 / 68</div><div class="fact__label">cases, gaps and full rides, runnable on the page itself</div></div>
-  <div class="fact"><div class="fact__num">204 / 204</div><div class="fact__label">click-through checks in a real browser, phone and desktop</div></div>
+  <div class="fact"><div class="fact__num">25</div><div class="fact__label">scenarios to play, each with the bank code you choose</div></div>
+  <div class="fact"><div class="fact__num">7</div><div class="fact__label">API operations, behind one table of allowed state moves</div></div>
+  <div class="fact"><div class="fact__num">2</div><div class="fact__label">languages, English and Vietnamese, from one text file</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">network requests: the page is not allowed to make any</div></div>
 </div>
 
@@ -36,7 +36,7 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
   <div><span class="chain__n">2</span><strong>Transition table</strong>Every legal move between states. Anything else throws an error.</div>
   <div><span class="chain__n">3</span><strong>Engine</strong>All the rules in one file: codes, Soft and Hard, fares, limits, the simulated parties.</div>
   <div><span class="chain__n">4</span><strong>Scene</strong>Draws the engine's trace. It holds no rule of its own.</div>
-  <div class="chain--end"><span class="chain__n">5</span><strong>Tests</strong>One test list, run by the page and by the command line.</div>
+  <div class="chain--end"><span class="chain__n">5</span><strong>Checks</strong>One list of automated checks, shared by the page and the command line.</div>
 </div>
 
 ### One worked example: a card that cannot be collected
@@ -44,10 +44,10 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 | Step | What it looks like |
 |---|---|
 | Requirement | `REQ-TRN-03` Debt Recovery, and the case study's rule that a code outside the FRR list is a dead end |
-| Question it raised | Dead end for whom? If the rider wants to pay, can they? The case study did not say |
-| Decision | Dead end for automatic collection only. The rider can always pay by cash, card or online, and paying lifts the block |
+| Gap in the case study | Dead end for whom? If the rider wants to pay, can they? The case study did not say |
+| Rule built in | Dead end for automatic collection only. The rider can always pay by cash, card or online, and paying lifts the block |
 | In the transition table | Three new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
-| Tests | Three full rides, JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
+| Full rides that cover it | JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
 
 <p class="level"><b>Level 3</b> Detail</p>
@@ -158,9 +158,7 @@ Click a diagram to open it over the page, then zoom and drag. These diagrams are
 </details>
 
 <details class="fold" markdown>
-<summary>What I decided, and what a simulation cannot prove <span class="fold__n">decisions, limits</span></summary>
-
-**Decided by me.** Build only from the public case study pages. A flat 2D scene, not 3D. English and Vietnamese. A successful First Ride Risk keeps the card blocked until the rider pays. The rider can always pay a debt. An AI assistant drafted the code to these rules; I set them and checked the result.
+<summary>Assumptions, and what a simulation cannot prove <span class="fold__n">assumptions, limits</span></summary>
 
 **Assumed where the case study is silent**, among others: three Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
 
@@ -168,21 +166,10 @@ Click a diagram to open it over the page, then zoom and drag. These diagrams are
 
 </details>
 
-<details class="fold" markdown>
-<summary>Checks run <span class="fold__n">3 suites</span></summary>
-
-| Suite | Where | Result |
-|---|---|---|
-| Unit and rule tests: the 40 cases, 11 gaps, 17 full rides, every scenario and bank code, every wrong API call, both languages | Command line | <span class="st st--ok">111 of 111 pass</span> |
-| Click-through of the real page, English at 1280 px and Vietnamese at 390 px: all 25 scenarios and 32 wrong API calls, text contrast and size, and that nothing on the page moves while the diagram plays | Headless browser | <span class="st st--ok">204 of 204 pass</span> |
-| The live site: security headers present, only the page files served, no console errors | Production | <span class="st st--ok">Pass</span> |
-
-</details>
-
 ## Download
 
-Every case, gap and full ride with its expected and actual result.
+Every diagram on this page, as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Simulation-Test-Results.xlsx" download>Download the simulation test results (.xlsx)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../ba/">Business analysis</a><a href="../qa/">Testing</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../ba/">Business analysis</a><a href="../qa/">Quality assurance (QA)</a></div>
