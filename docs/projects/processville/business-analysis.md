@@ -62,11 +62,27 @@ Out of scope: whether each lesson is correct banking, which is checked separatel
 
 ## The detail
 
-### Use cases
+### Diagrams
 
-What a learner and a player can do. The green cases changed on 10 Dec 2026, when the account was removed. Click the diagram to open it over the page, then zoom and drag.
+Pick one. Click a diagram to open it over the page, then zoom and drag.
 
-[![Use cases: learn a process, take the Academy, work a shift, see your records, keep progress on the device, send feedback by email](../../images/processville-use-case.svg){ .flow loading=lazy }](../../images/processville-use-case.svg "Open full size")
+=== "Use cases"
+
+    **Shows:** what a learner and a player can do. The green cases changed on 10 Dec 2026, when the account was removed.
+
+    [![Use cases: learn a process, take the Academy, work a shift, see your records, keep progress on the device, send feedback by email](../../images/processville-use-case.svg){ .flow loading=lazy }](../../images/processville-use-case.svg "Open full size")
+
+=== "Learning a process"
+
+    **When:** a learner clicks a process on the map. **Ends:** the process runs and its postings show; switching process starts again at the overview.
+
+    [![Process flow: overview, who takes part, step by step, value and risk, optional expert detail, then watch it run](../../images/processville-flowchart.svg){ .flow loading=lazy }](../../images/processville-flowchart.svg "Open full size")
+
+=== "Story map"
+
+    **Shows:** the user stories by activity: what was there before, what is newly done, and what waits for a decision.
+
+    [![Story map: five activities, the stories under each, and the items waiting for a decision](../../images/processville-story-map.svg){ .flow loading=lazy }](../../images/processville-story-map.svg "Open full size")
 
 <details class="fold" markdown>
 <summary>Requirements: Learn and Experience <span class="fold__n">16 rows</span></summary>
@@ -174,5 +190,11 @@ What a learner and a player can do. The green cases changed on 10 Dec 2026, when
 | Q-08 | On a computer with no email app, should feedback show the address with a copy button? |
 
 </details>
+
+## Download
+
+The requirements pack has the stakeholders, all 30 requirements with their acceptance criteria, the business rules with examples, the use cases, the user stories and a glossary. The diagrams come as PNG pictures anyone can open.
+
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-BA-Pack.xlsx" download>Download the requirements pack (.xlsx)</a><a class="btn" href="../../../downloads/Processville-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
