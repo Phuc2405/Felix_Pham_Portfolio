@@ -61,11 +61,21 @@ The app already had thousands of unit tests. My job was to find what they did no
 
 ## The detail
 
-### Traceability
+### Diagrams
 
-Each requirement, its story, and the test cases with their latest result. Red dashes are links with no result yet. Click the diagram to open it over the page, then zoom and drag.
+Pick one. Click a diagram to open it over the page, then zoom and drag.
 
-[![Traceability: requirements to user stories to test cases, coloured by result](../../images/processville-traceability.svg){ .flow loading=lazy }](../../images/processville-traceability.svg "Open full size")
+=== "Traceability"
+
+    **Shows:** each requirement, its story, and the test cases with their latest result. Red dashes are links with no result yet.
+
+    [![Traceability: requirements to user stories to test cases, coloured by result](../../images/processville-traceability.svg){ .flow loading=lazy }](../../images/processville-traceability.svg "Open full size")
+
+=== "Payment states"
+
+    **When:** a customer walks into the simulated bank. **Ends:** posted and reconciled at night, or nothing posted.
+
+    [![Payment states: arrives, queues, at the desk, then approved and posted, rejected, or walks out](../../images/processville-payment-lifecycle.svg){ .flow loading=lazy }](../../images/processville-payment-lifecycle.svg "Open full size")
 
 <details class="fold" markdown>
 <summary>Test cases <span class="fold__n">40 cases</span></summary>

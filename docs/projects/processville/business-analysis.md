@@ -62,27 +62,11 @@ Out of scope: whether each lesson is correct banking, which is checked separatel
 
 ## The detail
 
-### Diagrams
+### Use cases
 
-Pick one. Click a diagram to open it over the page, then zoom and drag.
+What a learner and a player can do. The green cases changed on 10 Dec 2026, when the account was removed. Click the diagram to open it over the page, then zoom and drag.
 
-=== "Payment lifecycle"
-
-    **When:** a customer walks into the simulated bank. **Ends:** posted and reconciled at night, or nothing posted.
-
-    [![Payment lifecycle: arrives, queues, at the desk, then approved and posted, rejected, or walks out](../../images/processville-payment-lifecycle.svg){ .flow loading=lazy }](../../images/processville-payment-lifecycle.svg "Open full size")
-
-=== "Use cases"
-
-    **Shows:** what a learner and a player can do. The green cases changed on 10 Dec 2026, when the account was removed.
-
-    [![Use cases: learn a process, take the Academy, work a shift, see your records, keep progress on the device, send feedback by email](../../images/processville-use-case.svg){ .flow loading=lazy }](../../images/processville-use-case.svg "Open full size")
-
-=== "Data on the device"
-
-    **Shows:** every key the app keeps in the browser, and the old account keys it removes on every start.
-
-    [![Data on the device: learning keys, game keys, interface keys, and old keys removed on start](../../images/processville-local-data.svg){ .flow loading=lazy }](../../images/processville-local-data.svg "Open full size")
+[![Use cases: learn a process, take the Academy, work a shift, see your records, keep progress on the device, send feedback by email](../../images/processville-use-case.svg){ .flow loading=lazy }](../../images/processville-use-case.svg "Open full size")
 
 <details class="fold" markdown>
 <summary>Requirements: Learn and Experience <span class="fold__n">16 rows</span></summary>
