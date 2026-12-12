@@ -22,7 +22,7 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 
 <div class="facts">
   <div class="fact"><div class="fact__num">40 / 40</div><div class="fact__label">case-study test cases pass on the simulation</div></div>
-  <div class="fact"><div class="fact__num">67 / 67</div><div class="fact__label">cases, gaps and full rides, runnable on the page itself</div></div>
+  <div class="fact"><div class="fact__num">68 / 68</div><div class="fact__label">cases, gaps and full rides, runnable on the page itself</div></div>
   <div class="fact"><div class="fact__num">204 / 204</div><div class="fact__label">click-through checks in a real browser, phone and desktop</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">network requests: the page is not allowed to make any</div></div>
 </div>
@@ -53,6 +53,80 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
+
+### How it is built, and the data
+
+Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+
+=== "Architecture"
+
+    **Shows:** what runs where. Everything runs in the browser; the hosting only serves the files and adds the security headers.
+
+    <div class="wide" markdown>
+
+    [![Architecture: one static page in the browser, the engine shared by the page, the in-page tests and the command line, and static hosting that adds the security headers](../../images/uph-transit-eng-architecture.svg){ .flow loading=lazy }](../../images/uph-transit-eng-architecture.svg "Open full size")
+
+    </div>
+
+=== "Deployment"
+
+    **Shows:** the files the hosting serves, and what the browser keeps. No server, no database, no network calls after the page loads.
+
+    <div class="wide" markdown>
+
+    [![Deployment: the hosting serves static files (index.html, app.css, seven JavaScript files) to the visitor's browser, where everything runs; localStorage keeps only the language, test runs and a trip log; no server, no database, no network calls after load](../../images/uph-transit-eng-deployment.svg){ .flow loading=lazy }](../../images/uph-transit-eng-deployment.svg "Open full size")
+
+    </div>
+
+=== "Engine parts"
+
+    **Shows:** the parts inside the engine. Every call goes through one front door to seven API handlers, which change the state, read the rule tables and ask a simulated gateway and bank.
+
+    <div class="wide" markdown>
+
+    [![Component diagram of engine.js: app.js, scenarios.js and testcases.js call the public API; gate device and back office go through the API front door to seven API handlers, which write the in-memory state, read the rules tables and ask a mock gateway and bank](../../images/uph-transit-eng-components.svg){ .flow loading=lazy }](../../images/uph-transit-eng-components.svg "Open full size")
+
+    </div>
+
+=== "One tap in"
+
+    **When:** a rider taps a test card at the gate. **Ends:** the gate opens or stays closed, and the page shows each step.
+
+    <div class="wide" markdown>
+
+    [![Sequence of one Tap in: page to engine, deny-list check, First Tap, mock gateway and bank answer with the card's code, state updated, result and trace back to the page, status saved to localStorage, gate open or closed](../../images/uph-transit-eng-sequence-tap.svg){ .flow loading=lazy }](../../images/uph-transit-eng-sequence-tap.svg "Open full size")
+
+    </div>
+
+=== "State kept"
+
+    **Shows:** what the simulator really keeps, in memory: no database. It builds on the payment hub's data model in the next tab.
+
+    <div class="wide" markdown>
+
+    [![Data model of the simulator's in-memory state (no database): card, transaction, debt, payment attempt, state change, trip, journal entry and First Ride Risk claim, plus the three keys kept in this browser's localStorage](../../images/uph-transit-eng-state-model.svg){ .flow loading=lazy }](../../images/uph-transit-eng-state-model.svg "Open full size")
+
+    </div>
+
+=== "Data kept"
+
+    **Shows:** the business data the payment hub keeps and how it links. A logical model from the API fields, not a database design.
+
+    <div class="wide" markdown>
+
+    [![Logical data model: card, merchant, transaction, aggregation cycle, trip, debt, payment attempt and First Ride Risk claim](../../images/uph-transit-er-model.svg){ .flow loading=lazy }](../../images/uph-transit-er-model.svg "Open full size")
+
+    </div>
+
+=== "Card data"
+
+    **Shows:** where card and fare data go, and what each party may keep.
+
+    <div class="wide" markdown>
+
+    [![Data flow: full card data passes through the hub to the gateway and is not kept; the deny list holds hashes only](../../images/uph-transit-data-flow.svg){ .flow loading=lazy }](../../images/uph-transit-data-flow.svg "Open full size")
+
+    </div>
 
 <details class="fold" markdown>
 <summary>Where each requirement lives <span class="fold__n">7 rows</span></summary>
@@ -99,7 +173,7 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 
 | Suite | Where | Result |
 |---|---|---|
-| Unit and rule tests: the 40 cases, 10 gaps, 17 full rides, every scenario and bank code, every wrong API call, both languages | Command line | <span class="st st--ok">108 of 108 pass</span> |
+| Unit and rule tests: the 40 cases, 11 gaps, 17 full rides, every scenario and bank code, every wrong API call, both languages | Command line | <span class="st st--ok">111 of 111 pass</span> |
 | Click-through of the real page, English at 1280 px and Vietnamese at 390 px: all 25 scenarios and 32 wrong API calls, text contrast and size, and that nothing on the page moves while the diagram plays | Headless browser | <span class="st st--ok">204 of 204 pass</span> |
 | The live site: security headers present, only the page files served, no console errors | Production | <span class="st st--ok">Pass</span> |
 
