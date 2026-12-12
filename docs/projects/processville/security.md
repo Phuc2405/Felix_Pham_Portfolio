@@ -1,146 +1,129 @@
 ---
 title: Security · Processville
+tags:
+  - Processville
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
 
 # Security
 
-<p class="lede">Can a stranger read the data? Since 12 Dec 2026 there is none to read.</p>
-
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-checked"><b>Level 2</b><strong>How I checked</strong>Scope, entry points, threat model</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Checks, findings, threats</a>
-</div>
+<p class="lede">What can a stranger reach, now that no data is held?</p>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
 
-**Update, 12 Dec 2026.** The account, the database, the online scoreboard and the feedback form are gone. The page now connects to nothing but its own site, and nothing personal leaves the device, so most of the surface below no longer exists. What follows is the check of 1 Dec 2026, kept as the record of how the earlier version was tested.
+I checked the live site twice. On 1 Dec 2026 it still had accounts: a visitor who was not signed in could read none of the eight tables, and there were no secrets in the code. On 12 Dec 2026 the account, database and feedback form were gone, and the page may now connect to its own site only.
 
-I checked the live site: someone not logged in can read none of the eight tables, there are no secret keys in the code or its history, and the libraries have no known vulnerabilities.
-
-What is left is account hygiene, such as two-factor login. The report's overall status was light yellow: the code and the database are solid; the remaining risk sits with the accounts behind them.
+The app itself is in good shape. The one medium risk left sits outside it: the old database project still runs, holds the old users' data and still accepts sign-ups. Deleting it is the owner's job, and it is first on the owner's list.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to since 12 Dec 2026: its own site</div></div>
-  <div class="fact"><div class="fact__num">8 / 8</div><div class="fact__label">tables refused to a visitor who is not signed in (1 Dec 2026)</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">secrets in the repository history or in the 40 shipped script files</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">known vulnerabilities in the libraries</div></div>
-  <div class="fact"><div class="fact__num">9 · 8</div><div class="fact__label">threats modelled, entry points mapped</div></div>
+  <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to: its own site</div></div>
+  <div class="fact"><div class="fact__num">19 · 0</div><div class="fact__label">checks passed and failed on the live site, 12 Dec 2026</div></div>
+  <div class="fact"><div class="fact__num">0</div><div class="fact__label">secrets in the repository history or the 56 shipped script files</div></div>
+  <div class="fact"><div class="fact__num">9 · 15</div><div class="fact__label">findings logged, threats modelled</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
 
 ## How I checked
 
-<div class="cols2">
-  <div><span class="label">In scope</span><p>The live site, read-only. The repository, read-only. The hosting and repository settings, read through their APIs. Anonymous reads of the database, one row per table and only counting.</p></div>
-  <div><span class="label">Out of scope</span><p>Writing to the real database. Sending a real feedback form. The provider dashboards, which only the owner opens. Any flooding.</p><p>No real account was used.</p></div>
-</div>
-
-Target: OWASP ASVS level 1, and level 2 for accounts and personal data.
-
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Map the entry points</strong>Eight ways in, from the public pages to the provider dashboards.</div>
-  <div><span class="chain__n">2</span><strong>Model the threats</strong>Nine, by the STRIDE categories, each with likelihood and impact.</div>
-  <div><span class="chain__n">3</span><strong>Run the exposure check</strong>Secrets, database, headers, repository.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Keep the attacks</strong>The anonymous-read test stays in the project and runs again after each change.</div>
+  <div><span class="chain__n">1</span><strong>Scope</strong>The live site and the repository, read only. No writes to the old database, no flooding.</div>
+  <div><span class="chain__n">2</span><strong>Entry points</strong>Every way in, from the public pages to the owner's dashboards.</div>
+  <div><span class="chain__n">3</span><strong>Threats</strong>By the STRIDE categories, each with likelihood and impact.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Exposure check</strong>Secrets, headers, shipped code, repository, rerun after each release.</div>
 </div>
 
-### Entry points
+Target: OWASP ASVS 5.0 level 1, since the app no longer holds personal data.
 
-As mapped on 1 Dec 2026. AS-02 to AS-06 were removed with the account on 10 Dec 2026.
+### The words I use
 
-| ID | Entry point | Who can reach it | Protection | Tested |
-|---|---|---|---|---|
-| AS-01 | The public pages | Everyone | Content policy, transport security, no framing | Yes |
-| AS-02 | Sign-in by email or Google | Everyone | Proof key for code exchange; a list of allowed return addresses | Partly: settings are the owner's to confirm |
-| AS-03 | Tables for profile, progress and records | A signed-in user, own rows only | Row-level security | Yes: anonymous reads return nothing |
-| AS-04 | Database functions: submit a record, scoreboard, delete account, admin | Depends on the function | Each checks its caller; rate limits | By an attack script run against the database |
-| AS-05 | Upload of a feedback screenshot | Everyone, insert only | Random file name, size and type limits, hourly limit | Yes: cannot be listed |
-| AS-06 | Third-party feedback form | Everyone | Hidden trap field, hourly limit per browser | No: it would send real mail |
-| AS-07 | Repository and its automation | The owner | Private; pinned actions; declared permissions | Yes |
-| AS-08 | Hosting and database dashboards | The owner | Two-factor sign-in | For the owner to tick |
+| Term | Meaning |
+|---|---|
+| Trust boundary | A line data crosses between parties who trust each other differently, such as the user's device and the host |
+| Entry point | Anything a stranger can send input to: a page, a URL parameter, stored data, a script |
+| Finding | Something wrong or missing, with a severity, a fix and an owner |
+| Accepted risk | A finding the owner decided to live with, with the reason written down |
 
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
 
-<details class="fold" markdown>
-<summary>Exposure check on the live site <span class="fold__n">1 Dec 2026</span></summary>
+### Trust boundaries
 
-28 passed, 1 failed, 13 are for the owner to tick.
+Where the data is, and what crosses each line. Click the diagram to open it over the page, then zoom and drag.
+
+[![Trust boundaries: the user's device holds the data; Vercel holds no user data; the old database and the owner's mailbox are outside the app](../../images/processville-trust-boundary.svg){ .flow loading=lazy }](../../images/processville-trust-boundary.svg "Open full size")
+
+<details class="fold" markdown>
+<summary>Findings <span class="fold__n">9 rows</span></summary>
+
+| ID | Finding | Severity | Outcome |
+|---|---|---|---|
+| SEC-01 | The release branch cannot be locked on the free plan for a private repository | Medium | Accepted: private repository and two-factor sign-in |
+| SEC-02 | Sign-in settings were looser than they should be | Medium | Closed: tightened, then sign-in removed |
+| SEC-03 | Four local values flagged for rotation | Info | Closed: none is a secret |
+| SEC-04 | Rate limits not confirmed per visitor | Low | Closed after checking |
+| SEC-05 | No static code scan in the automated checks | Low | Open: add a free scanner |
+| SEC-06 | The style policy is looser than the script policy | Info | Accepted: low risk |
+| SEC-07 | The old database project still runs, keeps old user data and accepts sign-ups | Medium | Open: the owner deletes it, or turns sign-up off first |
+| SEC-08 | Page-view counting is the only flow that leaves the device | Info | Accepted: path only, no cookies, stated on the privacy page |
+| SEC-09 | Leftover URL rules from the old sign-in, and a test switch that also works on the live site | Info | Open: engineering removes them |
+
+</details>
+
+<details class="fold" markdown>
+<summary>Threat model <span class="fold__n">15 threats</span></summary>
+
+| ID | Threat | Risk · status |
+|---|---|---|
+| TM-01 | Take over the repository or hosting account and push code to the live site | Medium · accepted |
+| TM-02 to 05 | Sign-in, other people's progress, fake scores, burning the free quota | Removed with the account |
+| TM-06 | A foreign script runs in the page | Low · mitigated: strict script policy |
+| TM-07 | The page is framed to trick a click | Low · mitigated |
+| TM-08 | A secret leaks through history, shipped code or a screenshot | Low · mitigated: the app holds no key |
+| TM-09 | An admin action leaves no trace | Removed: no admin |
+| TM-10 | Old user data sits on the old database; strangers sign up with the old key | Medium · open (SEC-07) |
+| TM-11 | A player edits their own records in the browser | Low · accepted: affects only them |
+| TM-12 | Someone injects a recipient into the feedback email | Low · mitigated: fixed recipient and subject |
+| TM-13 | Page views carry identifying data out | Low · accepted: path only |
+| TM-14 | Floods use up the hosting bandwidth | Low · mitigated: the host's firewall challenges |
+| TM-15 | A library is poisoned | Low · mitigated: lockfile, audit, connections limited to the site |
+
+</details>
+
+<details class="fold" markdown>
+<summary>Entry points <span class="fold__n">13 entry points</span></summary>
+
+| ID | Entry point | Protection |
+|---|---|---|
+| AS-01 | The public pages and the app | Content policy, transport security, no framing, host firewall |
+| AS-02 to 06 | Sign-in, tables, database functions, upload, form service | Removed 10 Dec 2026; none left in the 56 shipped files |
+| AS-07 | Repository and its automation | Private; pinned actions; declared permissions |
+| AS-08 | Hosting dashboard | Two-factor sign-in, for the owner to tick |
+| AS-09 | URL parameters | An allow list; test switches limited to the developer's machine |
+| AS-10 | Data in the browser | Read with type checks; old keys removed on start |
+| AS-11 | Feedback by email | Fixed recipient and subject; nothing sent by the app |
+| AS-12 | Page-view counting | Same domain; query and anchor removed; no cookies |
+| AS-13 | The offline service worker | Never cached itself; pages fetched fresh first |
+
+</details>
+
+<details class="fold" markdown>
+<summary>Exposure check on the live site <span class="fold__n">12 Dec 2026</span></summary>
+
+19 passed, 0 failed, 11 are for the owner to tick, 1 does not apply.
 
 | Area | Check | Result |
 |---|---|---|
-| Secrets | Repository history and tree | <span class="st st--ok">Pass</span> |
-| Secrets | Environment files never committed | <span class="st st--ok">Pass</span> |
-| Secrets | The 40 script files a visitor downloads | <span class="st st--ok">Pass</span> |
-| Database | Anonymous read of each of 8 tables | <span class="st st--ok">Pass: refused or 0 rows</span> |
-| Database | Storage cannot be listed by a stranger | <span class="st st--ok">Pass</span> |
-| Database | User A cannot read or change user B, with two test accounts | <span class="st st--wait">Still to run on the live site</span> |
-| Headers | Content policy with no inline or evaluated scripts | <span class="st st--ok">Pass</span> |
-| Headers | Cannot be framed by another site | <span class="st st--ok">Pass</span> |
-| Headers | Transport security, two years, with subdomains | <span class="st st--ok">Pass</span> |
-| Headers | No content-type sniffing; referrer and permissions policies | <span class="st st--ok">Pass</span> |
-| Code | No redirect parameters; no unsafe HTML insertion | <span class="st st--ok">Pass</span> |
+| Secrets | Repository history, environment files, shipped scripts | <span class="st st--ok">Pass</span> |
+| Headers | Content policy, no framing, transport security, no sniffing, referrer and permissions policies | <span class="st st--ok">Pass</span> |
+| Code | No redirect parameters | <span class="st st--ok">Pass</span> |
 | Repository | Private | <span class="st st--ok">Pass</span> |
-| Repository | Release branch protected against overwrite | <span class="st st--no">Fail: not available on the free plan for a private repository</span> |
-| Accounts | Two-factor sign-in on every account behind the site | <span class="st st--wait">For the owner to tick</span> |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Findings <span class="fold__n">6 rows</span></summary>
-
-| ID | Area | Finding | Severity | Outcome |
-|---|---|---|---|---|
-| SEC-01 | Accounts | The release branch cannot be locked on the current plan | Medium | Accepted by the owner: the repository is private, and the control relied on is two-factor sign-in on the account |
-| SEC-02 | Sign-in | Sign-in settings were looser than they should be | Medium | Fixed the same day, as far as the free plan allows |
-| SEC-03 | Secrets | An earlier review asked for four local values to be rotated | Info | Closed: I checked the names, not the values. All four are public by design or issued by the host; none is a secret |
-| SEC-04 | Rate limits | Not yet confirmed on the live site that limits count each visitor separately | Low | Closed after checking |
-| SEC-05 | Supply chain | No static code scan in the automated checks | Low | Open: add a free scanner that blocks on a new high finding |
-| SEC-06 | Headers | The content policy for styles is looser than the one for scripts | Info | Accepted: low risk, revisit later |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Threat model <span class="fold__n">9 rows</span></summary>
-
-| ID | Where | Category | Threat | Likelihood | Impact | Risk | Status |
-|---|---|---|---|---|---|---|---|
-| TM-01 | Repository and hosting accounts | Elevation of privilege | Take over an account and push code to the live site | Low | High | Medium | Accepted |
-| TM-02 | User sign-in | Spoofing | Use a leaked password to enter someone's account | Medium | Medium | Medium | Mitigated |
-| TM-03 | Progress and records | Information disclosure | Read another person's progress | Low | Medium | Low | Mitigated |
-| TM-04 | Scoreboard | Tampering | Submit a fake score with a bot or an edited request | Medium | Low | Low | Mitigated: scores go through one function that checks them against real time |
-| TM-05 | Scoreboard and feedback | Denial of service | Call repeatedly to burn the free quota | Medium | Medium | Medium | Mitigated: rate limits and a storage ceiling |
-| TM-06 | The page | Tampering | Run a foreign script and steal the session | Low | High | Low | Mitigated: strict script policy, no unsafe insertion |
-| TM-07 | The page | Spoofing | Embed the page in a frame to trick a click | Low | Low | Low | Mitigated |
-| TM-08 | Secrets | Information disclosure | A secret leaks through history, the shipped code or a screenshot | Low | High | Medium | Mitigated |
-| TM-09 | Admin | Repudiation | An admin action leaves no trace | Low | Low | Low | Accepted: the provider's sign-in log only |
-
-</details>
-
-<details class="fold" markdown>
-<summary>What was already done well <span class="fold__n">kept as is</span></summary>
-
-- Row-level security on every table, owner only. A score is written only through one function, which checks it is plausible against real time and lets an admin replay the game.
-- The admin role sits in a token signed by the server, and every admin function checks its caller.
-- No source maps on the live site.
-- The upload bucket is insert-only: random names, a size limit, and files removed after 30 days.
-- Automation steps are pinned to exact versions, declare their permissions and audit the libraries. Automatic dependency updates are on.
-
-</details>
-
-<details class="fold" markdown>
-<summary>Recommended next <span class="fold__n">3 items</span></summary>
-
-- Run the database attack script inside the automated checks, so every database change reruns the attacks.
-- Add reporting to the content policy, to learn when a script is blocked.
-- Write down the order in which keys would be rotated, and rehearse it once.
+| Repository | Release branch locked | N/A on the free plan (SEC-01) |
+| Accounts | Two-factor sign-in, recovery codes, key register, collaborators, domain | <span class="st st--wait">For the owner to tick</span> |
 
 </details>
 
