@@ -59,6 +59,8 @@ I worked out which party does what and where, which processes the business needs
 | First Ride Risk | Some declines can still be collected, up to one ride | Fare system, hub, gateway |
 | Clearing and settlement | Approved fares must turn into money in the operator's account | Hub, acquiring bank, card schemes, operator |
 
+Each process is drawn step by step in [Process flows](#process-flows) below.
+
 ### Requirements, from the processes
 
 | REQ-ID | Requirement | From process |
@@ -128,6 +130,60 @@ Who does what, and when. Pick a process. Read each one top to bottom; a tinted b
     **When:** end of every day. **Ends:** money in the operator's account, differences traced as disputes.
 
     [![Clearing and settlement: daily file, clearing, funds and report to the operator](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
+
+### Who uses it, states and data
+
+The same seven requirements, seen from three more sides. These diagrams are wide: scroll sideways, or click one to open it over the page.
+
+=== "Use cases"
+
+    **Shows:** who uses the payment hub, and for what. One line joins a party to each thing it does.
+
+    <div class="wide" markdown>
+
+    [![Use cases: cardholder, fare system, daily schedule, payment gateway and operator finance, joined to the seven operations](../../images/uph-transit-use-case.svg){ .flow loading=lazy }](../../images/uph-transit-use-case.svg "Open full size")
+
+    </div>
+
+=== "Trip states"
+
+    **Shows:** every state a trip payment can be in, and the only moves allowed between them.
+
+    <div class="wide" markdown>
+
+    [![Trip payment states: authorized, captured, voided, refunded, the two tap-failed states and declined](../../images/uph-transit-trip-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-trip-lifecycle.svg "Open full size")
+
+    </div>
+
+=== "Debt states"
+
+    **Shows:** what happens to a declined fare, and when the card is on the deny list.
+
+    <div class="wide" markdown>
+
+    [![Debt states: declined, recovery failed, First Ride Risk succeeded or failed, and recovered when the rider pays](../../images/uph-transit-debt-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-debt-lifecycle.svg "Open full size")
+
+    </div>
+
+=== "Data kept"
+
+    **Shows:** the business data the hub keeps and how it links. A logical model from the API fields, not a database design.
+
+    <div class="wide" markdown>
+
+    [![Logical data model: card, merchant, transaction, aggregation cycle, trip, debt, payment attempt and First Ride Risk claim](../../images/uph-transit-er-model.svg){ .flow loading=lazy }](../../images/uph-transit-er-model.svg "Open full size")
+
+    </div>
+
+=== "Card data"
+
+    **Shows:** where card and fare data go, and what each party may keep.
+
+    <div class="wide" markdown>
+
+    [![Data flow: full card data passes through the hub to the gateway and is not kept; the deny list holds hashes only](../../images/uph-transit-data-flow.svg){ .flow loading=lazy }](../../images/uph-transit-data-flow.svg "Open full size")
+
+    </div>
 
 <details class="fold" markdown>
 <summary>Requirements and APIs in full <span class="fold__n">7 rows</span></summary>
