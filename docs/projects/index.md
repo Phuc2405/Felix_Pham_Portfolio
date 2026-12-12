@@ -48,7 +48,7 @@ One case study from work, the products I build on my own, and one requirements s
     <span class="label">Live demo</span>
     <span class="card__title">Home-service marketplace</span>
     <span class="card__text">Customers book a repair or cleaning job, providers accept it, and the app keeps the price and the money flow honest.</span>
-    <span class="card__roles">Product · BA · Engineering</span>
+    <span class="card__roles">Product · Business analysis · System development</span>
   </a>
 
 </div>

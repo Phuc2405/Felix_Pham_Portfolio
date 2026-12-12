@@ -1,5 +1,7 @@
 ---
 title: Product · Home-service marketplace
+tags:
+  - Home-service marketplace
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
@@ -7,12 +9,6 @@ title: Product · Home-service marketplace
 # Product
 
 <p class="lede">How does the app get paid when customers pay in cash?</p>
-
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-went-about-it"><b>Level 2</b><strong>How I went about it</strong>Positioning, money flow, honesty labels</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Strengths, trust claims, assumptions, pitch</a>
-</div>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
@@ -92,7 +88,7 @@ Anything not built is written as "coming" or left out. It is never described as 
 
 | What we would say | Built? |
 |---|---|
-| Providers carry a "verified" badge | The badge and a verification status exist. The process behind it (identity document, background, skills check) does not, and the owner has to decide it |
+| Providers carry a "verified" badge | The badge and a verification status exist. The process behind it (identity document, background, skills check) is still to be decided |
 | Address and phone open only when a provider accepts | <span class="st st--ok">Yes</span> |
 | Reviews come from people who booked | <span class="st st--ok">Yes</span> |
 | The price does not rise after the work | <span class="st st--ok">Yes, the price is fixed.</span> Extras approved by the customer in the app: <span class="st st--wait">not built</span> |
@@ -118,7 +114,7 @@ Anything not built is written as "coming" or left out. It is never described as 
 |---|---|
 | Customers worry most about the price creeping up and a stranger in the home | Ask five people who have hired someone |
 | Providers will top up in advance, as ride-hailing drivers do | Ask three to five providers; propose a minimum top-up |
-| Providers accept a 15% fee | The owner decides, after comparing common fee levels |
+| Providers accept a 15% fee | Compare common fee levels before fixing it |
 | Regular customers will call the provider directly to skip the app | Track in-app rebooking once "book this provider again" exists |
 
 </details>
@@ -157,7 +153,7 @@ Anything not built is written as "coming" or left out. It is never described as 
 </details>
 
 <details class="fold" markdown>
-<summary>Decisions waiting for the owner <span class="fold__n">4 rows</span></summary>
+<summary>Open decisions <span class="fold__n">4 rows</span></summary>
 
 | Decision | Proposal |
 |---|---|
@@ -168,4 +164,4 @@ Anything not built is written as "coming" or left out. It is never described as 
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">Engineering</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a></div>

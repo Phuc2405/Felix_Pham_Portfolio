@@ -1,32 +1,30 @@
 ---
-title: Engineering · Home-service marketplace
+title: System development · Home-service marketplace
+tags:
+  - Home-service marketplace
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
 
-# Engineering
+# System development
 
-<p class="lede">What did it take to make it feel local?</p>
+<p class="lede">How is the app built so the rules hold, and so it feels local?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-it-is-built"><b>Level 2</b><strong>How it is built</strong>Three layers, one request, the database as the boundary</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Patterns, tables, write paths, tests</a>
-</div>
+<div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
 
-Prices in VND, and addresses in Vietnam's new two-level system, with all 34 provinces and 3,321 wards generated from the official code list.
+A React Native app in TypeScript on Supabase, for phones and the web. The business rules live in one plain TypeScript layer, and the database checks every change again: the app cannot insert or update a booking directly, and each user sees only their own bookings.
 
-Data access is guarded in the database itself, so each user sees only their own bookings. The app cannot insert or update a booking directly: every write goes through a database function that checks the caller and the rule.
+It is made for Vietnam: prices in whole đồng, and addresses in the new two-level system, with all 34 provinces and 3,321 wards generated from the official code list.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">209 / 209</div><div class="fact__label">tests passing; type check clean with no untyped values</div></div>
-  <div class="fact"><div class="fact__num">3</div><div class="fact__label">layers; the middle one imports nothing from the other two</div></div>
+  <div class="fact"><div class="fact__num">3</div><div class="fact__label">layers; the middle one, the rules, imports nothing from the other two</div></div>
   <div class="fact"><div class="fact__num">10</div><div class="fact__label">tables, all with row-level security and no access for visitors</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">direct writes to bookings from the app</div></div>
+  <div class="fact"><div class="fact__num">0</div><div class="fact__label">direct writes to bookings from the app: every write is a database function</div></div>
+  <div class="fact"><div class="fact__num">3,321</div><div class="fact__label">wards in 34 provinces, from the official code list</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -34,22 +32,23 @@ Data access is guarded in the database itself, so each user sees only their own 
 ## How it is built
 
 <div class="chain">
-  <div><span class="chain__n">Presentation</span><strong>Screens and hooks</strong>React Native. Screens only draw; state and side effects live in hooks.</div>
-  <div><span class="chain__n">Domain</span><strong>Rules in plain TypeScript</strong>Booking states, slots, quote, use cases, validation. No React, no database. Tested without a device.</div>
-  <div class="chain--end"><span class="chain__n">Infrastructure</span><strong>Adapters</strong>Database, sign-in, notifications, location, secure storage. One file binds them to the domain's interfaces.</div>
+  <div><span class="chain__n">1</span><strong>Screens and hooks</strong>Screens only draw; state and side effects live in hooks.</div>
+  <div><span class="chain__n">2</span><strong>Rules in plain TypeScript</strong>Booking states, slots, quote, validation. No React, no database.</div>
+  <div><span class="chain__n">3</span><strong>Adapters</strong>Database, sign-in, notifications, location. One file binds them to the rules.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Database functions</strong>Lock the row and check everything again. This is the security boundary.</div>
 </div>
 
-The dependency rule is one line: presentation depends on domain, infrastructure depends on domain, and domain depends on neither.
+Screens depend on the rules, adapters depend on the rules, and the rules depend on neither.
 
-### One request: a provider accepts a job
+### One worked example: a provider accepts a job
 
-<div class="chain">
-  <div><span class="chain__n">1</span><strong>Screen</strong>Draws only the buttons the booking allows this person.</div>
-  <div><span class="chain__n">2</span><strong>Use case</strong>Validates the input. Works out the person's part from the booking itself, not from the role the screen shows.</div>
-  <div><span class="chain__n">3</span><strong>State machine</strong>Rejects an illegal move at once, before any network call.</div>
-  <div><span class="chain__n">4</span><strong>Database function</strong>Locks the row and checks everything again. This is the security boundary.</div>
-  <div class="chain--end"><span class="chain__n">5</span><strong>Trigger and live update</strong>Writes the notification; the other party's open app updates.</div>
-</div>
+| Step | What it looks like |
+|---|---|
+| Rule | BR-25 on the [business analysis page](business-analysis.md): a provider may accept only when the wallet covers this job's fee, on top of fees held for jobs under way |
+| Screen | Draws only the buttons the booking allows this person. Accept is there because the booking is requested |
+| Rules layer | Validates the input and works out the person's part from the booking itself, not from the role the screen shows. An illegal move is refused before any network call |
+| Database function | Locks the provider's row, so two accepts at once are queued. Checks the party, the version, the move, the time clash and the wallet again |
+| After the change | A trigger writes the notification; the customer's open app updates live |
 
 ### Made for Vietnam
 
@@ -61,7 +60,28 @@ The dependency rule is one line: presentation depends on domain, infrastructure 
 | Time | One time zone for the whole country, so a slot means the same thing to both sides |
 | Names | Public listings show a shortened name |
 
-### Security choices
+<p class="level"><b>Level 3</b> Detail</p>
+
+## The detail
+
+<details class="fold" markdown>
+<summary>Where each rule lives: the write paths <span class="fold__n">8 rows</span></summary>
+
+| Function | Rule enforced |
+|---|---|
+| Create booking | Caller is the customer; not their own service; notice of at least 1 hour and at most 90 days; the service belongs to that provider; end time and price worked out by the server; no clash with the provider's active jobs; the masked address has no street fields; booking and private details are written together or not at all |
+| Change state | Party check; row lock; version check; table of legal next states; provider-only actions; a reason for cancelling after acceptance; no double booking on accept; history appended |
+| Private details | Released only to the two parties, and to the provider only while the job is live |
+| Provider search | Masked listing; radius search that respects both the customer's radius and the provider's own |
+| Person cards | A shortened name and picture, only for people you share a booking or chat with, or for providers |
+| Start a conversation | Only with a provider or someone you share a booking with |
+| Create a review | Only by the customer of a completed booking, once |
+| Confirm a top-up | Not callable by the app at all; reserved for the payment server |
+
+</details>
+
+<details class="fold" markdown>
+<summary>Design and safety choices <span class="fold__n">6 rows</span></summary>
 
 | Requirement | How |
 |---|---|
@@ -70,14 +90,9 @@ The dependency rule is one line: presentation depends on domain, infrastructure 
 | Who may do what | Row-level security on every table, deny by default. Column permissions stop a user editing their own roles, verification status or rating |
 | Personal details | Street address and phones live in a separate table, released by one function to the two parties, only while the job is live. Push messages carry none |
 | Error messages | Raw database and sign-in errors are never shown, since they can reveal the schema or whether an account exists |
+| Passwords | Not copied into any app table: the sign-in service owns credentials, so a hash in the app's own tables would only widen the attack surface |
 
-<div class="aside" markdown>
-**A note I left on the original brief.** It listed a password hash on the person table. I left it out on purpose: the sign-in service owns credentials, and copying a hash into an app table widens the attack surface for no benefit.
-</div>
-
-<p class="level"><b>Level 3</b> Detail</p>
-
-## The detail
+</details>
 
 <details class="fold" markdown>
 <summary>Design patterns and what each buys <span class="fold__n">8 rows</span></summary>
@@ -127,32 +142,16 @@ The wallet adds its own tables in a later migration: top-up requests and ledger 
 </details>
 
 <details class="fold" markdown>
-<summary>Write paths and the rule each enforces <span class="fold__n">8 rows</span></summary>
+<summary>How the rules are checked in code <span class="fold__n">6 kinds</span></summary>
 
-| Function | Rule enforced |
-|---|---|
-| Create booking | Caller is the customer; not their own service; notice of at least 1 hour and at most 90 days; the service belongs to that provider; end time and price worked out by the server; no clash with the provider's active jobs; the masked address has no street fields; booking and private details are written together or not at all |
-| Change state | Party check; row lock; version check; table of legal next states; provider-only actions; a reason for cancelling after acceptance; no double booking on accept; history appended |
-| Private details | Released only to the two parties, and to the provider only while the job is live |
-| Provider search | Masked listing; radius search that respects both the customer's radius and the provider's own |
-| Person cards | A shortened name and picture, only for people you share a booking or chat with, or for providers |
-| Start a conversation | Only with a provider or someone you share a booking with |
-| Create a review | Only by the customer of a completed booking, once |
-| Confirm a top-up | Not callable by the app at all; reserved for the payment server |
-
-</details>
-
-<details class="fold" markdown>
-<summary>What the tests cover <span class="fold__n">209 tests</span></summary>
-
-| Group | What it proves |
+| Kind of check | What it proves |
 |---|---|
 | Domain | The state machine, slots, quote, commission, editing, Vietnamese address data |
 | Property-based | Rules hold over generated cases, not a handful of examples |
 | Parity | The state table in SQL and the one in TypeScript allow exactly the same moves |
-| Contract regression | The app calls each database function with the arguments it expects |
+| Contract | The app calls each database function with the arguments it expects |
 | Demo flows | The customer and provider journeys in the browser demo |
-| Database smoke script | Row-level security, function guards and the release of personal details, run against a database |
+| Database script | Row-level security, function guards and the release of personal details, against a database |
 
 </details>
 
@@ -171,7 +170,7 @@ The brief asked that a later move to a document database stay cheap. Six rules i
 </details>
 
 <details class="fold" markdown>
-<summary>Not built yet <span class="fold__n">6 items</span></summary>
+<summary>Assumptions and limits: not built yet <span class="fold__n">6 items</span></summary>
 
 1. Provider screens to edit profile, hourly rate, working hours and services. The logic exists.
 2. The screen where a customer writes a review. The table, replies, likes and rating trigger exist.
