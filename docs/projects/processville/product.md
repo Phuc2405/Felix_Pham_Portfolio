@@ -93,7 +93,7 @@ By class: core 8, supporting 7, advanced 4, rare 2, duplicate 1, dead 0.
 | F-08 | Top bar | Feedback | Rare | Move |
 | F-09 | Top bar | Sound on or off | Rare | Move |
 | F-10 | Top bar | Advanced tools: settings, incidents, offline | Advanced | Keep |
-| F-11 | Top bar | Sign in and language | Core | Keep |
+| F-11 | Top bar | Language (sign-in removed 10 Dec 2026) | Core | Keep |
 | F-12 | First visit | Full bank running behind the welcome box | Supporting | Show in context |
 | F-13 | First visit | Welcome box with four equal modes | Core | Reorder: one main choice |
 | F-14 | First visit | "Later" opens the course and a tour | Supporting | Show in context |
