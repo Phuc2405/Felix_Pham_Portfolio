@@ -1,5 +1,8 @@
 ---
 title: Business analysis · Home-service marketplace
+tags:
+  - Home-service marketplace
+  - ITBA
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
@@ -8,78 +11,80 @@ title: Business analysis · Home-service marketplace
 
 <p class="lede">What can happen to a booking, and who is allowed to make it happen?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-went-about-it"><b>Level 2</b><strong>How I went about it</strong>Lifecycle, who may press what, the checks</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>31 rules, notifications, diagrams, open questions</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
 
-I modelled the booking as a state machine: requested, accepted, on the way, in progress, completed or cancelled, with a named check on every move. That made the business rules and the tests line up one to one.
+A booking passes between two people who do not know each other: the customer who asks and the provider who does the work. Each step changes who may do what, who is told, and who may see a phone number or an address.
 
-A customer's phone number and address go to the provider only at the step that needs them.
+I read the rules out of the code as it stands, wrote each one down with the function that enforces it, and listed every case the code does not answer yet as an open question.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">6</div><div class="fact__label">states, with a table of who may press what in each</div></div>
+  <div class="fact"><div class="fact__num">6</div><div class="fact__label">states a booking can be in, with who may press what in each</div></div>
+  <div class="fact"><div class="fact__num">5</div><div class="fact__label">checks every change runs, in a fixed order</div></div>
   <div class="fact"><div class="fact__num">31</div><div class="fact__label">business rules, each naming the function that enforces it</div></div>
-  <div class="fact"><div class="fact__num">26</div><div class="fact__label">diagrams, each answering one question</div></div>
-  <div class="fact"><div class="fact__num">17</div><div class="fact__label">risks and open questions found while drawing</div></div>
+  <div class="fact"><div class="fact__num">17</div><div class="fact__label">open questions, each with a proposal</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
 
-## How I went about it
-
-Everything here is read out of the code as it stands: the domain layer and the database migrations. I added no requirement of my own. Where the code could not answer a question, it went into the open questions list.
-
-### The lifecycle
+## How I analysed it
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Requested</strong>Waiting for the provider.</div>
-  <div><span class="chain__n">2</span><strong>Accepted</strong>The slot is now held.</div>
-  <div><span class="chain__n">3</span><strong>On the way</strong></div>
-  <div><span class="chain__n">4</span><strong>In progress</strong></div>
-  <div class="chain--end"><span class="chain__n">5</span><strong>Completed</strong>Final.</div>
+  <div><span class="chain__n">1</span><strong>Who takes part</strong>Each party's job, and what it may not do.</div>
+  <div><span class="chain__n">2</span><strong>The booking's steps</strong>Each state, and who may move it on.</div>
+  <div><span class="chain__n">3</span><strong>The checks</strong>Why a press is refused, in one order.</div>
+  <div><span class="chain__n">4</span><strong>Business rules</strong>One line each, traced to the code.</div>
+  <div class="chain--end"><span class="chain__n">5</span><strong>Open questions</strong>What the code does not decide yet.</div>
 </div>
 
-No skipping and no going back. Cancelled is the other final state, reachable from the first three.
+### Who takes part
 
-### Who may press what
-
-| State | The booking's provider | The booking's customer |
+| Party | What it does | What it may not do |
 |---|---|---|
-| Requested | Accept · Cancel, which means decline | Cancel · Edit time, address, note |
-| Accepted | Start travelling · Cancel with a reason | Cancel with a reason |
-| On the way | Start work · Cancel with a reason | Cancel with a reason |
-| In progress | Complete | — |
-| Completed | Reply to the review | Write a review, once |
-| Cancelled | — | — |
+| Customer | Searches, books a slot, follows the job, pays the provider in cash, reviews | See the app's fee, or book their own service |
+| Provider | Accepts or declines, moves the job along, tops up a wallet, replies to reviews | Change the price, or credit their own wallet |
+| The app | Shows only the buttons a booking allows, and estimates the price | Write a booking directly: every change goes through the server |
+| The server | Checks every change again, fixes the price, takes the fee, writes the notifications | Hold the customer's money |
+| The bank | Confirms a wallet top-up by its transfer code (not connected yet: a button stands in for it in the demo) | Credit the same transfer twice |
 
-### Why a press is refused
+### The booking's steps
 
-Every change runs the same checks in the same order, and each failure has a name the app can explain.
+A booking moves forward one step at a time: no skipping and no going back. Completed and cancelled are final.
 
-<div class="chain">
-  <div><span class="chain__n">Not found</span><strong>Does the booking exist?</strong></div>
-  <div><span class="chain__n">Forbidden</span><strong>Are you a party to it?</strong>And is this a step your side may take?</div>
-  <div><span class="chain__n">Conflict</span><strong>Is your copy current?</strong>The version you saw must still be the version stored.</div>
-  <div><span class="chain__n">Invalid move</span><strong>Is the step legal from this state?</strong></div>
-  <div class="chain--end"><span class="chain__n">Validation</span><strong>Is the input complete?</strong>A cancel after acceptance needs a reason of three characters or more.</div>
-</div>
+| State | What it means | Who may move it on |
+|---|---|---|
+| Requested | Sent by the customer, price fixed; holds no slot yet | The provider accepts or declines; either side may cancel |
+| Accepted | The slot is held and the fee is held against the wallet | The provider starts travelling; either side may cancel, with a reason |
+| On the way | The provider is travelling to the customer | The provider starts work; either side may cancel, with a reason |
+| In progress | Work has started; nobody can cancel | The provider completes it |
+| Completed | The fee leaves the wallet; the customer may review | Nobody |
+| Cancelled | Stopped before work began; no fee | Nobody |
 
-On Accept there are two more: the time must not clash with another accepted job, and the wallet must cover the fee.
+### The checks on every change
 
-### When personal details are released
+Every change runs the same checks in the same order, and each refusal has a name the app can explain.
 
-| Detail | Public listing | Requested | Accepted to in progress | Completed or cancelled |
-|---|---|---|---|---|
-| Provider's name | Shortened | Shortened | Shortened | Shortened |
-| Area | Ward and province, position rounded to about 1 km | Same | Same | Same |
-| Customer's street address | Hidden | Hidden from the provider | Shown to the provider | Hidden again |
-| Both phone numbers | Hidden | Hidden | Shown to both | Hidden again |
+| Check | The question it asks | Refused as |
+|---|---|---|
+| 1 | Does the booking exist? | Not found |
+| 2 | Are you a party to it, and is this a step your side may take? | Forbidden |
+| 3 | Is your copy current: has the booking moved since you saw it? | Conflict |
+| 4 | Is this step legal from the current state? | Invalid move |
+| 5 | Is the input complete, for example a reason when cancelling after acceptance? | Validation |
+
+Accept adds two more: the time must not clash with another accepted job, and the wallet must cover the fee.
+
+### Business rules and open questions
+
+A **business rule** is one sentence the system must always obey, with the function in the code that enforces it. An **open question** is a case the code does not answer yet, written with why it matters and a proposal.
+
+| Group | What it covers | Rules |
+|---|---|---|
+| Lifecycle and booking | States, price, time slots, conflicts | BR-01 to 11 |
+| Search, privacy, reviews | Who appears, what is public, who may review | BR-12 to 19 |
+| Editing, notifications, chat | What can change, who is told, who may message | BR-20 to 23 |
+| Money and the wallet | Cash, the fee, top-ups, the balance | BR-24 to 31 |
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -121,6 +126,18 @@ On Accept there are two more: the time must not clash with another accepted job,
 </details>
 
 <details class="fold" markdown>
+<summary>When personal details are released <span class="fold__n">4 rows</span></summary>
+
+| Detail | Public listing | Requested | Accepted to in progress | Completed or cancelled |
+|---|---|---|---|---|
+| Provider's name | Shortened | Shortened | Shortened | Shortened |
+| Area | Ward and province, position rounded to about 1 km | Same | Same | Same |
+| Customer's street address | Hidden | Hidden from the provider | Shown to the provider | Hidden again |
+| Both phone numbers | Hidden | Hidden | Shown to both | Hidden again |
+
+</details>
+
+<details class="fold" markdown>
 <summary>Business rules: editing, notifications, chat <span class="fold__n">BR-20 to 23</span></summary>
 
 | ID | Rule |
@@ -129,22 +146,6 @@ On Accept there are two more: the time must not clash with another accepted job,
 | BR-21 | Only server triggers create notifications. Each conversation has at most one unread message notification per person. Opening the chat marks it read |
 | BR-22 | Channels: with notifications off or "in-app only", no push and no email. By default, push for every event. Email on accepted, completed and cancelled, or on every event if the user chose email. A chat message never sends an email |
 | BR-23 | You may message any provider, or anyone you share a booking with |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Business rules: money and the wallet <span class="fold__n">BR-24 to 31</span></summary>
-
-| ID | Rule |
-|---|---|
-| BR-24 | The customer pays the provider the fixed price in cash when the work is done. The app takes no money from the customer |
-| BR-25 | A provider may accept only when usable money (balance minus fees held for other jobs accepted, on the way or in progress) covers this job's fee. Two accepts at once are queued, locked per provider |
-| BR-26 | The fee is 15% of the fixed price, rounded to 1,000 đ, taken exactly once when the booking becomes completed. A cancelled booking pays nothing and its held fee is released |
-| BR-27 | A top-up is 50,000 to 5,000,000 đ in whole thousands; at most 5 waiting at once; a code of two letters and six characters with no look-alike characters; valid 24 hours |
-| BR-28 | Only the bank's message can credit money: the code must exist, be in date and not already credited. The amount credited is the amount received. The bank reference is unique, so a repeated message does not credit twice |
-| BR-29 | The balance is not stored: it is the sum of the wallet's entries. The app can read the wallet and create a top-up request; it cannot write an entry |
-| BR-30 | Only a person with a provider profile has a wallet |
-| BR-31 | The fee is shown to providers only. A customer never sees the fee or the percentage on any screen and cannot call the fee calculation |
 
 </details>
 
@@ -167,43 +168,23 @@ The body is the service and the ward. It never carries an address or a phone num
 </details>
 
 <details class="fold" markdown>
-<summary>Diagrams and the question each answers <span class="fold__n">26</span></summary>
+<summary>Business rules: money and the wallet <span class="fold__n">BR-24 to 31</span></summary>
 
-| # | Diagram | Question it answers |
-|---|---|---|
-| 01 | Booking lifecycle, state | Which states exist and who presses what to move? |
-| 02 | Checks on a state change, flowchart | A press was refused: why? |
-| 03 | Quote, flowchart | How is the price worked out? |
-| 04 | Checks on booking, flowchart | A request was refused: why? |
-| 05 | Free slots, flowchart | Which times are offered? |
-| 06 | One appointment, BPMN | From search to review, who does which step? |
-| 07 | Use cases | What do customers and providers use the app for? |
-| 08 | Sequence: create a booking | In what order do the parts call each other? |
-| 09 | Sequence: chat | How do a message and its notification travel? |
-| 10 | Provider search, flowchart | Which providers appear in the list? |
-| 11 | Release of personal details, flowchart | Who sees the street and phone, and when? |
-| 12 | Notifications, data flow | Where does a notification go, by which channel? |
-| 13 | Reviews, flowchart | When may a review be written? |
-| 14 | Editing a booking, flowchart | When can it be edited, and what? |
-| 15 to 17 | Data model, entity diagrams | What is stored and how is it related? |
-| 18 | Architecture | What parts make up the system? |
-| 19 | Money, data flow | Where do cash, top-ups and the fee travel? |
-| 20 | Sequence: top-up | How do app, server and bank call each other? |
-| 21 | Wallet on accept and on completion, flowchart | Why was Accept refused? When is the fee taken? |
-| 22 | Top-up lifecycle, state | Which states does a top-up have? |
-| 23 | Wallet data, entity diagram | What does the wallet store? How is the balance derived? |
-| 24 | Customer user flow | Which screens does a customer pass through? |
-| 25 | Provider user flow | And a provider, including when the wallet is short? |
-| 26 | Product map, tree | Which features exist, and which are not usable yet? |
-
-Each is generated from a small specification file and also saved as a draw.io file, so I can change it by hand.
+| ID | Rule |
+|---|---|
+| BR-24 | The customer pays the provider the fixed price in cash when the work is done. The app takes no money from the customer |
+| BR-25 | A provider may accept only when usable money (balance minus fees held for other jobs accepted, on the way or in progress) covers this job's fee. Two accepts at once are queued, locked per provider |
+| BR-26 | The fee is 15% of the fixed price, rounded to 1,000 đ, taken exactly once when the booking becomes completed. A cancelled booking pays nothing and its held fee is released |
+| BR-27 | A top-up is 50,000 to 5,000,000 đ in whole thousands; at most 5 waiting at once; a code of two letters and six characters with no look-alike characters; valid 24 hours |
+| BR-28 | Only the bank's message can credit money: the code must exist, be in date and not already credited. The amount credited is the amount received. The bank reference is unique, so a repeated message does not credit twice |
+| BR-29 | The balance is not stored: it is the sum of the wallet's entries. The app can read the wallet and create a top-up request; it cannot write an entry |
+| BR-30 | Only a person with a provider profile has a wallet |
+| BR-31 | The fee is shown to providers only. A customer never sees the fee or the percentage on any screen and cannot call the fee calculation |
 
 </details>
 
 <details class="fold" markdown>
-<summary>Risks and gaps found while drawing <span class="fold__n">17 rows</span></summary>
-
-Drawing a rule is the fastest way to find the case nobody decided.
+<summary>Open questions <span class="fold__n">17 rows</span></summary>
 
 | ID | Gap | Why it matters | Proposal |
 |---|---|---|---|
@@ -212,10 +193,10 @@ Drawing a rule is the fastest way to find the case nobody decided.
 | Q-03 | No cancel while in progress, and no dispute process | A job abandoned halfway is stuck | Define disputes and support |
 | Q-04 | Working hours are filtered by the app only | The rule is not yet enforced where it counts | Check hours in the database on create and edit |
 | Q-05 | Free slots use the device's clock; the server uses UTC | A user in another time zone sees shifted times | Fix the zone to Vietnam's when working out slots |
-| Q-06 | A review cannot be edited or deleted; providers cannot review customers | A mistaken rating is permanent | For the owner |
+| Q-06 | A review cannot be edited or deleted; providers cannot review customers | A mistaken rating is permanent | Open: allow an edit window, or not |
 | Q-07 | Any signed-in user can see when a provider is busy, times only | Low risk, but it shows a working pattern | Accept, or return it only during booking |
 | Q-08 | An edit reuses the "new request" event | A push may look like a new request; reports over-count requests | A separate "updated" event |
-| Q-09 | Sign-in is needed before searching | A new customer cannot browse first | For the owner |
+| Q-09 | Sign-in is needed before searching | A new customer cannot browse first | Open: let visitors browse first, or not |
 | Q-10 | Any provider can be messaged before a booking exists | Providers could be spammed | Limit new chats per day, or add a block button |
 | Q-11 | The search point is fixed in one city | A customer elsewhere sees nobody | Use the saved address, then GPS |
 | Q-12 | Editing a provider's profile, rate and hours has logic but no screen | A new provider cannot set their own price | First on the build list |
@@ -223,8 +204,8 @@ Drawing a rule is the fastest way to find the case nobody decided.
 | Q-14 | A transfer with a wrong or expired code waits for staff, and there is no staff screen; no withdrawal or refund of a balance | A provider's money could sit unhandled | A reconciliation screen and a refund process |
 | Q-15 | Nothing moves an old top-up from waiting to expired | Reports still show it as waiting | A scheduled job, or drop the state and use the expiry time |
 | Q-16 | The fee is taken only when the provider presses Complete | A provider could avoid pressing it | Customer confirmation, or automatic completion after a set time |
-| Q-17 | A provider who cancels after accepting loses nothing | Accept many, drop some; the customer loses time | For the owner: a cancellation fee or a reputation penalty? |
+| Q-17 | A provider who cancels after accepting loses nothing | Accept many, drop some; the customer loses time | Open: a cancellation fee or a reputation penalty |
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">Engineering</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a></div>

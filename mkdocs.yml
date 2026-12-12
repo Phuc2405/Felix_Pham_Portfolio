@@ -60,7 +60,7 @@ nav:
           - projects/housing-service/index.md
           - Product: projects/housing-service/product.md
           - Business analysis: projects/housing-service/business-analysis.md
-          - Engineering: projects/housing-service/engineering.md
+          - System development: projects/housing-service/engineering.md
       - Haven:
           - projects/haven/index.md
           - Business analysis: projects/haven/brd.md
