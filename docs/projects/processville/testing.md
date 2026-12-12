@@ -44,7 +44,7 @@ Each test case starts from a requirement, goes through a technique chosen for wh
 |---|---|---|
 | Equivalence partitioning (EP) | Split the inputs into groups the app treats the same way; one value stands for its whole group | Feedback images: JPG or PNG accepted, anything else refused. Screens: one phone, one tablet, one laptop width |
 | Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more. The bank's last entry: 16:44, 16:45, 16:46 |
-| Decision table | List every combination of conditions and the outcome each one must give | A file that breaks two rules at once: which reason the user sees. A record: better or worse, normal play or practice |
+| Decision table | List every combination of conditions and the outcome each one must give | A file that breaks two rules at once: which reason the user sees. A record: which board, better or worse, normal play or practice |
 | State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | A customer from arrival to posted or gone; a rejected payment must never be posted |
 
 ### One worked example: feedback limits
