@@ -60,11 +60,21 @@ Since 10 Dec 2026 everything runs in the learner's browser. The host serves stat
 
 ## The detail
 
-### Architecture
+### Diagrams
 
-What runs where, and what was removed. Click the diagram to open it over the page, then zoom and drag.
+Pick one. Click a diagram to open it over the page, then zoom and drag.
 
-[![Architecture: the React app, engine, store and local storage run in the browser; Vercel serves static pages only; feedback leaves through the user's email app](../../images/processville-architecture.svg){ .flow loading=lazy }](../../images/processville-architecture.svg "Open full size")
+=== "Architecture"
+
+    **Shows:** what runs where, and what was removed on 10 Dec 2026.
+
+    [![Architecture: the React app, engine, store and local storage run in the browser; Vercel serves static pages only; feedback leaves through the user's email app](../../images/processville-architecture.svg){ .flow loading=lazy }](../../images/processville-architecture.svg "Open full size")
+
+=== "Data on the device"
+
+    **Shows:** every key the app keeps in the browser, and the old account keys it removes on every start.
+
+    [![Data on the device: learning keys, game keys, interface keys, and old keys removed on start](../../images/processville-local-data.svg){ .flow loading=lazy }](../../images/processville-local-data.svg "Open full size")
 
 <details class="fold" markdown>
 <summary>Code review findings <span class="fold__n">7 rows</span></summary>
