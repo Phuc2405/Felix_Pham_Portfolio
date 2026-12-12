@@ -98,7 +98,7 @@ How I designed the tests, how they trace back, and the two state models they wal
 
     <div class="wide" markdown>
 
-    [![Test levels: 111 manual cases, 59 Playwright tests and 108 node checks, and what each covers](../../images/uph-transit-qa-test-levels.svg){ .flow loading=lazy }](../../images/uph-transit-qa-test-levels.svg "Open full size")
+    [![Test levels: 111 manual cases, 59 Playwright tests and 111 node checks, and what each covers](../../images/uph-transit-qa-test-levels.svg){ .flow loading=lazy }](../../images/uph-transit-qa-test-levels.svg "Open full size")
 
     </div>
 
