@@ -55,7 +55,7 @@ One case study from work, the products I build on my own, and one requirements s
 
 ## BA case study
 
-<p class="group-note">A fictional product, used to practise the full requirements method. Nothing is built.</p>
+<p class="group-note">A fictional product, used to practise the full requirements method. An app built from it runs on my machine and is not released.</p>
 
 <div class="cards cards--projects cards--wide">
 
