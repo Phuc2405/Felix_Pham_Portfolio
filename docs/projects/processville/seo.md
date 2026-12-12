@@ -20,8 +20,8 @@ Nothing needed an urgent fix. My recommendation was to measure first, then give 
 
 <div class="facts">
   <div class="fact"><div class="fact__num">18</div><div class="fact__label">pages audited on the live site, 28 Nov 2026</div></div>
-  <div class="fact"><div class="fact__num">16 / 16</div><div class="fact__label">sitemap addresses answering correctly</div></div>
-  <div class="fact"><div class="fact__num">1 · 6 · 3</div><div class="fact__label">findings: high, low, for information</div></div>
+  <div class="fact"><div class="fact__num">16</div><div class="fact__label">landing pages, 8 topics in 2 languages</div></div>
+  <div class="fact"><div class="fact__num">4</div><div class="fact__label">steps, from crawl to link preview</div></div>
   <div class="fact"><div class="fact__num">23</div><div class="fact__label">keywords grouped by intent, with no invented volumes</div></div>
 </div>
 
@@ -72,24 +72,9 @@ A script reads the site the way a crawler does: the raw page before any script r
 </details>
 
 <details class="fold" markdown>
-<summary>What was already right <span class="fold__n">7 checks</span></summary>
+<summary>What I recommend <span class="fold__n">7 items</span></summary>
 
-| Check | Result |
-|---|---|
-| Robots file present and pointing at the sitemap | <span class="st st--ok">Pass</span> |
-| Every address in the sitemap answers | <span class="st st--ok">Pass: 16 of 16</span> |
-| The insecure address redirects permanently to the secure one | <span class="st st--ok">Pass</span> |
-| An unknown address returns a real "not found" | <span class="st st--ok">Pass</span> |
-| Title, description and canonical address on every landing page | <span class="st st--ok">Pass</span> |
-| Language pairs point at each other in both directions | <span class="st st--ok">Pass</span> |
-| Structured data and link-preview tags on the landing pages | <span class="st st--ok">Pass</span> |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Findings <span class="fold__n">10 findings</span></summary>
-
-| Severity | Finding | Fix |
+| Priority | What I saw | Fix |
 |---|---|---|
 | High | The app page has almost no text before JavaScript runs, and no address per chapter or desk | Add a static page per chapter, as already done per topic |
 | Low | Titles longer than a results page shows, on 17 pages | Main words in the first 50 to 60 characters; the name last |
@@ -98,8 +83,6 @@ A script reads the site the way a crawler does: the raw page before any script r
 | Info | Two indexable pages are not in the sitemap | Add them, or mark them not to be indexed |
 | Info | The robots file blocks AI crawlers, including some that answer searches | The owner decides: keep, or allow the search kind only |
 | Info | A keywords tag that search engines ignore | Harmless; it shows competitors the keyword list |
-
-The four privacy-page items count as four of the six low findings.
 
 </details>
 
@@ -117,4 +100,4 @@ Every keyword has a language, an intent, a cluster, one target page and a status
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../security/">Security</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a></div>

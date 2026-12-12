@@ -52,8 +52,8 @@ nav:
           - projects/processville/index.md
           - Product: projects/processville/product.md
           - Business analysis: projects/processville/business-analysis.md
-          - Engineering: projects/processville/engineering.md
-          - Testing: projects/processville/testing.md
+          - System development: projects/processville/engineering.md
+          - Quality assurance (QA): projects/processville/testing.md
           - Security: projects/processville/security.md
           - SEO: projects/processville/seo.md
       - Home-service marketplace:
