@@ -11,12 +11,6 @@ tags:
 
 <p class="lede">How do you know the seven requirements are really covered?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-tested"><b>Level 2</b><strong>How I tested</strong>From flow to requirement to RTM to test case, one worked example</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Flow diagrams, the RTM by requirement, gaps, the full pack</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short

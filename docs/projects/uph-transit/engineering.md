@@ -12,12 +12,6 @@ tags:
 
 <div class="links-row"><a class="btn btn--solid" href="https://uph-transit-sim.vercel.app">Open the simulation</a></div>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-it-is-built"><b>Level 2</b><strong>How it is built</strong>From requirement to code to test, one worked example</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Where each requirement lives, choices, limits, results</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
