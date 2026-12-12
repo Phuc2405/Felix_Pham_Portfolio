@@ -175,4 +175,4 @@ What a learner and a player can do. The green cases changed on 10 Dec 2026, when
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>

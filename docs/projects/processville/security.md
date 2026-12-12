@@ -14,15 +14,15 @@ tags:
 
 ## In short
 
-I checked the live site twice. On 1 Dec 2026 it still had accounts: a visitor who was not signed in could read none of the eight tables, and there were no secrets in the code. On 12 Dec 2026 the account, database and feedback form were gone, and the page may now connect to its own site only.
+I reviewed the live site and the code twice: once with accounts (1 Dec 2026), and again after the account, database and feedback form were removed (12 Dec 2026). The page may now connect to its own site only, so most of the earlier attack surface no longer exists.
 
-The app itself is in good shape. The one medium risk left sits outside it: the old database project still runs, holds the old users' data and still accepts sign-ups. Deleting it is the owner's job, and it is first on the owner's list.
+The one medium risk left sits outside the app: the old database project still runs, holds the old users' data and still accepts sign-ups. Deleting it is on the owner's list.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to: its own site</div></div>
-  <div class="fact"><div class="fact__num">19 · 0</div><div class="fact__label">checks passed and failed on the live site, 12 Dec 2026</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">secrets in the repository history or the 56 shipped script files</div></div>
-  <div class="fact"><div class="fact__num">9 · 15</div><div class="fact__label">findings logged, threats modelled</div></div>
+  <div class="fact"><div class="fact__num">13</div><div class="fact__label">entry points mapped, from the public pages to the dashboards</div></div>
+  <div class="fact"><div class="fact__num">15</div><div class="fact__label">threats modelled by the STRIDE categories</div></div>
+  <div class="fact"><div class="fact__num">2</div><div class="fact__label">reviews: with accounts, and after they were removed</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -56,23 +56,6 @@ Target: OWASP ASVS 5.0 level 1, since the app no longer holds personal data.
 Where the data is, and what crosses each line. Click the diagram to open it over the page, then zoom and drag.
 
 [![Trust boundaries: the user's device holds the data; Vercel holds no user data; the old database and the owner's mailbox are outside the app](../../images/processville-trust-boundary.svg){ .flow loading=lazy }](../../images/processville-trust-boundary.svg "Open full size")
-
-<details class="fold" markdown>
-<summary>Findings <span class="fold__n">9 rows</span></summary>
-
-| ID | Finding | Severity | Outcome |
-|---|---|---|---|
-| SEC-01 | The release branch cannot be locked on the free plan for a private repository | Medium | Accepted: private repository and two-factor sign-in |
-| SEC-02 | Sign-in settings were looser than they should be | Medium | Closed: tightened, then sign-in removed |
-| SEC-03 | Four local values flagged for rotation | Info | Closed: none is a secret |
-| SEC-04 | Rate limits not confirmed per visitor | Low | Closed after checking |
-| SEC-05 | No static code scan in the automated checks | Low | Open: add a free scanner |
-| SEC-06 | The style policy is looser than the script policy | Info | Accepted: low risk |
-| SEC-07 | The old database project still runs, keeps old user data and accepts sign-ups | Medium | Open: the owner deletes it, or turns sign-up off first |
-| SEC-08 | Page-view counting is the only flow that leaves the device | Info | Accepted: path only, no cookies, stated on the privacy page |
-| SEC-09 | Leftover URL rules from the old sign-in, and a test switch that also works on the live site | Info | Open: engineering removes them |
-
-</details>
 
 <details class="fold" markdown>
 <summary>Threat model <span class="fold__n">15 threats</span></summary>
@@ -112,19 +95,27 @@ Where the data is, and what crosses each line. Click the diagram to open it over
 </details>
 
 <details class="fold" markdown>
-<summary>Exposure check on the live site <span class="fold__n">12 Dec 2026</span></summary>
+<summary>What the exposure check covers <span class="fold__n">5 areas</span></summary>
 
-19 passed, 0 failed, 11 are for the owner to tick, 1 does not apply.
+| Area | What it looks for |
+|---|---|
+| Secrets | Keys in the repository history, environment files and every shipped script |
+| Headers | Content policy, no framing, transport security, no content sniffing, referrer and permissions policies |
+| Code | Redirect parameters and unsafe HTML insertion |
+| Repository | Private, branch rules, collaborators, deploy keys, automation secrets |
+| Accounts | Two-factor sign-in, recovery codes and a key register, ticked by the owner |
 
-| Area | Check | Result |
-|---|---|---|
-| Secrets | Repository history, environment files, shipped scripts | <span class="st st--ok">Pass</span> |
-| Headers | Content policy, no framing, transport security, no sniffing, referrer and permissions policies | <span class="st st--ok">Pass</span> |
-| Code | No redirect parameters | <span class="st st--ok">Pass</span> |
-| Repository | Private | <span class="st st--ok">Pass</span> |
-| Repository | Release branch locked | N/A on the free plan (SEC-01) |
-| Accounts | Two-factor sign-in, recovery codes, key register, collaborators, domain | <span class="st st--wait">For the owner to tick</span> |
+It runs read only against the live site and is rerun after each release.
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../seo/">SEO</a></div>
+<details class="fold" markdown>
+<summary>Open items, and whose they are <span class="fold__n">3 items</span></summary>
+
+1. **The old database project.** Delete it, or first turn sign-up off and pause it. The owner's job.
+2. **A static code scan in the automated checks.** A free scanner that blocks on a new high finding. System development.
+3. **Leftover URL rules** from the old sign-in, and a test switch that should work on the developer's machine only. System development.
+
+</details>
+
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../seo/">SEO</a></div>
