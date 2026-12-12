@@ -17,13 +17,13 @@ tags:
 
 A transit tap is not pass or fail. The rider is through the gate before the bank answers, so a transaction moves through states, and every later action depends on the state it is in. I drew those states as two flow diagrams, read the requirements off them, and wrote one test case per branch.
 
-The result is 40 test cases traced to 7 requirements, plus a written list of what the suite still does not cover. All 40 were later run against an independent [simulation](engineering.md) of the flow, and pass.
+The result is 40 test cases traced to 7 requirements, plus a written list of what the suite still does not cover. Later I ran them against an independent [simulation](engineering.md) of the flow, with the gaps, full rides and the page's own features added: 111 cases. The first run found three small bugs; all three were fixed and retested, and all 111 now pass.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">2</div><div class="fact__label">flow diagrams: the core journey, and what happens after a decline</div></div>
-  <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the flow</div></div>
-  <div class="fact"><div class="fact__num">40</div><div class="fact__label">test cases, one per branch, traced in the RTM</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">gaps the suite does not cover yet, written down</div></div>
+  <div class="fact"><div class="fact__num">40</div><div class="fact__label">test cases from the case study, one per branch, traced to 7 requirements</div></div>
+  <div class="fact"><div class="fact__num">111 / 111</div><div class="fact__label">cases pass on the simulation, after 3 small bugs were fixed</div></div>
+  <div class="fact"><div class="fact__num">59 / 59</div><div class="fact__label">automated browser tests pass, on a laptop and a phone screen</div></div>
+  <div class="fact"><div class="fact__num">111 / 111</div><div class="fact__label">rule checks on the command line pass</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -64,9 +64,73 @@ One of the seven, written out:
 
 The other 39 follow the same shape. They are all in the download below.
 
+### Three levels of testing on the simulation
+
+| Level | What it checks | Result, 13 Dec 2026 |
+|---|---|---|
+| Test cases, run by hand | The 40 cases, 10 gap cases, 17 full rides, and 44 cases for the page itself: report, API console, bank codes, languages, links, dark theme | <span class="st st--ok">111 of 111 pass</span> |
+| Automated browser tests | The same features clicked through in a real browser, on a laptop and a phone screen | <span class="st st--ok">59 of 59 pass</span> |
+| Rule checks | The rules alone, without a browser: every state move, every bank code, every wrong API call | <span class="st st--ok">111 of 111 pass</span> |
+
+The first run, on 12 Dec, found the 3 bugs in the last fold below. They were fixed and every level was run again on the live site.
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
+
+### The test diagrams
+
+How I designed the tests, how they trace back, and the two state models they walk. Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+
+=== "Test design"
+
+    **Shows:** the path from a requirement to a test: the technique chosen, the cases, the three levels they run at, and a bug and its retest.
+
+    <div class="wide" markdown>
+
+    [![Test design flow: requirement, technique, cases, three levels of run, bug and retest](../../images/uph-transit-qa-test-design.svg){ .flow loading=lazy }](../../images/uph-transit-qa-test-design.svg "Open full size")
+
+    </div>
+
+=== "Test levels"
+
+    **Shows:** what each of the three levels covers, and its result on 13 Dec 2026.
+
+    <div class="wide" markdown>
+
+    [![Test levels: 111 manual cases, 59 Playwright tests and 108 node checks, and what each covers](../../images/uph-transit-qa-test-levels.svg){ .flow loading=lazy }](../../images/uph-transit-qa-test-levels.svg "Open full size")
+
+    </div>
+
+=== "Traceability"
+
+    **Shows:** each requirement, the tests that cover it, and the gaps.
+
+    <div class="wide" markdown>
+
+    [![Traceability: requirements to tests, with gaps](../../images/uph-transit-qa-traceability.svg){ .flow loading=lazy }](../../images/uph-transit-qa-traceability.svg "Open full size")
+
+    </div>
+
+=== "Trip states"
+
+    **Shows:** every state a trip payment can be in. Each move carries the test cases that walk it; dashed rose moves must be refused, and are tested too.
+
+    <div class="wide" markdown>
+
+    [![State-transition test: a trip payment, with the test cases on each move and the refused moves](../../images/uph-transit-qa-trip-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-trip-lifecycle.svg "Open full size")
+
+    </div>
+
+=== "Debt states"
+
+    **Shows:** what happens to a declined fare, and when the card is on the deny list, with the test cases on each move and the refused moves.
+
+    <div class="wide" markdown>
+
+    [![State-transition test: the debt and the deny list, with the test cases on each move and the refused moves](../../images/uph-transit-qa-debt-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-debt-lifecycle.svg "Open full size")
+
+    </div>
 
 <details class="fold" markdown>
 <summary>The two flow diagrams <span class="fold__n">core journey, after a decline</span></summary>
@@ -106,7 +170,20 @@ A caller outside the network always gets the generic "Transaction not found", so
 | Partial refund, or a refund above the captured amount | Over-refund in a fare dispute | Partial refund passes; too large is refused |
 | Deny list after FRR, and paying after a failed recovery | A card unblocked without payment, or a rider who wants to pay locked out | Gate refuses the card after FRR; paying lifts the block |
 
-The simulation later added tests for all four (GAP-01 to GAP-10).
+The simulation later added tests for all four (GAP-01 to GAP-10), and one more for a Hard decline at the first tap (GAP-11).
+
+</details>
+
+<details class="fold" markdown>
+<summary>Bugs found on the simulation <span class="fold__n">3, all fixed</span></summary>
+
+| Bug | Severity | What happens | Status |
+|---|---|---|---|
+| `BUG-005` | Minor | When the browser refuses to save, the report says runs are kept until the page closes, but does not show the run just made | <span class="st st--ok">Fixed, retested</span> |
+| `BUG-006` | Trivial | On a 390 × 700 phone screen the Run button sits 12 px below the first screen | <span class="st st--ok">Fixed, retested</span> |
+| `BUG-007` | Trivial | A saved time edited by hand into something that is not a time is still accepted in Chrome. Hardening only; no script can run | <span class="st st--ok">Fixed, retested</span> |
+
+Each fix was retested with the same case on the live site before the bug was closed.
 
 </details>
 
