@@ -49,7 +49,7 @@ The app was built before it was specified. So the document is written backwards 
 |---|---|---|---|
 | Learn | A newcomer understands how a bank runs | Academy, Flow Explorer, Knowledge library | 8 |
 | Experience | A running bank, and playing a member of staff | Bank simulation, Role-play and records | 8 |
-| Accounts and data | Sign-in, saved progress, feedback, legal pages | Accounts, Feedback, Legal pages | 5 |
+| Data and privacy | Progress kept on the device, feedback by email, legal pages (no account since 10 Dec 2026) | Data on the device, Feedback, Legal pages | 5 |
 | Platform | Every screen size, fast, safe, two languages | Phone and offline, Language and access, Performance, Security | 8 |
 
 Out of scope: whether each lesson is correct banking, which is checked separately, and making money from it.
@@ -100,23 +100,23 @@ Out of scope: whether each lesson is correct banking, which is checked separatel
 </details>
 
 <details class="fold" markdown>
-<summary>Requirements: Accounts, data and platform <span class="fold__n">13 rows</span></summary>
+<summary>Requirements: Data, privacy and platform <span class="fold__n">13 rows</span></summary>
 
 | ID | Type | Priority | Requirement | Rules |
 |---|---|---|---|---|
-| REQ-ACC1 | Functional | Must | Sign in to keep course and role-play progress on the server; everything still works without signing in, saved on the device | BR-07 |
-| REQ-ACC2 | Functional | Must | A user deletes their own account; every record tied to it goes too | BR-07 |
-| REQ-ACC3 | Functional | Must | A nickname is 3 to 16 characters, has no "@" and is not offensive | BR-03 |
-| REQ-FB1 | Functional | Should | The feedback form sends a message with a screenshot, shrunk and stored, sent as a link; limited against abuse | BR-08 |
-| REQ-LG1 | Functional | Must | Privacy and terms pages are public and linked from sign-up | BR-07 |
+| REQ-ACC1 | Functional | Must | No account: course and role-play progress and records stay in the browser on this device; nothing is sent to a server (changed 10 Dec 2026) | BR-07 |
+| REQ-ACC2 | Functional | Must | A user clears their own data from the browser or with "Làm lại từ đầu" (start over); nothing is kept anywhere else | BR-07 |
+| REQ-ACC3 | Functional | Must | Retired 10 Dec 2026: no nicknames, as there is no public scoreboard | BR-03 |
+| REQ-FB1 | Functional | Should | Feedback opens the user's own email app with the message written; the user attaches any screenshot; Processville receives and stores nothing | BR-08 |
+| REQ-LG1 | Functional | Must | Privacy and terms pages are public, linked from the app, and say that no personal data is collected | BR-07 |
 | REQ-MOB1 | Functional | Must | Phone held upright: the process is read in a sheet under the map with three stops; the map frames the desks of the current step; the top bar stays on one row | |
 | REQ-MOB2 | Non-functional | Should | The app installs like a phone app and works offline; a new version replaces the old one at once | |
 | REQ-I18N1 | Non-functional | Must | The whole interface exists in Vietnamese and English, switched with one button, keeping your place | |
 | REQ-I18N2 | Non-functional | Should | The three main screens meet WCAG 2.2 AA, checked by an automated scan in the browser tests | |
 | REQ-PERF1 | Non-functional | Must | First load is 1.2 MB compressed or less; the 3D view stays inside its triangle budget | |
 | REQ-PERF2 | Non-functional | Should | Under load, 10,000 customers arriving or 1,000 people at the counters do not hang the app, and the rules still hold | BR-02 |
-| REQ-SEC1 | Non-functional | Must | Each person reads and changes only their own data, enforced on every table; no secret key in the browser; correct security headers | BR-07 |
-| REQ-SEC2 | Non-functional | Must | Rate limits: the scoreboard at 60 calls a minute per address; writing a record has a cool-down | BR-04 |
+| REQ-SEC1 | Non-functional | Must | No personal data leaves the device; the content policy allows connections only to the site itself; no secret key in the browser; correct security headers | BR-07 |
+| REQ-SEC2 | Non-functional | Must | Retired 10 Dec 2026: no scoreboard server left to rate-limit | BR-04 |
 
 Status: 27 agreed, one in clarification (sign-in with Google depends on a provider setting), one draft (the accessibility target).
 
@@ -132,7 +132,7 @@ Status: 27 agreed, one in clarification (sign-in with Google depends on a provid
 | US-PV-03 | As a learner on a phone held upright, I want to read the process in a sheet under the map, so I can read and see the desk at once | Given a screen 600 px or narrower, when I open a process, then the panel becomes a sheet under the map. Given the sheet, when I drag it, then it stops at three heights. Given the middle height, then the desk of the current step is in the visible part of the map. Given 320, 360 and 412 px, then the top bar is one row with no spilled text |
 | US-PV-04 | As a learner, I want the map to zoom to the desks of the step I am reading, so I do not hunt for them | Given "who takes part", when I choose a role, then the map zooms to its desk. Given step k, then the view holds every desk of step k. Given I change step, then the map moves after the card has opened, without a jump. Given 3D, then it behaves as in 2D |
 | US-PV-05 | As a newcomer, I want to study 18 chapters in order and see how far I am, so I know what is left | Given I open the course, then I see 18 chapters in order and the number done. Given I finish a chapter, then the count rises by one. Given a chapter names a desk, when I press it, then the map goes there |
-| US-PV-06 | As someone studying on several devices, I want my progress to follow my account, and to delete the account when I stop | Given I sign in on device A and reach chapter 3, when I sign in on device B, then I see chapter 3. Given I am not signed in, then every learning feature still works. Given I press delete account and confirm, then all data tied to the account is deleted and I am signed out |
+| US-PV-06 | As a learner, I want to use everything without handing over personal data, and to clear what is kept when I stop | Given I open the app, then every feature works with no sign-in. Given I reach chapter 3, when I come back on the same device, then I see chapter 3. Given I clear the site's data or press start again, then nothing of mine is kept anywhere (rewritten 10 Dec 2026; it used to sync progress through an account) |
 
 </details>
 
@@ -143,8 +143,8 @@ Status: 27 agreed, one in clarification (sign-in with Google depends on a provid
 |---|---|---|---|---|
 | UC-01 | Study a process step by step | Learner presses a process or a desk | Overview with the map dimmed; who takes part, choosing a role lights its desk; step by step, each step lights its route; value and risk; watch it run with the postings | Back returns one stage. Switching process restarts at the overview. Expert mode shows everything. On a phone the panel is a three-stop sheet |
 | UC-02 | Work a shift at a desk | Player chooses a role and difficulty and starts | A case appears; the player decides; consequence, posting and accuracy show; next case; end-of-shift summary, with the record saved if better | A sudden question covers the desk with a countdown. Not signed in: the record stays on the device. More than 60 scoreboard calls a minute: refused, try again |
-| UC-03 | Sign in and sync progress | Learner presses sign in | Enter email and password; choose a nickname the first time; progress on the device merges to the server; on another device it is fetched | Nickname breaks a rule: refused with the reason. Delete account removes everything tied to it |
-| UC-04 | Send feedback with a screenshot | User presses feedback | Write a message and attach an image; the image is shrunk and stored; the message goes with a link to it | More than 15 an hour: refused. Storage 90% full: sent without the image |
+| UC-03 | Keep progress on the device | Learner finishes a step or sets a record | Progress and the record are saved in the browser; on the next visit they are read back | Storage blocked: the app works for this visit only. Retired: sign in and sync, removed 10 Dec 2026 |
+| UC-04 | Send feedback by email | User presses feedback | Choose the kind and write the message; the user's email app opens with it addressed to the author; screenshots are attached there | With screenshots: a step to download or copy each into the email |
 
 </details>
 
@@ -159,13 +159,13 @@ Status: 27 agreed, one in clarification (sign-in with Google depends on a provid
 | BR-04 | The scoreboard takes at most 60 calls a minute per address; a record is between 1 and 100,000 and is only written when it is better | The 61st call in a minute returns a limit error |
 | BR-05 | The bank lets customers in until 16:45 and closes at 17:00, when anyone still waiting leaves. A day replays exactly from its seed | A customer arriving at 16:50 is turned away |
 | BR-06 | A sudden question has a time limit; the day's clock does not stop; running out of time counts as a wrong answer | |
-| BR-07 | Users are 13 or older; under 16 needs a parent's consent; each person sees only their own data; deleting an account deletes everything tied to it | |
-| BR-08 | Feedback: at most 15 an hour per address; images stop being accepted when storage reaches 90% of 1 GB; images are deleted after 30 days | |
+| BR-07 | No personal data is collected; anyone may use the app with no account; children under 13 use it with a parent or guardian (changed 10 Dec 2026, Luật 91/2025/QH15) | |
+| BR-08 | Feedback travels from the user's own mailbox; Processville keeps no copy (changed 10 Dec 2026) | |
 
 </details>
 
 <details class="fold" markdown>
-<summary>Change log <span class="fold__n">4 rows</span></summary>
+<summary>Change log <span class="fold__n">5 rows</span></summary>
 
 | ID | Date | Change | Reason |
 |---|---|---|---|
@@ -173,8 +173,9 @@ Status: 27 agreed, one in clarification (sign-in with Google depends on a provid
 | CH-02 | 27 Nov 2026 | A fifth stage, "value and risk", before "watch it run"; a way back at every stage | A newcomer needs to know why the process matters |
 | CH-03 | 27 Nov 2026 | The top bar keeps the full search box, library, feedback and sound | The owner uses them often |
 | CH-04 | 29 Nov 2026 | Sudden question covers the case desk with a countdown; phone sheet; map zooms with the step | The phone and game improvement round |
+| CH-05 | 10 Dec 2026 | No account, database, online scoreboard, admin or feedback form; records on the device, feedback by email | Vietnam's personal-data law (Luật 91/2025/QH15) counts a foreign server as a cross-border transfer; a free learning app does not need the data. Released 12 Dec 2026 |
 
-All four approved.
+All five approved.
 
 </details>
 

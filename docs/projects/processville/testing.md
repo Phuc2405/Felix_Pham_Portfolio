@@ -20,6 +20,8 @@ title: Testing · Processville
 
 29 test cases, 20 passed. None of the six defects touched money, the ledger or personal data.
 
+Since 10 Dec 2026 the app has no account, so the account cases (TC-ACC-01 to 04) are retired. In their place, the release build is refused if it still calls the old database or form service, and a test checks that the content policy lets the page connect only to its own site.
+
 The two that mattered were the top bar breaking at 320 px wide and a hidden panel that still takes keyboard focus. My recommendation was to release and fix those two next.
 
 <div class="facts">
@@ -42,7 +44,7 @@ The app already had thousands of unit tests. My job was to find what they did no
 | SC-03 | Reading a process on a phone held upright | REQ-MOB1 | High | New browser tests at phone sizes | TC-MOB-01 to 03 |
 | SC-04 | The sudden question at every screen size | REQ-GM2 | High | Manual; needs a way to summon it | TC-GM-01 to 03 |
 | SC-05 | Accessibility of the three main screens | REQ-I18N2 | Medium | New automated scan | TC-A11Y-01 to 03 |
-| SC-06 | Nobody reads another person's data | REQ-SEC1 | High | Anonymous probe, then two accounts | TC-ACC-03, 04 |
+| SC-06 | Nobody reads another person's data | REQ-SEC1 | High | Anonymous probe, then two accounts. Retired 10 Dec 2026: no data is held | TC-ACC-03, 04 |
 | SC-07 | Ledger balances, end-of-day report adds up, load | REQ-SIM2, SIM4, PERF2 | High | Existing unit and stress tests | TC-SIM-01 to 04 |
 
 ### What ran, and the result

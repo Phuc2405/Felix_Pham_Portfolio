@@ -37,7 +37,7 @@ Every finished payment posts balanced debit and credit lines, and the 2D map and
   <div><span class="chain__n">Engine</span><strong>Pure simulation</strong>Arrivals, routes, decisions, postings. No interface code. Driven by a seed.</div>
   <div><span class="chain__n">Store</span><strong>One state</strong>The day, the queues, the ledger, the learner's place.</div>
   <div><span class="chain__n">Views</span><strong>2D map, 3D office, panels</strong>Read the store. The 3D code loads only when 3D is switched on.</div>
-  <div class="chain--end"><span class="chain__n">Data</span><strong>Hosted database</strong>Progress, nickname, records. Each row readable only by its owner.</div>
+  <div class="chain--end"><span class="chain__n">Data</span><strong>The browser only</strong>Progress and records stay on the device. No account, no database (since 10 Dec 2026).</div>
 </div>
 
 | Layer | Choice | Why |
@@ -45,7 +45,7 @@ Every finished payment posts balanced debit and credit lines, and the 2D map and
 | Interface | React 18, TypeScript, Vite, Tailwind | Typed components and a fast build |
 | State | Zustand | One store the 2D and 3D views both read |
 | 3D | three.js through react-three-fiber | The office as components, loaded on demand |
-| Data and sign-in | Supabase: Postgres with row-level security, storage | No server of my own to run |
+| Data | The browser's own storage | Nothing personal leaves the device (Luật 91/2025/QH15). Until 10 Dec 2026: Supabase, Postgres with row-level security |
 | Hosting | Vercel | Instant rollback to a previous release |
 | Tests | Vitest, fast-check for property tests, Playwright for the browser | Rules checked with thousands of generated cases, not a handful |
 
@@ -54,7 +54,7 @@ Every finished payment posts balanced debit and credit lines, and the 2D map and
 | ID | Decision | Options considered | Consequence |
 |---|---|---|---|
 | ADR-003 | The engine is pure, separate from the interface and the 3D library, and deterministic by seed | Logic inside components; a pure engine | Fast tests with no browser and exact replay. 2D and 3D read one store |
-| ADR-002 | The app calls the database straight from the browser; the rules live in row-level security and database functions | A server of my own; direct calls with rules in the database | No server to keep alive. Every rule must be in the database, and attacked there in tests |
+| ADR-002 | No account and no database: everything stays in the browser; feedback goes through the user's own email app (10 Dec 2026, replacing direct database calls guarded by row-level security) | A server of my own; a hosted database with the rules in it; no server at all | Nothing on a server to attack or leak, and no cross-border transfer. The content policy allows connections only to the site itself. Progress no longer follows a learner to another device |
 | ADR-001 | The released branch is a chain of snapshots of the working branch | Merge; squash; snapshot | A tidy release history that is easy to roll back. The detailed history lives only on the working branch, so that branch must be pushed |
 
 <p class="level"><b>Level 3</b> Detail</p>
@@ -99,7 +99,7 @@ Measured on the live site on 1 Dec 2026.
 | RD-03 | Backup | The working branch is on the remote | <span class="st st--ok">Pass</span> | Push often |
 | RD-04 | Rollback | Back to the previous release in minutes | <span class="st st--ok">Pass</span> | |
 | RD-05 | Observability | Know when the app fails on a user's machine | <span class="st st--no">Fail</span> | Minimal error reporting with no personal data |
-| RD-06 | Database | Backed up, and a restore has been tried | <span class="st st--wait">Partly</span> | Weekly export; try one restore |
+| RD-06 | Database | Backed up, and a restore has been tried | <span class="st st--ok">Closed: no database since 10 Dec 2026</span> | |
 | RD-07 | Security | Medium findings handled | <span class="st st--ok">Closed after this report: see the security page</span> | |
 
 </details>
@@ -111,7 +111,7 @@ Measured on the live site on 1 Dec 2026.
 |---|---|---|---|---|---|
 | TD-01 | Tests that depend on machine speed | False failures in the automated checks | Separate slow-test command; timeouts by environment | Small | Now |
 | TD-02 | Files that are too large | Slow reviews, merge conflicts | Split by slice and by desk | Medium | Next |
-| TD-03 | The database attack script is run by hand | A database change ships without the attacks being rerun | Run it against an in-memory Postgres in the automated checks | Medium | Next |
+| TD-03 | The database attack script is run by hand | A database change ships without the attacks being rerun | Closed: the database was removed on 10 Dec 2026; the build now fails if a call to it comes back | Medium | Done |
 | TD-04 | No font of its own | Vietnamese text looks different on each machine | Serve one font from the site | Small | Now |
 
 </details>
