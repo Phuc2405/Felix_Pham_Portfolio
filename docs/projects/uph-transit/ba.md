@@ -114,7 +114,7 @@ One diagram per process: who does what, and when. Read each one top to bottom; a
 
 </div>
 
-The states a trip and a debt can be in are drawn on the [test page](qa.md), where each move carries the tests that walk it. The data the hub keeps and where card data goes are on the [engineering page](engineering.md).
+The states a trip and a debt can be in are drawn on the [QA page](qa.md), where each move carries the tests that walk it. The data the hub keeps and where card data goes are on the [system development page](engineering.md).
 
 <details class="fold" markdown>
 <summary>Requirements and APIs in full <span class="fold__n">7 rows</span></summary>
@@ -129,7 +129,7 @@ The states a trip and a debt can be in are drawn on the [test page](qa.md), wher
 | `REQ-TRN-06` Void | Only an approved hold that was never captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction voided successfully</b>: the hold is released; no money moved</li><li><b>Transaction already voided</b>: a repeat request; nothing changes</li><li><b>Transaction not eligible to void</b>: already captured or declined; a captured fare needs a Refund</li></ol> |
 | `REQ-TRN-07` Refund | Only a captured fare, never more than was captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction refunded successfully</b>: money goes back to the card, in full or in part</li><li><b>Transaction already refunded</b>: nothing is paid back twice</li><li><b>Transaction not eligible to refund</b>: nothing was captured; an uncaptured hold needs a Void</li></ol> |
 
-Every field of every operation is in the download. The [test page](qa.md) traces each requirement to its test cases.
+Every field of every operation is in the download. The [QA page](qa.md) traces each requirement to its test cases.
 
 </details>
 
@@ -137,6 +137,8 @@ Every field of every operation is in the download. The [test page](qa.md) traces
 
 The full pack also has the business case (pain points, objectives, scope), the parties, all six processes as one row per message, the requirements, and every API operation with its fields and outcomes.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a></div>
+The diagrams come as PNG pictures anyone can open.
 
-<div class="others"><span class="label">Other views of this project</span><a href="../qa/">Testing</a><a href="../engineering/">Engineering</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/UPH-Transit-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+
+<div class="others"><span class="label">Other views of this project</span><a href="../qa/">Quality assurance (QA)</a><a href="../engineering/">System development</a></div>
