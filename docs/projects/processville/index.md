@@ -6,7 +6,7 @@ hide:
 
 # Processville
 
-<div class="pmeta"><span><b>Role</b> Product owner, BA, QA</span><span><b>Status</b> Live</span><span><b>Built with</b> React, TypeScript, three.js, Supabase</span></div>
+<div class="pmeta"><span><b>Role</b> Product owner, BA, QA</span><span><b>Status</b> Live</span><span><b>Built with</b> React, TypeScript, three.js. No account, no server</span></div>
 
 <p class="lede">A simulated bank in the browser, in Vietnamese and English. Customers queue, staff work their desks, payments travel from desk to desk, and every finished transaction is posted to the ledger.</p>
 
@@ -34,7 +34,7 @@ hide:
   <div class="fact"><div class="fact__num">205</div><div class="fact__label">short steps across 40 process pages, each following the drawn route</div></div>
   <div class="fact"><div class="fact__num">5,675</div><div class="fact__label">unit tests on the simulation, the ledger and the screens</div></div>
   <div class="fact"><div class="fact__num">29</div><div class="fact__label">requirements written back from the working app, each with evidence</div></div>
-  <div class="fact"><div class="fact__num">8 / 8</div><div class="fact__label">database tables refused to a visitor who is not signed in</div></div>
+  <div class="fact"><div class="fact__num">0</div><div class="fact__label">personal data collected: no account, records kept on the device, feedback by the user's own email</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -63,7 +63,7 @@ One simulation engine produces everything on screen. It knows nothing about the 
 | Decision | Instead of | What it buys | What it costs |
 |---|---|---|---|
 | A pure engine, separate from the interface | Logic inside screen components | Fast tests with no browser; exact replay; 2D and 3D cannot disagree | A stricter boundary to keep |
-| The browser talks straight to the database; the rules live in the database | A server of my own | No server to run or pay for | Every rule must be enforced in the database, and attacked there in tests |
+| No account and no database: progress and records stay in the browser (since 10 Dec 2026) | Accounts in a hosted database, which I built and then removed | Nothing personal leaves the device, so there is no cross-border transfer under Vietnam's personal-data law (Luật 91/2025/QH15), and nothing on a server to attack | Progress no longer follows a learner to another device; no shared scoreboard |
 | The released branch is a chain of snapshots of the working branch | Merging the working branch | A clean history that is easy to roll back | The detailed history lives only on the working branch |
 
 <p class="level"><b>Level 3</b> Detail</p>
@@ -96,7 +96,7 @@ Open a card for the detail.
       <p><strong>The ten desks.</strong> Anti-money-laundering, electronic identity checks, fraud, card disputes, buy-now-pay-later, teller, SWIFT, bancassurance, savings and reconciliation.</p>
       <p><strong>A shift.</strong> A case arrives with the data a real clerk would see. You decide, then see the consequence, the ledger entry and your accuracy.</p>
       <p><strong>The manager's question.</strong> At a random moment a question covers the case desk with a countdown, while the day's clock keeps running. Run out of time and it counts as wrong.</p>
-      <p><strong>Records.</strong> Your best result is kept by difficulty. A score is only written when it beats the old one, and the scoreboard is rate-limited.</p>
+      <p><strong>Your records.</strong> "Kỷ lục của bạn" keeps your best results by difficulty, in this browser only. A record is only written when it beats the old one. The shared online scoreboard was removed with the account.</p>
     </div>
   </div>
 
@@ -114,6 +114,15 @@ Open a card for the detail.
       <p><strong>One source.</strong> Both views read the same state, so they cannot show different banks. Pressing a desk or a person opens the same panel in either.</p>
       <p><strong>Kept within a budget.</strong> The 3D office has a limit on triangles and draw calls, checked by a test. The first load has a size budget of 1.2 MB compressed, also checked by a test.</p>
       <p><strong>On a phone.</strong> Held upright, the process text becomes a sheet under the map that stops at three heights, and the map frames the desks of the step being read.</p>
+    </div>
+  </div>
+
+  <div class="card card--open"><span class="card__title">No account, no personal data</span><span class="card__text">The sign-in, the database, the online scoreboard and the feedback form were taken out on purpose.</span><span class="card__more">Open</span>
+    <div class="card__detail">
+      <p><strong>Why.</strong> Vietnam's personal-data law (Luật 91/2025/QH15) treats data held on a foreign server as a cross-border transfer, which needs a filed impact assessment. A free learning app does not need a learner's email to work, so I removed the reason to collect it rather than file for it.</p>
+      <p><strong>What replaced it.</strong> Progress and "Kỷ lục của bạn" (your records) stay in the browser. Feedback opens the user's own email app with the message already written, so Processville receives and stores nothing. The privacy and terms pages were rewritten to match.</p>
+      <p><strong>How it is held in place.</strong> The content policy lets the page connect only to its own site, and the release build is refused if it still contains a call to the old database or form service. Old sign-in keys left in a browser are cleared on start.</p>
+      <p><strong>What it costs.</strong> No progress across devices and no shared scoreboard. Released on 12 Dec 2026, after testing on a phone.</p>
     </div>
   </div>
 
@@ -137,6 +146,6 @@ Each page goes from a one-minute answer down to the tables behind it.
   <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">Real banking processes decide each payment's route.</span><span class="card__more">Read more</span></a>
   <a class="card" href="engineering/"><span class="card__title">Engineering</span><span class="card__text">A day you can replay exactly, and a ledger that balances.</span><span class="card__more">Read more</span></a>
   <a class="card" href="testing/"><span class="card__title">Testing</span><span class="card__text">29 test cases and a release recommendation.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="security/"><span class="card__title">Security</span><span class="card__text">Checked the live site for data a stranger could read.</span><span class="card__more">Read more</span></a>
+  <a class="card" href="security/"><span class="card__title">Security</span><span class="card__text">Checked what a stranger could read, then removed the data altogether.</span><span class="card__more">Read more</span></a>
   <a class="card" href="seo/"><span class="card__title">SEO</span><span class="card__text">What a search engine can and cannot see of it.</span><span class="card__more">Read more</span></a>
 </div>

@@ -6,7 +6,7 @@ title: Security · Processville
 
 # Security
 
-<p class="lede">Can a stranger read the data?</p>
+<p class="lede">Can a stranger read the data? Since 12 Dec 2026 there is none to read.</p>
 
 <div class="levels">
   <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
@@ -18,12 +18,15 @@ title: Security · Processville
 
 ## In short
 
+**Update, 12 Dec 2026.** The account, the database, the online scoreboard and the feedback form are gone. The page now connects to nothing but its own site, and nothing personal leaves the device, so most of the surface below no longer exists. What follows is the check of 1 Dec 2026, kept as the record of how the earlier version was tested.
+
 I checked the live site: someone not logged in can read none of the eight tables, there are no secret keys in the code or its history, and the libraries have no known vulnerabilities.
 
 What is left is account hygiene, such as two-factor login. The report's overall status was light yellow: the code and the database are solid; the remaining risk sits with the accounts behind them.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">8 / 8</div><div class="fact__label">tables refused to a visitor who is not signed in</div></div>
+  <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to since 12 Dec 2026: its own site</div></div>
+  <div class="fact"><div class="fact__num">8 / 8</div><div class="fact__label">tables refused to a visitor who is not signed in (1 Dec 2026)</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">secrets in the repository history or in the 40 shipped script files</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">known vulnerabilities in the libraries</div></div>
   <div class="fact"><div class="fact__num">9 · 8</div><div class="fact__label">threats modelled, entry points mapped</div></div>
@@ -48,6 +51,8 @@ Target: OWASP ASVS level 1, and level 2 for accounts and personal data.
 </div>
 
 ### Entry points
+
+As mapped on 1 Dec 2026. AS-02 to AS-06 were removed with the account on 10 Dec 2026.
 
 | ID | Entry point | Who can reach it | Protection | Tested |
 |---|---|---|---|---|
