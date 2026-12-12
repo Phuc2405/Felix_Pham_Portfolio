@@ -73,7 +73,17 @@ I worked out which party does what and where, which processes the business needs
 
 ### APIs, from the requirements
 
-First Tap · Final Tap · Debt Recovery · First Ride Risk · Transaction Inquiry · Void · Refund. One operation per requirement, all called by the fare system through the payment hub.
+One operation per requirement. The fare system calls each one through the payment hub; the hub runs automatic Debt Recovery itself.
+
+| API | What it does | Who calls it, and when |
+|---|---|---|
+| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. | Fare system, when a rider taps in |
+| Final Tap | Charges the total of a travel cycle as one payment. | Fare system, when the cycle closes: tap out, fare cap or end of the travel period |
+| Debt Recovery | Collects a fare the bank declined after the rider had already travelled. | Payment hub on days 1, 4, 9 and 14; fare system whenever the cardholder pays |
+| First Ride Risk | Asks the card's bank to pay the operator for one ride when recovery has failed. | Fare system, at the end of the travel period |
+| Transaction Inquiry | Looks up the caller's own journeys and payments. | Fare system or operator staff, for a statement or a dispute |
+| Void | Cancels an approved hold before any money moves. | Fare system, when a cycle ends with nothing to charge |
+| Refund | Gives back money already charged, in full or in part. | Fare system, after an overcharge, a double charge or a settled dispute |
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -81,7 +91,7 @@ First Tap · Final Tap · Debt Recovery · First Ride Risk · Transaction Inquir
 
 ### Process flows
 
-Who does what, and when. Pick a process. Read each one top to bottom; a tinted band is one case, and the sentence at its top says when it happens. Click a diagram to open it full size.
+Who does what, and when. Pick a process. Read each one top to bottom; a tinted band is one case, and the sentence at its top says when it happens. Click a diagram to open it over the page, then zoom and drag.
 
 === "Flat fare"
 
@@ -120,32 +130,17 @@ Who does what, and when. Pick a process. Read each one top to bottom; a tinted b
     [![Clearing and settlement: daily file, clearing, funds and report to the operator](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
 
 <details class="fold" markdown>
-<summary>Business case <span class="fold__n">5 pain points, scope</span></summary>
-
-| # | Pain point | Business impact |
-|---|---|---|
-| 1 | No bank card acceptance | Passengers must buy a transit card first; fewer riders |
-| 2 | No real-time revenue view | Finance reconciles takings by hand each day |
-| 3 | No recovery for fares declined after the ride | The fare is simply lost |
-| 4 | Several terminal vendors, no common payment contract | Each one integrates differently with the bank; certification costs more |
-| 5 | No dispute trail | A cardholder's dispute cannot be matched to a journey |
-
-**In scope:** flat and distance fares, automatic and cardholder Debt Recovery, First Ride Risk, daily clearing and settlement. **Out of scope:** transit card issuance, the fare pricing engine, further card schemes.
-
-</details>
-
-<details class="fold" markdown>
 <summary>Requirements and APIs in full <span class="fold__n">7 rows</span></summary>
 
-| REQ-ID | Requirement | API outcomes |
+| REQ-ID | Rules the requirement adds | API outcomes and what each means |
 |---|---|---|
-| `REQ-TRN-01` First Tap | Authorize, open a cycle, keep the token, classify declines as Soft (retry to a limit) or Hard (debt) | Transaction Authorized · First tap failed · Debt recovery required |
-| `REQ-TRN-02` Final Tap | Capture the aggregated fare with the same Soft / Hard logic; reject invalid or duplicate requests | Transaction Captured · Final tap failed · already captured or voided |
-| `REQ-TRN-03` Debt Recovery | Recover the fare automatically or when the cardholder pays; reject invalid, duplicate or resolved cases | Debt Recovery Successful · Invalid card · already recovered |
-| `REQ-TRN-04` First Ride Risk | Only after a failed recovery with an eligible code, capped at one ride | Processed · not eligible · already done |
-| `REQ-TRN-05` Transaction Inquiry | Status and history of the caller's own transactions | Journeys, fares, debt and deny-list status |
-| `REQ-TRN-06` Void | Cancel an authorized hold before money moves | Voided · already voided · not eligible |
-| `REQ-TRN-07` Refund | Return money already captured, in full or in part | Refunded · already refunded · not eligible |
+| `REQ-TRN-01` First Tap | Keep the token. Classify every decline: Soft allows up to three tries, Hard stops at once. Refuse a request with a missing field without calling the bank | <ol class="outcomes"><li><b>Transaction Authorized</b>: approved; the token is kept</li><li><b>First tap failed</b>: Soft decline; the tap may be tried again</li><li><b>First tap failed. Debt recovery required</b>: Soft tries used up; the card is deny-listed and a debt opens</li><li><b>Transaction Declined. Debt Recovery required</b>: Hard decline; no retry, deny list and debt at once</li></ol> |
+| `REQ-TRN-02` Final Tap | Same Soft / Hard rules as First Tap. Capture each cycle once; refuse a duplicate, a late or an invalid request | <ol class="outcomes"><li><b>Transaction Captured</b>: the total is charged and the cycle closes</li><li><b>Final tap failed</b>: Soft decline; tried again later</li><li><b>Final tap failed. Debt recovery required</b>: Soft tries used up; deny list and debt</li><li><b>Transaction Declined. Debt Recovery required</b>: Hard decline; deny list and debt</li><li><b>Already captured or voided</b>: a repeat request; nothing is charged twice</li></ol> |
+| `REQ-TRN-03` Debt Recovery | At most four automatic tries in 14 days; a code the bank will never approve stops them early. The cardholder can pay at any time, even after automatic tries have stopped | <ol class="outcomes"><li><b>Debt Recovery Successful</b>: the debt is paid and the card leaves the deny list</li><li><b>Invalid card for Debt Recovery</b>: the card owes nothing; nothing is charged</li><li><b>Already conducted Debt Recovery</b>: the debt was settled before; nothing is charged twice</li></ol> |
+| `REQ-TRN-04` First Ride Risk | Only after a failed recovery with one of eight eligible codes, and capped at one ride. The card stays on the deny list until the rider pays | <ol class="outcomes"><li><b>Processed successfully</b>: the operator is paid for one ride at most</li><li><b>Not eligible</b>: recovery has not failed yet, or the code is not one of the eight</li><li><b>Already conducted</b>: this debt has had its one ride; nothing is paid twice</li></ol> |
+| `REQ-TRN-05` Transaction Inquiry | Search by card hash, transaction or date range. Only the caller's own transactions | <ol class="outcomes"><li><b>Journey list</b>: each journey with its fare and status</li><li><b>Debt status</b>: what the card still owes, if anything</li><li><b>Deny-list status</b>: whether the gate will accept the card</li><li><b>Not found</b>: unknown, or another merchant's transaction</li></ol> |
+| `REQ-TRN-06` Void | Only an approved hold that was never captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction voided successfully</b>: the hold is released; no money moved</li><li><b>Transaction already voided</b>: a repeat request; nothing changes</li><li><b>Transaction not eligible to void</b>: already captured or declined; a captured fare needs a Refund</li></ol> |
+| `REQ-TRN-07` Refund | Only a captured fare, never more than was captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction refunded successfully</b>: money goes back to the card, in full or in part</li><li><b>Transaction already refunded</b>: nothing is paid back twice</li><li><b>Transaction not eligible to refund</b>: nothing was captured; an uncaptured hold needs a Void</li></ol> |
 
 Every field of every operation is in the download. The [test page](qa.md) traces each requirement to its test cases.
 
@@ -153,7 +148,7 @@ Every field of every operation is in the download. The [test page](qa.md) traces
 
 ## Download
 
-The full pack has the business case, the parties, all six processes as one row per message, the requirements and every API operation's fields and outcomes.
+The full pack also has the business case (pain points, objectives, scope), the parties, all six processes as one row per message, the requirements, and every API operation with its fields and outcomes.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a></div>
 

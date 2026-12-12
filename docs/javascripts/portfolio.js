@@ -1,5 +1,6 @@
 /* Portfolio behaviour: the network of neurons firing behind the page, cards that carry
-   you into a page and back, cards that open into a sheet, folds that open in place.
+   you into a page and back, cards that open into a sheet, folds that open in place, diagrams that open
+   over the page to zoom and drag.
    Works with Material's instant navigation (document$). No dependencies. */
 (function () {
   'use strict';
@@ -352,6 +353,7 @@
 
   function arrive() {
     settle();
+    closeZoom();
     wrapFolds();
     openFoldForHash();
     var here = cleanUrl(location.href), came = prevUrl;
@@ -534,6 +536,234 @@
       d._anim.onfinish = function () { d.open = false; body.style.overflow = ''; d._anim = null; };
     }
   });
+
+  /* ------------------------------------------------------------------
+     5. Diagrams open in place. A link that wraps a picture of a diagram
+        (href to .svg / .png / .jpg) opens it over the page instead of
+        leaving it: zoom with the buttons, the wheel, a pinch or a double
+        tap; drag to look around; Esc, Close or a click on the dark
+        background closes it. Without JavaScript the link still opens
+        the picture on its own.
+     ------------------------------------------------------------------ */
+  var IMAGE_LINK = /\.(svg|png|jpe?g|webp|gif)$/i;
+  var zoom = null;
+
+  function zoomLink(target) {
+    var a = target.closest ? target.closest('.md-typeset a[href]') : null;
+    if (!a || a.hasAttribute('download') || !IMAGE_LINK.test(a.pathname)) return null;
+    return a.querySelector('img') ? a : null;
+  }
+
+  function openZoom(a) {
+    closeZoom();
+    closeSheet(true);
+    var thumb = a.querySelector('img');
+    var z = zoom = {
+      link: a, scale: 1, fit: 1, x: 0, y: 0, w: 0, h: 0,
+      pointers: {}, moved: false, pinch: null, lastTap: 0
+    };
+    z.el = document.createElement('div');
+    z.el.className = 'zoom';
+    z.el.setAttribute('role', 'dialog');
+    z.el.setAttribute('aria-modal', 'true');
+    z.el.setAttribute('aria-label', thumb.alt || 'Diagram');
+    z.el.innerHTML =
+      '<div class="zoom__bar"><span class="zoom__title"></span>' +
+      '<span class="zoom__tools"><button type="button" data-z="out" aria-label="Zoom out">&minus;</button>' +
+      '<span class="zoom__pct" aria-live="polite"></span>' +
+      '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-z="fit">Fit</button>' +
+      '<button type="button" data-z="close" class="zoom__close">Close</button></span></div>' +
+      '<div class="zoom__stage"><img alt="" draggable="false"></div>' +
+      '<p class="zoom__hint">Drag to move. Pinch, scroll or double-tap to zoom.</p>';
+    z.el.querySelector('.zoom__title').textContent = thumb.alt || '';
+    z.stage = z.el.querySelector('.zoom__stage');
+    z.img = z.el.querySelector('.zoom__stage img');
+    z.pct = z.el.querySelector('.zoom__pct');
+    z.img.alt = thumb.alt || '';
+    root.classList.add('zoom-open');
+    document.body.appendChild(z.el);
+
+    function ready() {
+      if (zoom !== z) return;
+      // an SVG without a drawn size reports 0: fall back to its box on the page
+      z.w = z.img.naturalWidth || thumb.naturalWidth || thumb.getBoundingClientRect().width || 1000;
+      z.h = z.img.naturalHeight || thumb.naturalHeight || thumb.getBoundingClientRect().height || 700;
+      fitZoom();
+      z.el.classList.add('is-ready');
+    }
+    z.img.addEventListener('load', ready);
+    z.img.addEventListener('error', function () { if (zoom === z) { closeZoom(); location.href = a.href; } });
+    z.img.src = a.href;
+    if (z.img.complete && z.img.naturalWidth) ready();
+
+    z.stage.addEventListener('pointerdown', zoomDown);
+    z.stage.addEventListener('pointermove', zoomMove);
+    z.stage.addEventListener('pointerup', zoomUp);
+    z.stage.addEventListener('pointercancel', zoomUp);
+    z.stage.addEventListener('wheel', zoomWheel, { passive: false });
+    z.stage.addEventListener('dblclick', function (e) { zoomToggle(e.clientX, e.clientY); });
+    z.el.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-z]');
+      if (b) {
+        var r = z.stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var k = b.getAttribute('data-z');
+        if (k === 'in') zoomBy(1.4, cx, cy);
+        else if (k === 'out') zoomBy(1 / 1.4, cx, cy);
+        else if (k === 'fit') fitZoom();
+        else closeZoom();
+        return;
+      }
+      // a click on the dark background, not on the picture and not the end of a drag, closes it
+      if ((e.target === z.stage || e.target === z.el) && !z.moved) closeZoom();
+    });
+    if (!reduce.matches) z.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    z.el.querySelector('.zoom__close').focus({ preventScroll: true });
+  }
+
+  function closeZoom() {
+    if (!zoom) return;
+    var z = zoom;
+    zoom = null;
+    root.classList.remove('zoom-open');
+    z.el.remove();
+    if (document.body.contains(z.link)) z.link.focus({ preventScroll: true });
+  }
+
+  function zoomLimits() {
+    var z = zoom;
+    return { min: Math.min(z.fit, 1) * 0.5, max: Math.max(4, z.fit * 4) };
+  }
+
+  function placeZoom() {
+    var z = zoom;
+    var r = z.stage.getBoundingClientRect(), w = z.w * z.scale, h = z.h * z.scale;
+    // keep part of the picture on screen; centre it on an axis where it fits
+    if (w <= r.width) z.x = (r.width - w) / 2;
+    else z.x = Math.min(0, Math.max(r.width - w, z.x));
+    if (h <= r.height) z.y = (r.height - h) / 2;
+    else z.y = Math.min(0, Math.max(r.height - h, z.y));
+    // size, not a scale transform, so an SVG redraws sharp at every zoom
+    z.img.style.width = w + 'px';
+    z.img.style.height = h + 'px';
+    z.img.style.transform = 'translate(' + z.x + 'px,' + z.y + 'px)';
+    z.pct.textContent = Math.round(z.scale * 100) + '%';
+  }
+
+  function fitZoom() {
+    var z = zoom;
+    if (!z || !z.w) return;
+    var r = z.stage.getBoundingClientRect();
+    z.fit = Math.min(r.width / z.w, r.height / z.h, 2);
+    z.scale = z.fit;
+    placeZoom();
+  }
+
+  // zoom about a point on the screen, so what is under the finger stays under it
+  function zoomBy(f, cx, cy) {
+    var z = zoom;
+    if (!z || !z.w) return;
+    var lim = zoomLimits(), next = Math.min(lim.max, Math.max(lim.min, z.scale * f));
+    var r = z.stage.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
+    z.x = px - (px - z.x) * next / z.scale;
+    z.y = py - (py - z.y) * next / z.scale;
+    z.scale = next;
+    placeZoom();
+  }
+
+  function zoomToggle(cx, cy) {
+    var z = zoom;
+    if (!z) return;
+    if (z.scale > z.fit * 1.2) fitZoom();
+    else zoomBy(Math.max(2, 1 / z.fit) * z.fit / z.scale, cx, cy);
+  }
+
+  function zoomWheel(e) {
+    e.preventDefault();
+    zoomBy(Math.pow(1.0018, -e.deltaY * (e.deltaMode === 1 ? 16 : 1)), e.clientX, e.clientY);
+  }
+
+  function pinchInfo(z) {
+    var ids = Object.keys(z.pointers);
+    if (ids.length < 2) return null;
+    var a = z.pointers[ids[0]], b = z.pointers[ids[1]];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  }
+
+  function zoomDown(e) {
+    var z = zoom;
+    if (!z || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    try { z.stage.setPointerCapture(e.pointerId); } catch (err) { /* a pointer the browser no longer tracks */ }
+    z.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    z.moved = false;
+    z.start = { x: e.clientX, y: e.clientY };
+    z.pinch = pinchInfo(z);
+    if (e.pointerType !== 'mouse' && !z.pinch) {     // a double tap zooms, like a double click
+      var now = Date.now();
+      if (now - z.lastTap < 300) { zoomToggle(e.clientX, e.clientY); z.lastTap = 0; z.moved = true; }
+      else z.lastTap = now;
+    }
+    z.stage.classList.add('is-dragging');
+  }
+
+  function zoomMove(e) {
+    var z = zoom;
+    if (!z || !z.pointers[e.pointerId]) return;
+    var p = z.pointers[e.pointerId], dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (Math.abs(e.clientX - z.start.x) + Math.abs(e.clientY - z.start.y) > 6) z.moved = true;
+    var now = pinchInfo(z);
+    if (now && z.pinch) {
+      z.x += now.x - z.pinch.x; z.y += now.y - z.pinch.y;
+      zoomBy(now.d / z.pinch.d, now.x, now.y);
+      z.pinch = now;
+      return;
+    }
+    z.x += dx; z.y += dy;
+    placeZoom();
+  }
+
+  function zoomUp(e) {
+    var z = zoom;
+    if (!z) return;
+    delete z.pointers[e.pointerId];
+    z.pinch = pinchInfo(z);
+    if (!Object.keys(z.pointers).length) z.stage.classList.remove('is-dragging');
+  }
+
+  // runs before Material's instant navigation and the page-change animation
+  window.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = zoomLink(e.target);
+    if (!a) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openZoom(a);
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (!zoom) return;
+    var r = zoom.stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeZoom(); }
+    else if (e.key === '+' || e.key === '=') zoomBy(1.4, cx, cy);
+    else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.4, cx, cy);
+    else if (e.key === '0') fitZoom();
+    else if (/^Arrow/.test(e.key)) {
+      e.preventDefault();
+      zoom.x += e.key === 'ArrowLeft' ? 80 : e.key === 'ArrowRight' ? -80 : 0;
+      zoom.y += e.key === 'ArrowUp' ? 80 : e.key === 'ArrowDown' ? -80 : 0;
+      placeZoom();
+    } else if (e.key === 'Tab') {                // keep focus on the buttons while it is open
+      var items = zoom.el.querySelectorAll('button');
+      var first = items[0], lastItem = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastItem.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastItem) { e.preventDefault(); first.focus(); }
+      else if (!zoom.el.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  window.addEventListener('resize', function () { if (zoom) fitZoom(); });
+  window.addEventListener('popstate', closeZoom);
 
   /* ------------------------------------------------------------------ */
   if (window.document$ && typeof window.document$.subscribe === 'function') {
