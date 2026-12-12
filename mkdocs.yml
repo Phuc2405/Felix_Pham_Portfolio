@@ -63,7 +63,7 @@ nav:
           - Engineering: projects/housing-service/engineering.md
       - Haven:
           - projects/haven/index.md
-          - Business requirements: projects/haven/brd.md
+          - Business analysis: projects/haven/brd.md
       - Astrology trend radar: projects/astrology-trends/index.md
 
 not_in_nav: |
