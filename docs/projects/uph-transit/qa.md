@@ -118,7 +118,7 @@ How the tests are designed, how they trace back, and the two state models they w
 
     <div class="wide" markdown>
 
-    [![State-transition test: a trip payment, with the test cases on each move and the refused moves](../../images/uph-transit-qa-trip-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-trip-lifecycle.svg "Open full size")
+    [![Trip payment state diagram drawn by the owner: First Tap, Void, Final Tap and Refund decisions, Transaction Inquiry on every state, with the test cases on each move and the refused moves](../../images/uph-transit-qa-trip-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-trip-lifecycle.svg "Open full size")
 
     </div>
 
@@ -128,7 +128,7 @@ How the tests are designed, how they trace back, and the two state models they w
 
     <div class="wide" markdown>
 
-    [![State-transition test: the debt and the deny list, with the test cases on each move and the refused moves](../../images/uph-transit-qa-debt-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-debt-lifecycle.svg "Open full size")
+    [![Debt state diagram drawn by the owner: Debt Recovery, FRR eligibility and FRR outcomes, with automatic tries, the rider paying at any time, the test cases on each move and the refused calls](../../images/uph-transit-qa-debt-lifecycle.svg){ .flow loading=lazy }](../../images/uph-transit-qa-debt-lifecycle.svg "Open full size")
 
     </div>
 
