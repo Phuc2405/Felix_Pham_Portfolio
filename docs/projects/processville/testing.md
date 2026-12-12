@@ -20,10 +20,10 @@ The app already had thousands of the developer's unit tests. My job was to find 
 Each test case starts from a requirement, goes through a technique chosen for what that requirement looks like, and is traced back to it.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">9</div><div class="fact__label">test scenarios, ranked by what is at risk for a user</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for the requirement</div></div>
-  <div class="fact"><div class="fact__num">36</div><div class="fact__label">test cases, each traced to a requirement and a story</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">gaps the suite does not cover yet, each with the test to add</div></div>
+  <div class="fact"><div class="fact__num">28</div><div class="fact__label">live requirements, each traced to its test cases</div></div>
+  <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
+  <div class="fact"><div class="fact__num">46</div><div class="fact__label">test cases, each naming the technique it comes from</div></div>
+  <div class="fact"><div class="fact__num">7</div><div class="fact__label">gaps found while writing them, each with an action</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -42,10 +42,10 @@ Each test case starts from a requirement, goes through a technique chosen for wh
 
 | Technique | What it means | Where I used it here |
 |---|---|---|
-| Equivalence partitioning (EP) | Split the inputs into groups the app treats the same way; one value stands for its whole group | Feedback images: JPG or PNG accepted, any other type refused |
-| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback message: 5,000 characters, then 5,001. Screen width: 320, 360 and 412 px |
-| Decision table | List every combination of conditions and the outcome each one must give | A record: is it better than the old one, and was it a trial run |
-| State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | The process panel's five stages; a customer from arrival to posted or gone |
+| Equivalence partitioning (EP) | Split the inputs into groups the app treats the same way; one value stands for its whole group | Feedback images: JPG or PNG accepted, anything else refused. Screens: one phone, one tablet, one laptop width |
+| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more. The bank's last entry: 16:44, 16:45, 16:46 |
+| Decision table | List every combination of conditions and the outcome each one must give | A file that breaks two rules at once: which reason the user sees. A record: better or worse, normal play or practice |
+| State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | A customer from arrival to posted or gone; a rejected payment must never be posted |
 
 ### One worked example: feedback limits
 
@@ -53,24 +53,28 @@ Feedback opens the user's own email app, and the dialog first checks what the us
 
 | Step | What it looks like |
 |---|---|
-| Requirement | `REQ-FB1` Feedback opens the user's email app with the message written; `BR-08` sets the limits: message up to 5,000 characters, up to 3 images, JPG or PNG, 5 MB each |
-| Analysis | Four things vary: message length, number of images, image type, image size. Each has an allowed group and a refused group |
-| Technique | BVA for length, count and size: the limit, and just past it. EP for the type: one allowed type, one refused |
-| Test conditions | 5,000 characters accepted · 5,001 refused · 3 images accepted · a 4th refused · PNG accepted · GIF refused · 5 MB accepted · over 5 MB refused |
-| Test cases | `TC-PRV-10` for the refusals; `TC-PRV-07` for a valid message opening the email app |
+| Requirement | `REQ-FB1` Feedback opens the user's email app with the message written; `BR-08` sets the limits: up to 5,000 characters, up to 3 images, JPG or PNG, 5 MB each |
+| Analysis | Four inputs vary: message length, each file's type, each file's size, images already attached. It ends in an email, or a reason |
+| Technique | BVA for length, size and count: the limit, and just past it. EP for the type: JPG and PNG in, GIF out. A decision table for a file that breaks two rules |
+| Test conditions | An empty message is not sent · a GIF is refused · over 5 MB is refused · a 4th image is not added · a file that breaks two rules gives the type reason |
+| Test cases | `TC-PRV-10` for the limits; `TC-PRV-07` for a valid message opening the email app |
 
 One written out:
 
 <div class="aside" markdown>
-**TC-PRV-10 · Feedback: what is over a limit is refused, with the reason**
+**TC-PRV-10 · Feedback form: message and screenshot limits**
 
-**Precondition.** The app is open and the feedback dialog is showing.
+**Precondition.** The app is open in English on a desktop browser. Test files: two 1 MB images (a.jpg, b.png) and a third (d.png); five-mb.png of exactly 5,242,880 bytes; over.jpg one byte larger; anim.gif (1 MB) and big.gif (6 MB); a text of 5,001 characters.
 
-1. Type a message of 5,001 characters. *Expected:* it cannot be sent, and the dialog says the message is too long.
-2. Attach three PNG images, then a fourth. *Expected:* the fourth is refused, and the dialog says three is the limit.
-3. Attach a GIF. *Expected:* refused; only JPG and PNG are allowed.
-4. Attach a 6 MB image. *Expected:* refused, with the 5 MB limit named.
+1. Open Feedback, leave the message empty and press Send by email. *Expected:* no email opens; the form says "Write a few words first."
+2. Paste the 5,001-character text. *Expected:* the field holds exactly 5,000 characters.
+3. Replace the text with one character, then choose five-mb.png. *Expected:* it is added, with its name and size.
+4. Choose over.jpg. *Expected:* refused: "over.jpg: larger than 5 MB".
+5. Drop anim.gif, then big.gif. *Expected:* both refused: "only JPG or PNG images". big.gif gets the type reason, not the size one: type is checked first.
+6. Choose a.jpg and b.png, then paste d.png. *Expected:* the first two are added; d.png is refused: "At most 3 images: d.png was not added".
 </div>
+
+The other cases follow the same shape. They are all in the download below.
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -78,41 +82,67 @@ One written out:
 
 ### The test diagrams
 
-Click a diagram to open it over the page, then zoom and drag.
+How the tests are designed, how they trace back, and the state model they walk. Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+
+=== "Test design"
+
+    **Shows:** the path from a requirement to its test cases: the analysis, the technique chosen and the test conditions, with the feedback form worked through.
+
+    <div class="wide" markdown>
+
+    [![Test design: requirement, analysis, the four techniques, test conditions and test cases, with the feedback limits worked through](../../images/processville-qa-test-design.svg){ .flow loading=lazy }](../../images/processville-qa-test-design.svg "Open full size")
+
+    </div>
+
+=== "Test levels"
+
+    **Shows:** the five levels the tests run at, what each covers, and who owns it: unit and property tests are the developer's, the rest are QA's.
+
+    <div class="wide" markdown>
+
+    [![Test levels: unit and property tests by the developer; browser tests, accessibility, exploratory testing and a real iPhone by QA](../../images/processville-qa-test-levels.svg){ .flow loading=lazy }](../../images/processville-qa-test-levels.svg "Open full size")
+
+    </div>
+
+=== "Traceability"
+
+    **Shows:** each requirement, its user story, and the test cases that cover it.
+
+    <div class="wide" markdown>
+
+    [![Traceability: requirements to user stories to test cases](../../images/processville-qa-traceability.svg){ .flow loading=lazy }](../../images/processville-qa-traceability.svg "Open full size")
+
+    </div>
 
 === "Payment states"
 
-    **When:** a customer walks into the simulated bank. **Ends:** posted and reconciled at night, or nothing posted. A rejected payment and a customer who walks out must post nothing.
+    **When:** a customer walks into the simulated bank. **Ends:** posted and reconciled at night, or nothing posted. Each move carries the test case that walks it; dashed red moves must be refused, and are tested too.
 
-    [![Payment states: arrives, queues, at the desk, then approved and posted, rejected, or walks out](../../images/processville-payment-lifecycle.svg){ .flow loading=lazy }](../../images/processville-payment-lifecycle.svg "Open full size")
+    <div class="wide" markdown>
+
+    [![State-transition test: a customer's payment, with the test case on each move and the refused moves](../../images/processville-qa-payment-lifecycle.svg){ .flow loading=lazy }](../../images/processville-qa-payment-lifecycle.svg "Open full size")
+
+    </div>
 
 <details class="fold" markdown>
-<summary>Scenarios by risk <span class="fold__n">9 scenarios</span></summary>
+<summary>Gaps found while writing the test cases <span class="fold__n">7 gaps</span></summary>
 
-| Scenario | Requirements | Test cases |
+| Gap | Risk if left | Action |
 |---|---|---|
-| A newcomer walks all five stages and switches process halfway | REQ-LP1 to LP3 | TC-LP-01 to 03 |
-| The map zooms with the step, in 2D and 3D | REQ-LP4 | TC-LP-04 |
-| Reading a process on a phone held upright | REQ-MOB1 | TC-MOB-01 to 03 |
-| The sudden question at every screen size | REQ-GM2 | TC-GM-01 to 03 |
-| Accessibility of the three main screens | REQ-I18N2 | TC-A11Y-01 to 03 |
-| Ledger balances, the end-of-day report adds up, load | REQ-SIM2, SIM4, PERF2 | TC-SIM-01 to 04 |
-| No server: data stays on the device, no outside calls, old account keys removed | REQ-ACC1, ACC2, SEC1, GM3 | TC-PRV-01 to 06, 11 |
-| Feedback opens the user's email; the app sends nothing | REQ-FB1 | TC-PRV-07, 10 |
-| The privacy and terms pages describe the app as it is now | REQ-LG1, LG2 | TC-PRV-08, 09, TC-ACC-05 |
+| The form stops typing at 5,000 characters without saying so, while the requirement says it warns | A learner who pastes a long text loses its end without knowing | BA decides: change the criterion, or add a counter |
+| "5 MB" is not stated in bytes | A file one computer calls under 5 MB is refused | State the limit in bytes in the rule |
+| Is a customer arriving at exactly 16:45 let in? | Two readers expect two answers | BA fixes the edge; TC-SIM-05 tests 16:44, 16:45, 16:46 |
+| Closing time: 17:00 in the rule, 17:15 in the app's report | The lesson and the simulation teach two times | BA aligns the rule and the app |
+| A sudden question with no answer is still being clarified | TC-GM-03's expected result can change | Close the open question, then confirm the case |
+| "No desk hidden" has no measure | Two testers judge the same view differently | A measurable rule, so TC-LP-04 can be automated |
+| The 3D triangle budget has no number | No test case can check it from outside | BA states it, or leaves it to the developer's checks |
 
 </details>
 
-<details class="fold" markdown>
-<summary>What the suite does not cover yet <span class="fold__n">4 gaps</span></summary>
+## Download
 
-| Gap | Risk if untested | Test to add |
-|---|---|---|
-| The sudden question arrives at random | It could be cut off on a small screen and nobody would see it | A seed, or a switch in the development build, so the test can summon it |
-| The map zoom has no automated test | A step's desks drift out of view after a change | A browser test that checks every desk of the step is in view |
-| No real iPhone | Safari handles the drag sheet differently from Chromium | One run on a real phone each release |
-| A computer with no email app | Feedback opens nothing, and the user does not know why | Once the owner decides (Q-08): the address shows with a copy button |
+The test case pack has the requirements and rules, the RTM, all 46 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list. The diagrams come as PNG pictures anyone can open.
 
-</details>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn" href="../../../downloads/Processville-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
