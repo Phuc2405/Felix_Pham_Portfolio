@@ -22,14 +22,14 @@ tags:
 
 ## In short
 
-After the engagement I turned the public case study into a working simulation: tap a test card in, ride, force a decline after the ride, and watch each message move between the six parties. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
+After the engagement I turned the public case study into a working simulation. Pick one of 25 scenarios, choose the code the bank answers with, and watch each message move between the six parties, step by step. You can also ride freely with a test card, or send 32 deliberately wrong API calls. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
 
 The same 40 test cases from the [test page](qa.md) run against it, along with tests for the gaps that page lists and complete rides from start to finish. Building it surfaced two rules the case study had not settled, and I decided both.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">40 / 40</div><div class="fact__label">case-study test cases pass on the simulation</div></div>
   <div class="fact"><div class="fact__num">67 / 67</div><div class="fact__label">cases, gaps and full rides, runnable on the page itself</div></div>
-  <div class="fact"><div class="fact__num">50 / 50</div><div class="fact__label">click-through checks in a real browser, phone and desktop</div></div>
+  <div class="fact"><div class="fact__num">204 / 204</div><div class="fact__label">click-through checks in a real browser, phone and desktop</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">network requests: the page is not allowed to make any</div></div>
 </div>
 
@@ -54,7 +54,7 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 | Decision | Dead end for automatic collection only. The rider can always pay by cash, card or online, and paying lifts the block |
 | In the transition table | Three new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
 | Tests | Three full rides, JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
-| On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end demo](https://uph-transit-sim.vercel.app/?demo=deadend) |
+| On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -105,8 +105,8 @@ The same 40 test cases from the [test page](qa.md) run against it, along with te
 
 | Suite | Where | Result |
 |---|---|---|
-| Unit and rule tests, including the 40 cases, 10 gaps, 17 full rides and both languages | Command line | <span class="st st--ok">83 of 83 pass</span> |
-| Click-through of the real page, English at 1280 px and Vietnamese at 390 px, including that nothing on the page moves while the diagram plays | Headless browser | <span class="st st--ok">50 of 50 pass</span> |
+| Unit and rule tests: the 40 cases, 10 gaps, 17 full rides, every scenario and bank code, every wrong API call, both languages | Command line | <span class="st st--ok">108 of 108 pass</span> |
+| Click-through of the real page, English at 1280 px and Vietnamese at 390 px: all 25 scenarios and 32 wrong API calls, text contrast and size, and that nothing on the page moves while the diagram plays | Headless browser | <span class="st st--ok">204 of 204 pass</span> |
 | The live site: security headers present, only the page files served, no console errors | Production | <span class="st st--ok">Pass</span> |
 
 </details>

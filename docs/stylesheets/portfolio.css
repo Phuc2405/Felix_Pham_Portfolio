@@ -510,6 +510,53 @@
   border: 1px solid var(--line, #2a3340); border-radius: 6px;
 }
 
+/* numbered outcomes inside a table cell */
+.md-typeset td ol.outcomes { margin: 0 0 0 1.1rem; padding: 0; }
+.md-typeset td ol.outcomes li { margin: 0 0 0.3rem; padding-left: 0.1rem; }
+.md-typeset td ol.outcomes li:last-child { margin-bottom: 0; }
+.md-typeset td ol.outcomes b { color: var(--ink); font-weight: 600; }
+
+/* a diagram that links to itself shows it can be opened */
+.md-typeset a:has(> img) { cursor: zoom-in; }
+
+/* ---------- Zoom: a diagram opened over the page (portfolio.js §5) ---------- */
+.zoom-open, .zoom-open body { overflow: hidden; }
+.zoom {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column;
+  background: #070b10;
+  color: var(--ink);
+}
+.zoom__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+  padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); background: var(--panel-2);
+}
+.zoom__title { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zoom__tools { display: flex; align-items: center; gap: 0.35rem; flex: none; }
+.zoom__tools button {
+  min-width: 2.2rem; height: 2.2rem; padding: 0 0.7rem;
+  font: 600 0.74rem/1 var(--md-text-font-family, inherit); color: var(--ink-soft);
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; cursor: pointer;
+}
+.zoom__tools button[data-z="in"], .zoom__tools button[data-z="out"] { font-size: 1rem; padding: 0; }
+.zoom__tools button:hover, .zoom__tools button:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+.zoom__tools .zoom__close { color: var(--ink); border-color: var(--accent); }
+.zoom__pct { min-width: 3rem; text-align: center; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.zoom__stage { position: relative; flex: 1; overflow: hidden; touch-action: none; cursor: grab; }
+.zoom__stage.is-dragging { cursor: grabbing; }
+.zoom__stage img {
+  position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0;
+  background: #fff; border-radius: 4px; user-select: none; -webkit-user-drag: none;
+  opacity: 0;
+}
+.zoom.is-ready .zoom__stage img { opacity: 1; }
+.zoom__hint { margin: 0; padding: 0.4rem 0.8rem; font-size: 0.68rem; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 30em) {
+  .zoom__bar { flex-wrap: wrap; }
+  .zoom__title { flex-basis: 100%; }
+  .zoom__tools { width: 100%; justify-content: space-between; }
+}
+
 /* ---------- Motion ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 

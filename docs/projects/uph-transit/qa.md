@@ -77,9 +77,9 @@ The other 39 follow the same shape. They are all in the download below.
 <details class="fold" markdown>
 <summary>The two flow diagrams <span class="fold__n">core journey, after a decline</span></summary>
 
-![Core journey flow: First Tap, Final Tap, Void, Refund and Transaction Inquiry, driven by the decline type](../../images/uph-transit-core-journey-flow.png)
+[![Core journey flow: First Tap, Final Tap, Void, Refund and Transaction Inquiry, driven by the decline type](../../images/uph-transit-core-journey-flow.png){ loading=lazy }](../../images/uph-transit-core-journey-flow.png "Open full size")
 
-![Post-decline flow: Transaction Declined into Debt Recovery, and a failed Debt Recovery into First Ride Risk](../../images/uph-transit-post-decline-flow.png)
+[![Post-decline flow: Transaction Declined into Debt Recovery, and a failed Debt Recovery into First Ride Risk](../../images/uph-transit-post-decline-flow.png){ loading=lazy }](../../images/uph-transit-post-decline-flow.png "Open full size")
 
 Two rules were settled after these were drawn. A successful FRR does not lift the block: the card stays on the deny list until the rider pays. And the rider can pay at any time, even after automatic Debt Recovery has failed.
 
