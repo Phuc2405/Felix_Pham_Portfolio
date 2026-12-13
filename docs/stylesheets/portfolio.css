@@ -241,7 +241,10 @@
 /* About page rhythm: a section heading sits close to the block before it */
 .md-typeset .timeline + h2,
 .md-typeset .facts + h2,
-.md-typeset .aside + h2 { margin-top: 1.2rem; }
+.md-typeset .aside + h2,
+.md-typeset .matrix-wrap + h2,
+.md-typeset .kit + h2 { margin-top: 1.2rem; }
+.md-typeset .chain + .kit { margin-top: 0.6rem; }
 .facts { margin-bottom: 1rem; }
 .steps { margin-bottom: 0.4rem; }
 .steps + .aside { margin-top: 0.6rem; }
@@ -270,7 +273,7 @@
 
 /* ---------- Kit: grouped lists of tools, domains, rules ---------- */
 /* ---------- Skills matrix: skill × project, a tick links to the proof ---------- */
-.matrix-wrap { overflow-x: auto; margin: 1rem 0 2rem; border-top: 1px solid var(--line-strong); }
+.matrix-wrap { overflow-x: auto; margin: 1rem 0 1rem; border-top: 1px solid var(--line-strong); }
 .md-typeset table.matrix { display: table; width: 100%; border-collapse: collapse; font-size: 0.74rem; background: none; border: 0; box-shadow: none; }
 .md-typeset .matrix th, .md-typeset .matrix td { padding: 0.6rem 0.6rem; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; background: none; color: var(--ink-soft); line-height: 1.5; }
 .md-typeset .matrix thead th { font-size: 0.66rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; vertical-align: bottom; text-align: left; }
@@ -292,7 +295,7 @@
   .md-typeset .matrix tr.matrix__group span { position: sticky; left: 0.6rem; }   /* group label stays put while the table scrolls */
 }
 
-.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin: 1rem 0 2rem; }
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin: 1rem 0 1rem; }
 .kit__group { background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.85rem 1rem 0.9rem; }
 .kit__group .label { color: var(--ink); margin-bottom: 0.6rem; }
 .md-typeset .kit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -528,6 +531,7 @@
 
 /* a row of boxes joined by a line: states, stages */
 .chain { display: flex; flex-wrap: wrap; gap: 0.5rem 0; margin: 1.1rem 0 1.3rem; }
+.chain:has(+ .kit) { margin-bottom: 0.6rem; }
 .chain > div {
   position: relative;
   flex: 1 1 8.5rem;
