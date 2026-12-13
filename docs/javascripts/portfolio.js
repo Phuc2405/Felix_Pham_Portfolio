@@ -34,7 +34,7 @@
      ------------------------------------------------------------------ */
   // deep blue page; the net is honey amber, and what fires, travels or grows is a brighter, paler amber
   var INK = '240,166,36', BRASS = '255,206,110', PAPER = 'rgb(6,18,43)';
-  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 2, MAX_GROWN = 14;
+  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 12, MAX_GROWTHS = 2, MAX_GROWN = 14;
   var RIBBON = 8;                                    // samples along one growing line
   var LINE_A = [0.46, 0.32, 0.19];                   // line strength: short, middling, long
   var canvas = document.createElement('canvas');
@@ -231,7 +231,7 @@
   // a new connection: one point lights up and starts a line towards its neighbour
   function birth() {
     var fb = waiting.pop(), from = Math.random() < 0.5 ? fb.a : fb.b;
-    from.hot = Math.max(from.hot, 0.6);
+    from.hot = Math.max(from.hot, 0.35);
     sprouts.push({ fb: fb, from: from, t: 0 });
   }
 
@@ -242,9 +242,9 @@
     for (var i = 0; i < cell.fibres.length; i++) {
       var fb = cell.fibres[i];
       if (fb === via || fb.dying || signals.length >= MAX_SIGNALS) continue;
-      if (Math.random() < Math.min(0.7, energy * 0.3)) {
+      if (Math.random() < Math.min(0.5, energy * 0.22)) {
         var dx = fb.b.hx - fb.a.hx, dy = fb.b.hy - fb.a.hy;
-        signals.push({ fb: fb, from: cell, t: 0, v: rand(95, 150) / (Math.sqrt(dx * dx + dy * dy) || 1), energy: energy * 0.82 });
+        signals.push({ fb: fb, from: cell, t: 0, v: rand(95, 150) / (Math.sqrt(dx * dx + dy * dy) || 1), energy: energy * 0.7 });
       }
     }
   }
@@ -292,7 +292,7 @@
     for (i = 0; i < cells.length; i++) {
       var c = cells[i];
       // a slow drift around the resting place, plus the pointer's pull, followed on a spring
-      var tx = c.hx + Math.sin(clock * c.f1 + c.ph) * 5, ty = c.hy + Math.cos(clock * c.f2 + c.ph) * 5;
+      var tx = c.hx + Math.sin(clock * c.f1 + c.ph) * 3, ty = c.hy + Math.cos(clock * c.f2 + c.ph) * 3;
       if (live) { pull(c.hx, c.hy); tx += pullOut.x; ty += pullOut.y; }
       c.vx += ((tx - c.x) * SPRING - c.vx * DAMP) * dt;
       c.vy += ((ty - c.y) * SPRING - c.vy * DAMP) * dt;
@@ -347,23 +347,23 @@
       sp.t += dt / 0.9;
       if (sp.t < 1) continue;
       sprouts.splice(i, 1);
-      sp.fb.born = clock; sp.fb.flash = 3;
+      sp.fb.born = clock; sp.fb.flash = 1.5;
       link(sp.fb);
     }
     if (total && 1 - (waiting.length + sprouts.length) / total - composedAt > 0.05 || (!waiting.length && !sprouts.length && composedAt < 1)) compose();
 
     nextSpark -= dt;
     if (nextSpark <= 0 && cells.length) {         // the net is never quite silent
-      nextSpark = rand(1.1, 2.4);
+      nextSpark = rand(3.5, 7);
       fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
     }
     nextGrowth -= dt;
     if (nextGrowth <= 0 && cells.length) {        // and it keeps learning on its own
-      nextGrowth = rand(4, 7);
+      nextGrowth = rand(9, 15);
       var from = cells[Math.floor(Math.random() * cells.length)];
       grow(from, candidates(from));
     }
-    if (live && pointer.travel > 400) {           // moving through the net teaches it
+    if (live && pointer.travel > 900) {           // moving through the net teaches it
       pointer.travel = 0;
       growNear(pointer.x, pointer.y);
     }
@@ -405,7 +405,7 @@
 
     // connections being made
     ctx.lineWidth = 1.1;
-    ctx.strokeStyle = 'rgba(' + BRASS + ',0.7)';
+    ctx.strokeStyle = 'rgba(' + BRASS + ',0.45)';
     ctx.beginPath();
     for (i = 0; i < sprouts.length; i++) {
       var sp = sprouts[i], to = sp.fb.a === sp.from ? sp.fb.b : sp.fb.a;
@@ -441,13 +441,13 @@
     var linked = false;
     ctx.lineWidth = 1;
     if (live) {
-      var reach = 190 + 80 * pointer.grab;
+      var reach = 140 + 80 * pointer.grab;
       for (i = 0; i < cells.length; i++) {
         c = cells[i];
         var cd = Math.sqrt((c.x - pointer.x) * (c.x - pointer.x) + (c.y - pointer.y) * (c.y - pointer.y));
         if (cd >= reach) continue;
         linked = true;
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.26 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.04) + ')';
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.12 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.04) + ')';
         ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(c.x, c.y); ctx.stroke();
       }
     }
