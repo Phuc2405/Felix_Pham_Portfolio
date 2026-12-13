@@ -207,7 +207,15 @@
 
 /* ---------- Timeline (plain list with dates) ---------- */
 .timeline { margin: 0.8rem 0 1.4rem; }
-.md-typeset .timeline + h2 { margin-top: 1.2rem; }   /* Experience → Education: one section, not two far apart */
+/* About page rhythm: a section heading sits close to the block before it (owner: gaps were too wide) */
+.md-typeset .timeline + h2,
+.md-typeset .facts + h2,
+.md-typeset .aside + h2 { margin-top: 1.2rem; }
+.facts { margin-bottom: 1rem; }
+.steps { margin-bottom: 0.4rem; }
+.steps + .aside { margin-top: 0.6rem; }
+.md-typeset .aside ol { margin: 0.4rem 0 0.5rem 1.2rem; }
+.md-typeset .aside ol li { margin-bottom: 0.15rem; }
 .tl-item { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
 .tl-date { color: var(--muted); font-size: 0.74rem; padding-top: 0.12rem; }
 .tl-title { font-weight: 650; }
