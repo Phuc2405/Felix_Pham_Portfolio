@@ -17,7 +17,7 @@ tags:
 
 ## In short
 
-After the engagement I turned the public case study into a working simulation. Pick one of 25 scenarios, choose the code the bank answers with, and watch each message move between the six parties, step by step. You can also ride freely with a test card, or send 32 deliberately wrong API calls. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
+After the engagement I turned the public case study into a working simulation. Pick one of 25 scenarios, choose the code the bank answers with, and watch each message move between the six parties, step by step. You can also ride freely with a test card, or send 34 deliberately wrong API calls. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
 
 It is built straight from the [business analysis](ba.md): the seven requirements, the six processes and the state diagrams on the [QA page](qa.md). Building it surfaced two rules the case study had not settled; the worked example below shows one.
 
@@ -208,7 +208,7 @@ With it goes the terminal data: unattended, contactless chip, no PIN pad, and on
 
 **Assumed where the case study is silent**, among others: three Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
 
-**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries a masked card number and a hash, not the chip data listed above; there is no real cryptogram or 3-D Secure challenge, and those steps are labelled as simulated. Real settlement files, fees or chargebacks.
+**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries stand-in chip data with no real cryptogram, and there is no 3-D Secure challenge; those steps are labelled as simulated. Real settlement files, fees or chargebacks.
 
 </details>
 

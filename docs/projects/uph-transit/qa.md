@@ -23,7 +23,7 @@ In all: 40 test cases traced to 7 requirements, plus a written list of what the 
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the state diagrams</div></div>
   <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
   <div class="fact"><div class="fact__num">40</div><div class="fact__label">test cases, one per branch, traced in the RTM</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">gaps the suite does not cover yet, each with the test to add</div></div>
+  <div class="fact"><div class="fact__num">5</div><div class="fact__label">gaps the suite does not cover yet, each with the test to add</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -150,7 +150,7 @@ A caller outside the network always gets the generic "Transaction not found", so
 </details>
 
 <details class="fold" markdown>
-<summary>What the suite does not cover yet <span class="fold__n">4 gaps</span></summary>
+<summary>What the suite does not cover yet <span class="fold__n">5 gaps</span></summary>
 
 | Gap | Risk if untested | Test to add |
 |---|---|---|
@@ -158,8 +158,9 @@ A caller outside the network always gets the generic "Transaction not found", so
 | The same request sent twice | A client retry charges the rider twice | Replay a request; only one transaction exists |
 | Partial refund, or a refund above the captured amount | Over-refund in a fare dispute | Partial refund is accepted; too large is refused |
 | Deny list after FRR, and paying after a failed recovery | A card unblocked without payment, or a rider who wants to pay locked out | Gate refuses the card after FRR; paying lifts the block |
+| A tap request without its chip data (EMV) | A tap that cannot be proved to come from the real card reaches the bank | First Tap, and a debt paid by tapping, are refused before the bank is asked |
 
-On the simulation I later wrote test cases for all four (GAP-01 to GAP-10), and one for a Hard decline at the first tap (GAP-11).
+On the simulation I later wrote test cases for the first four (GAP-01 to GAP-10), one for a Hard decline at the first tap (GAP-11), and two for a tap without its chip data (GAP-12, GAP-13).
 
 </details>
 
