@@ -75,6 +75,8 @@ Every change runs the same checks in the same order, and each refusal has a name
 
 Accept adds two more: the time must not clash with another accepted job, and the wallet must cover the fee.
 
+**Each check is drawn step by step** in [the process flows](#the-process-flows) below.
+
 ### Business rules and open questions
 
 A **business rule** is one sentence the system must always obey, with the function in the code that enforces it. An **open question** is a case the code does not answer yet, written with why it matters and a proposal.
@@ -89,6 +91,68 @@ A **business rule** is one sentence the system must always obey, with the functi
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
+
+### The process flows
+
+One diagram per process: what is checked, in which order, and how it ends. Click a diagram to open it over the page, then zoom and drag.
+
+<div class="cards cards--diagrams">
+  <a class="card" href="../../../images/housing-service-booking-process.svg" title="Open full size"><img src="../../../images/housing-service-booking-process.svg" alt="One booking from search to review: who does each step, customer, provider and server" loading="lazy"><span class="card__title">1. One booking, from search to review</span><span class="card__text"><b>When:</b> a customer needs a provider. <b>Ends:</b> completed and reviewed, or declined.</span></a>
+  <a class="card" href="../../../images/housing-service-booking-create-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-create-checks.svg" alt="Checks when a booking request is sent: own service, notice, slot clash, then saved as Requested or refused with a named error" loading="lazy"><span class="card__title">2. Sending a booking request</span><span class="card__text"><b>When:</b> Send request is pressed. <b>Ends:</b> saved as Requested and the provider is told, or refused with a named error.</span></a>
+  <a class="card" href="../../../images/housing-service-booking-slots.svg" title="Open full size"><img src="../../../images/housing-service-booking-slots.svg" alt="Free slots: half-hour starts inside working hours, at least one hour ahead, skipping accepted jobs" loading="lazy"><span class="card__title">3. Which times are offered</span><span class="card__text"><b>When:</b> the customer picks a day. <b>Ends:</b> each 30-minute slot is shown or hidden.</span></a>
+  <a class="card" href="../../../images/housing-service-booking-quote.svg" title="Open full size"><img src="../../../images/housing-service-booking-quote.svg" alt="Quote: the higher of the package price and the hourly rate times the duration, rounded to 1,000 đ" loading="lazy"><span class="card__title">4. How the price is set</span><span class="card__text"><b>When:</b> a service and a time are picked. <b>Ends:</b> the fixed price is the package price or the hourly amount.</span></a>
+  <a class="card" href="../../../images/housing-service-booking-edit-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-edit-checks.svg" alt="Checks when a customer edits a requested booking: time, address and note" loading="lazy"><span class="card__title">5. Customer edits a booking</span><span class="card__text"><b>When:</b> Save changes is pressed while Requested. <b>Ends:</b> saved and the provider is told, or refused.</span></a>
+  <a class="card" href="../../../images/housing-service-booking-transition-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-transition-checks.svg" alt="The five checks on a state change: not found, forbidden, conflict, invalid move, validation" loading="lazy"><span class="card__title">6. A status button is pressed</span><span class="card__text"><b>When:</b> any status button is pressed. <b>Ends:</b> the new state is saved and the other side is told, or refused.</span></a>
+  <a class="card" href="../../../images/housing-service-wallet-accept-checks.svg" title="Open full size"><img src="../../../images/housing-service-wallet-accept-checks.svg" alt="Wallet on Accept and on Complete: usable money must cover the fee; the fee is taken once on completion" loading="lazy"><span class="card__title">7. The wallet on accept and complete</span><span class="card__text"><b>When:</b> the provider presses Accept. <b>Ends:</b> the fee is taken on Complete, or released on cancel.</span></a>
+  <a class="card" href="../../../images/housing-service-provider-search.svg" title="Open full size"><img src="../../../images/housing-service-provider-search.svg" alt="Provider search: role, distance, service radius, skills and filters, then sorting" loading="lazy"><span class="card__title">8. Who appears in search</span><span class="card__text"><b>When:</b> the customer opens Search. <b>Ends:</b> up to 30 providers, sorted.</span></a>
+  <a class="card" href="../../../images/housing-service-pii-release.svg" title="Open full size"><img src="../../../images/housing-service-pii-release.svg" alt="Release of personal details: the public part, the customer&#x27;s own address, or full details while the job is live" loading="lazy"><span class="card__title">9. Who sees the address and phones</span><span class="card__text"><b>When:</b> booking details are opened. <b>Ends:</b> the public part only, the customer&#x27;s own address, or full details.</span></a>
+  <a class="card" href="../../../images/housing-service-review-checks.svg" title="Open full size"><img src="../../../images/housing-service-review-checks.svg" alt="Review checks: only the customer of a completed booking, once, 1 to 5 stars" loading="lazy"><span class="card__title">10. Writing a review</span><span class="card__text"><b>When:</b> Send review is pressed. <b>Ends:</b> the review is saved and the score recalculated, or refused.</span></a>
+</div>
+
+### Who uses the app, and for what
+
+**Shows:** what customers and providers use the app for. Both are signed-in users, so they share the cases in the bottom row; one person can hold both roles. The diagram is wide: scroll sideways, or click it to open it over the page.
+
+<div class="wide" markdown>
+
+[![Use cases: the customer and the provider, both signed-in users, and the cases each starts, from finding a provider to topping up the wallet](../../images/housing-service-use-cases.svg){ .flow loading=lazy }](../../images/housing-service-use-cases.svg "Open full size")
+
+</div>
+
+### The sequences
+
+In what order the parts call each other, for three requests.
+
+=== "Create a booking"
+
+    **When:** the customer sends a request. **Ends:** the booking is saved and the provider is told, or refused.
+
+    <div class="wide" markdown>
+
+    [![Sequence: create a booking, from the app through the rules layer to the database function, the trigger and the provider's notification](../../images/housing-service-seq-create-booking.svg){ .flow loading=lazy }](../../images/housing-service-seq-create-booking.svg "Open full size")
+
+    </div>
+
+=== "Chat"
+
+    **When:** a message is sent. **Ends:** the other person sees it live, with one unread notification per chat.
+
+    <div class="wide" markdown>
+
+    [![Sequence: chat, a message saved, the live update to the other person and the merged notification](../../images/housing-service-seq-chat.svg){ .flow loading=lazy }](../../images/housing-service-seq-chat.svg "Open full size")
+
+    </div>
+
+=== "Wallet top-up"
+
+    **When:** a provider asks to top up. **Ends:** the bank's message credits the wallet once, or the code expires.
+
+    <div class="wide" markdown>
+
+    [![Sequence: wallet top-up, a one-off code, the bank transfer, the payment notice and the single credit](../../images/housing-service-seq-wallet-topup.svg){ .flow loading=lazy }](../../images/housing-service-seq-wallet-topup.svg "Open full size")
+
+    </div>
+
 
 <details class="fold" markdown>
 <summary>Business rules: lifecycle and booking <span class="fold__n">BR-01 to 11</span></summary>
@@ -208,4 +272,10 @@ The body is the service and the ward. It never carries an address or a phone num
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a></div>
+## Download
+
+The pack also has the use cases, the booking states, the checks and every business rule with the function that enforces it, in one table each. The diagrams come as PNG pictures anyone can open.
+
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/Home-Service-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../qa/">Quality assurance (QA)</a></div>
