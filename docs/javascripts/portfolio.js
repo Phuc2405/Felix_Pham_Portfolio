@@ -28,8 +28,8 @@
         grow towards it, pressing fires every point in reach and starts
         new growth there, and dragging pulls the net along.
      ------------------------------------------------------------------ */
-  // deep blue page; the net is gold, and what fires, travels or grows is a brighter, paler yellow
-  var INK = '240,198,84', BRASS = '255,226,146', PAPER = 'rgb(6,18,43)';
+  // deep blue page; the net is honey amber, and what fires, travels or grows is a brighter, paler amber
+  var INK = '240,166,36', BRASS = '255,206,110', PAPER = 'rgb(6,18,43)';
   var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 2, MAX_GROWN = 14;
   var RIBBON = 8;                                    // samples along one growing line
   var LINE_A = [0.46, 0.32, 0.19];                   // line strength: short, middling, long

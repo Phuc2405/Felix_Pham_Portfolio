@@ -16,7 +16,7 @@
   --muted: #8b929b;
   --line: #1b2f52;
   --line-strong: #2b446f;
-  --accent: #c9a25a;       /* brass */
+  --accent: #e6a32e;       /* honey amber */
   --accent-soft: #0f2040;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -38,7 +38,7 @@
   --md-primary-bg-color: var(--ink);
   --md-primary-bg-color--light: var(--ink-soft);
   --md-accent-fg-color: var(--accent);
-  --md-accent-fg-color--transparent: #c9a25a1a;
+  --md-accent-fg-color--transparent: #e6a32e1a;
   --md-typeset-color: var(--ink);
   --md-typeset-a-color: var(--accent);
   --md-typeset-table-color: var(--line);
