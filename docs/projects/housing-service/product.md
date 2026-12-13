@@ -1,7 +1,5 @@
 ---
 title: Product · Home-service marketplace
-tags:
-  - Home-service marketplace
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>

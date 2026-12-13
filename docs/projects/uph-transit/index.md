@@ -2,8 +2,6 @@
 title: UPH Transit Payments
 hide:
   - toc
-tags:
-  - Unified Payment Hub
 ---
 
 # UPH Transit Payments

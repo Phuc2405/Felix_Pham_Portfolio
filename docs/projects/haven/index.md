@@ -2,8 +2,6 @@
 title: Haven
 hide:
   - toc
-tags:
-  - Haven
 ---
 
 # Haven

@@ -1,5 +1,7 @@
 ---
 title: Business analysis · Ngũ Thuật
+tags:
+  - ITBA
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

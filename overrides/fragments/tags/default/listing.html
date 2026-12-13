@@ -1,0 +1,22 @@
+{#- Tag listing: show the project before the page name, so four "Business analysis" pages can be told apart. -#}
+{% macro render(listing) %}
+  {{ listing.content }}
+  <ul>
+    {% for mapping in listing.mappings %}
+      {% set item = mapping.item %}
+      <li>
+        <a href="{{ item.url | url }}">
+          {%- if item.parent and item.parent.title and item.parent.title != item.title and item.parent.title != "Projects" -%}
+            {{ item.parent.title }} · {{ item.title }}
+          {%- else -%}
+            {{ item.title }}
+          {%- endif -%}
+        </a>
+      </li>
+    {% endfor %}
+    {% for child in listing %}
+      <li style="list-style-type:none">{{ render(child) }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{{ render(listing) }}

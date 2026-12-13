@@ -1,8 +1,7 @@
 ---
 title: Quality assurance · UPH Transit Payments
 tags:
-    - Unified Payment Hub
-    - Tester
+  - Tester
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
