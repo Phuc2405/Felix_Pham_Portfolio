@@ -18,9 +18,9 @@ hide:
 
 <div class="facts">
   <div class="fact"><div class="fact__num">2+ years</div><div class="fact__label">in fintech and insurance</div></div>
-  <div class="fact"><div class="fact__num">12,000</div><div class="fact__label">transit card transactions through the payment hub I analysed and tested</div></div>
+  <div class="fact"><div class="fact__num">8 projects</div><div class="fact__label">across 3 companies: payments, insurance and market research</div></div>
   <div class="fact"><div class="fact__num">1 of 6</div><div class="fact__label">chosen from 4,000+ applicants, Generali Management Trainee 2022</div></div>
-  <div class="fact"><div class="fact__num">6.75 / 7</div><div class="fact__label">GPA, Master of IT at QUT</div></div>
+  <div class="fact"><div class="fact__num">6.75 / 7</div><div class="fact__label">current GPA, Master of IT at QUT (graduating 2027)</div></div>
 </div>
 
 ## How I work
@@ -35,7 +35,15 @@ I start from the business problem and work down to the test that proves it is so
 </div>
 
 <div class="aside" markdown>
-**On my personal projects.** I run them with a role-based AI workflow I designed and built myself. I wrote the rule book each role follows and the process every project goes through: what each role must deliver, how work is handed from one role to the next, and what is checked before anything is released. That keeps every project to the same standard. I decide the goals and requirements, have an assistant draft the work for each role, and then review, correct and sign off every piece. Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects).
+**On my personal projects.** Each one starts from a real problem: one I face myself or one I see other people struggling with. I analyse the situation first, then have AI assistants build the solution inside a role-based workflow I designed. Every project follows the same flow, planned step by step on a timeline:
+
+1. **Problem.** What goes wrong today and who it affects.
+2. **Analysis.** Requirements, process models and business rules, written before anything is built.
+3. **Build.** An assistant drafts each role's work to my written rules; I review, correct and sign off every piece.
+4. **Check.** Every requirement is traced to a test, and nothing goes live until its checks pass.
+5. **Improve.** Each enhancement goes back through the same analysis and checks, so a change does not break what already works.
+
+Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects).
 </div>
 
 ## Experience
@@ -64,7 +72,7 @@ I start from the business problem and work down to the test that proves it is so
   <div class="tl-item">
     <div class="tl-date">Expected 2027</div>
     <div><div class="tl-title">Master of Information Technology, Process Analytics and Automation <span class="tl-org">· QUT</span></div>
-    <p>GPA 6.75 / 7. QUT Executive Deans' Commendation for Academic Excellence Prize.</p></div>
+    <p>Current GPA 6.75 / 7 (in progress). QUT Executive Deans' Commendation for Academic Excellence Prize.</p></div>
   </div>
   <div class="tl-item">
     <div class="tl-date">2018 – 2022</div>
