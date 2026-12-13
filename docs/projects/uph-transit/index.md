@@ -8,7 +8,7 @@ tags:
 
 # UPH Transit Payments
 
-<div class="pmeta"><span><b>Role</b> IT Business Analyst and Tester</span><span><b>When</b> 2024–2025</span><span><b>Domain</b> Card payments through a payment gateway</span></div>
+<div class="pmeta"><span><b>When</b> 2024–2025</span><span><b>Domain</b> Card payments through a payment gateway</span></div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://uph-transit-sim.vercel.app">Open the simulation</a></div>
 
