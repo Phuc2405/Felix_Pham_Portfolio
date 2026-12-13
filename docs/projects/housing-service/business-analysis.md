@@ -94,20 +94,107 @@ A **business rule** is one sentence the system must always obey, with the functi
 
 ### The process flows
 
-One diagram per process: what is checked, in which order, and how it ends. Click a diagram to open it over the page, then zoom and drag.
+One diagram per process: what is checked, in which order, and how it ends. Pick a process. Click a diagram to open it over the page, then zoom and drag.
 
-<div class="cards cards--diagrams">
-  <a class="card" href="../../../images/housing-service-booking-process.svg" title="Open full size"><img src="../../../images/housing-service-booking-process.svg" alt="One booking from search to review: who does each step, customer, provider and server" loading="lazy"><span class="card__title">1. One booking, from search to review</span><span class="card__text"><b>When:</b> a customer needs a provider. <b>Ends:</b> completed and reviewed, or declined.</span></a>
-  <a class="card" href="../../../images/housing-service-booking-create-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-create-checks.svg" alt="Checks when a booking request is sent: own service, notice, slot clash, then saved as Requested or refused with a named error" loading="lazy"><span class="card__title">2. Sending a booking request</span><span class="card__text"><b>When:</b> Send request is pressed. <b>Ends:</b> saved as Requested and the provider is told, or refused with a named error.</span></a>
-  <a class="card" href="../../../images/housing-service-booking-slots.svg" title="Open full size"><img src="../../../images/housing-service-booking-slots.svg" alt="Free slots: half-hour starts inside working hours, at least one hour ahead, skipping accepted jobs" loading="lazy"><span class="card__title">3. Which times are offered</span><span class="card__text"><b>When:</b> the customer picks a day. <b>Ends:</b> each 30-minute slot is shown or hidden.</span></a>
-  <a class="card" href="../../../images/housing-service-booking-quote.svg" title="Open full size"><img src="../../../images/housing-service-booking-quote.svg" alt="Quote: the higher of the package price and the hourly rate times the duration, rounded to 1,000 đ" loading="lazy"><span class="card__title">4. How the price is set</span><span class="card__text"><b>When:</b> a service and a time are picked. <b>Ends:</b> the fixed price is the package price or the hourly amount.</span></a>
-  <a class="card" href="../../../images/housing-service-booking-edit-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-edit-checks.svg" alt="Checks when a customer edits a requested booking: time, address and note" loading="lazy"><span class="card__title">5. Customer edits a booking</span><span class="card__text"><b>When:</b> Save changes is pressed while Requested. <b>Ends:</b> saved and the provider is told, or refused.</span></a>
-  <a class="card" href="../../../images/housing-service-booking-transition-checks.svg" title="Open full size"><img src="../../../images/housing-service-booking-transition-checks.svg" alt="The five checks on a state change: not found, forbidden, conflict, invalid move, validation" loading="lazy"><span class="card__title">6. A status button is pressed</span><span class="card__text"><b>When:</b> any status button is pressed. <b>Ends:</b> the new state is saved and the other side is told, or refused.</span></a>
-  <a class="card" href="../../../images/housing-service-wallet-accept-checks.svg" title="Open full size"><img src="../../../images/housing-service-wallet-accept-checks.svg" alt="Wallet on Accept and on Complete: usable money must cover the fee; the fee is taken once on completion" loading="lazy"><span class="card__title">7. The wallet on accept and complete</span><span class="card__text"><b>When:</b> the provider presses Accept. <b>Ends:</b> the fee is taken on Complete, or released on cancel.</span></a>
-  <a class="card" href="../../../images/housing-service-provider-search.svg" title="Open full size"><img src="../../../images/housing-service-provider-search.svg" alt="Provider search: role, distance, service radius, skills and filters, then sorting" loading="lazy"><span class="card__title">8. Who appears in search</span><span class="card__text"><b>When:</b> the customer opens Search. <b>Ends:</b> up to 30 providers, sorted.</span></a>
-  <a class="card" href="../../../images/housing-service-pii-release.svg" title="Open full size"><img src="../../../images/housing-service-pii-release.svg" alt="Release of personal details: the public part, the customer&#x27;s own address, or full details while the job is live" loading="lazy"><span class="card__title">9. Who sees the address and phones</span><span class="card__text"><b>When:</b> booking details are opened. <b>Ends:</b> the public part only, the customer&#x27;s own address, or full details.</span></a>
-  <a class="card" href="../../../images/housing-service-review-checks.svg" title="Open full size"><img src="../../../images/housing-service-review-checks.svg" alt="Review checks: only the customer of a completed booking, once, 1 to 5 stars" loading="lazy"><span class="card__title">10. Writing a review</span><span class="card__text"><b>When:</b> Send review is pressed. <b>Ends:</b> the review is saved and the score recalculated, or refused.</span></a>
-</div>
+=== "One booking"
+
+    **One booking, from search to review.** **When:** a customer needs a provider. **Ends:** completed and reviewed, or declined.
+
+    <div class="wide" markdown>
+
+    [![One booking from search to review: who does each step, customer, provider and server](../../images/housing-service-booking-process.svg){ .flow loading=lazy }](../../images/housing-service-booking-process.svg "Open full size")
+
+    </div>
+
+=== "Request"
+
+    **Sending a booking request.** **When:** Send request is pressed. **Ends:** saved as Requested and the provider is told, or refused with a named error.
+
+    <div class="wide" markdown>
+
+    [![Checks when a booking request is sent: own service, notice, slot clash, then saved as Requested or refused with a named error](../../images/housing-service-booking-create-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-create-checks.svg "Open full size")
+
+    </div>
+
+=== "Free slots"
+
+    **Which times are offered.** **When:** the customer picks a day. **Ends:** each 30-minute slot is shown or hidden.
+
+    <div class="wide" markdown>
+
+    [![Free slots: half-hour starts inside working hours, at least one hour ahead, skipping accepted jobs](../../images/housing-service-booking-slots.svg){ .flow loading=lazy }](../../images/housing-service-booking-slots.svg "Open full size")
+
+    </div>
+
+=== "Price"
+
+    **How the price is set.** **When:** a service and a time are picked. **Ends:** the fixed price is the package price or the hourly amount.
+
+    <div class="wide" markdown>
+
+    [![Quote: the higher of the package price and the hourly rate times the duration, rounded to 1,000 đ](../../images/housing-service-booking-quote.svg){ .flow loading=lazy }](../../images/housing-service-booking-quote.svg "Open full size")
+
+    </div>
+
+=== "Edit"
+
+    **Customer edits a booking.** **When:** Save changes is pressed while Requested. **Ends:** saved and the provider is told, or refused.
+
+    <div class="wide" markdown>
+
+    [![Checks when a customer edits a requested booking: time, address and note](../../images/housing-service-booking-edit-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-edit-checks.svg "Open full size")
+
+    </div>
+
+=== "Status change"
+
+    **A status button is pressed.** **When:** any status button is pressed. **Ends:** the new state is saved and the other side is told, or refused.
+
+    <div class="wide" markdown>
+
+    [![The five checks on a state change: not found, forbidden, conflict, invalid move, validation](../../images/housing-service-booking-transition-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-transition-checks.svg "Open full size")
+
+    </div>
+
+=== "Wallet"
+
+    **The wallet on accept and complete.** **When:** the provider presses Accept. **Ends:** the fee is taken on Complete, or released on cancel.
+
+    <div class="wide" markdown>
+
+    [![Wallet on Accept and on Complete: usable money must cover the fee; the fee is taken once on completion](../../images/housing-service-wallet-accept-checks.svg){ .flow loading=lazy }](../../images/housing-service-wallet-accept-checks.svg "Open full size")
+
+    </div>
+
+=== "Search"
+
+    **Who appears in search.** **When:** the customer opens Search. **Ends:** up to 30 providers, sorted.
+
+    <div class="wide" markdown>
+
+    [![Provider search: role, distance, service radius, skills and filters, then sorting](../../images/housing-service-provider-search.svg){ .flow loading=lazy }](../../images/housing-service-provider-search.svg "Open full size")
+
+    </div>
+
+=== "Privacy"
+
+    **Who sees the address and phones.** **When:** booking details are opened. **Ends:** the public part only, the customer&#x27;s own address, or full details.
+
+    <div class="wide" markdown>
+
+    [![Release of personal details: the public part, the customer&#x27;s own address, or full details while the job is live](../../images/housing-service-pii-release.svg){ .flow loading=lazy }](../../images/housing-service-pii-release.svg "Open full size")
+
+    </div>
+
+=== "Review"
+
+    **Writing a review.** **When:** Send review is pressed. **Ends:** the review is saved and the score recalculated, or refused.
+
+    <div class="wide" markdown>
+
+    [![Review checks: only the customer of a completed booking, once, 1 to 5 stars](../../images/housing-service-review-checks.svg){ .flow loading=lazy }](../../images/housing-service-review-checks.svg "Open full size")
+
+    </div>
 
 ### Who uses the app, and for what
 

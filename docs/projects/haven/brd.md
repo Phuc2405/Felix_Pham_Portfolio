@@ -97,8 +97,12 @@ The highest-risk part of the product. Each rule is written so a test can prove i
 
 Every message meets the crisis check before anything else (BR-01, BR-02). Click a diagram to open it over the page, then zoom and drag.
 
-<div class="cards cards--diagrams">
-  <a class="card" href="../../../images/haven-flow-one-message.svg" title="Open full size"><img src="../../../images/haven-flow-one-message.svg" alt="One message: the crisis check runs first; if it fires, the chat stops and help lines show; otherwise the user picks an emotion and gets a pre-written reply" loading="lazy"><span class="card__title">One message, from send to reply</span><span class="card__text"><b>When:</b> the user sends a message. <b>Ends:</b> help lines shown, or a pre-written reply shown and the emotion saved.</span></a>
+**When:** the user sends a message. **Ends:** help lines shown, or a pre-written reply shown and the emotion saved.
+
+<div class="wide" markdown>
+
+[![One message: the crisis check runs first; if it fires, the chat stops and help lines show; otherwise the user picks an emotion and gets a pre-written reply](../../images/haven-flow-one-message.svg){ .flow loading=lazy }](../../images/haven-flow-one-message.svg "Open full size")
+
 </div>
 
 ### Who uses Haven, and for what
