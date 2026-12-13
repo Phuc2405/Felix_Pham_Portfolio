@@ -69,5 +69,5 @@ I built the workflow as well as the products. Each personal project uses the rol
 <div class="kit kit--3">
   <div class="kit__group"><span class="label">Domains</span><ul><li>Card payments and transit fare collection</li><li>Retail banking operations</li><li>Insurance</li></ul></div>
   <div class="kit__group"><span class="label">Methods</span><ul><li>Agile / Scrum</li><li>Waterfall</li></ul></div>
-  <div class="kit__group"><span class="label">Standards I work to</span><ul><li>BPMN 2.0</li><li>EMV 3DS 2.0</li><li>ISTQB test design techniques (CTFL v4)</li></ul></div>
+  <div class="kit__group"><span class="label">Standards I work to</span><ul><li>BPMN 2.0</li><li>UML (use case and sequence diagrams)</li><li>EMV 3DS 2.0</li><li>ISTQB test design techniques (CTFL v4)</li></ul></div>
 </div>
