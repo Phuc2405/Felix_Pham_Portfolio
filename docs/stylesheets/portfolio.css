@@ -680,3 +680,9 @@
   .md-content, .md-typeset .card, .md-typeset .btn, .sheet-veil { transition: none; }
   .md-typeset a.card::before, .md-typeset .card--open::before { transition: none; }
 }
+
+/* Tags page: tag groups side by side, so the list fits one screen. */
+.md-typeset .tagcols { columns: 15rem 5; column-gap: 2rem; margin: 0.6rem 0 1.4rem; }
+.md-typeset .tagcols > h3 { margin: 0 0 0.3rem; break-after: avoid; }
+.md-typeset .tagcols > ul { margin: 0 0 1.1rem; break-inside: avoid; }
+.md-typeset .tagcols > ul > li { margin-bottom: 0.15rem; }

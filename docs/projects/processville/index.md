@@ -2,6 +2,8 @@
 title: Processville
 hide:
   - toc
+tags:
+  - Processville
 ---
 
 # Processville

@@ -1,6 +1,7 @@
 ---
 title: Business analysis · Ngũ Thuật
 tags:
+  - Ngũ Thuật
   - ITBA
 ---
 

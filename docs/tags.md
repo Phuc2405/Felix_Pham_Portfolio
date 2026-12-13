@@ -7,6 +7,20 @@ hide:
 
 # Tags
 
-<p class="lede">Pages grouped by the job they show: business analysis work under ITBA, test design under Tester.</p>
+<p class="lede">Two ways in: by job, or by project.</p>
 
-<!-- material/tags -->
+## By job
+
+<div class="tagcols" markdown>
+
+<!-- material/tags { include: [ITBA, Tester] } -->
+
+</div>
+
+## By project
+
+<div class="tagcols" markdown>
+
+<!-- material/tags { include: [Haven, Home-service marketplace, Ngũ Thuật, Processville, UPH Transit Payments] } -->
+
+</div>
