@@ -2,6 +2,7 @@
 title: Security and privacy · Ngũ Thuật
 tags:
   - Ngũ Thuật
+  - Security
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

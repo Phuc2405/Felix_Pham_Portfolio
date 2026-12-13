@@ -2,7 +2,7 @@
 title: Quality assurance · Home-service marketplace
 tags:
   - Home-service marketplace
-  - Tester
+  - Quality assurance
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>

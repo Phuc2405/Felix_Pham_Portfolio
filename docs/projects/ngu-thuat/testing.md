@@ -2,7 +2,7 @@
 title: Quality assurance · Ngũ Thuật
 tags:
   - Ngũ Thuật
-  - Tester
+  - Quality assurance
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

@@ -7,13 +7,13 @@ hide:
 
 # Tags
 
-<p class="lede">Two ways in: by job, or by project.</p>
+<p class="lede">Two ways in: by role, or by project.</p>
 
-## By job
+## By role
 
 <div class="tagcols" markdown>
 
-<!-- material/tags { include: [ITBA, Tester] } -->
+<!-- material/tags { include: [Business analysis, Product, Quality assurance, SEO, Security, System development, UX design] } -->
 
 </div>
 

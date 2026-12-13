@@ -2,6 +2,7 @@
 title: Security · Processville
 tags:
   - Processville
+  - Security
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>

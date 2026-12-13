@@ -2,6 +2,7 @@
 title: Product · Ngũ Thuật
 tags:
   - Ngũ Thuật
+  - Product
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

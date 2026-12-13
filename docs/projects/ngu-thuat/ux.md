@@ -2,6 +2,7 @@
 title: UX design · Ngũ Thuật
 tags:
   - Ngũ Thuật
+  - UX design
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

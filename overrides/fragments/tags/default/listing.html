@@ -1,4 +1,4 @@
-{#- Tag listing. Under a job tag (ITBA, Tester) each entry is named by its project;
+{#- Tag listing. Under a role tag (Business analysis, Quality assurance…) each entry is named by its project;
     under a project tag each entry is named by its page (Overview, Business analysis…). -#}
 {% macro render(listing) %}
   {{ listing.content }}
@@ -10,7 +10,7 @@
       {% if (project and project == item.title) == overview_first %}
       <li>
         <a href="{{ item.url | url }}">
-          {%- if listing.tag.name in ["ITBA", "Tester"] and project -%}
+          {%- if listing.tag.name in ["Business analysis", "Product", "Quality assurance", "SEO", "Security", "System development", "UX design"] and project -%}
             {{ project }}
           {%- elif project and project == item.title -%}
             Overview

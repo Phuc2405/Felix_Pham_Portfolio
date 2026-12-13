@@ -2,7 +2,7 @@
 title: Quality assurance · Processville
 tags:
   - Processville
-  - Tester
+  - Quality assurance
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
