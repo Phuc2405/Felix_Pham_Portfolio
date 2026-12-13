@@ -6,7 +6,7 @@ hide:
 
 # Ngũ Thuật
 
-<div class="pmeta"><span><b>Role</b> Product owner, BA, QA</span><span><b>Status</b> Live</span><span><b>Built with</b> JavaScript, Python, Supabase, Vercel</span></div>
+<div class="pmeta"><span><b>Status</b> Live</span><span><b>Built with</b> JavaScript, Python, Supabase, Vercel</span></div>
 
 <p class="lede">A web app for the Eastern classical arts, in Vietnamese and English: a lunar calendar, Zi Wei (Tử Vi) birth charts, Six Lines hexagrams, and a picture-first course in the Mountain art. Every calculation runs in the browser and follows the classic books.</p>
 
