@@ -1,7 +1,5 @@
 ---
 title: System development · UPH Transit Payments
-tags:
-    - Unified Payment Hub
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
@@ -49,6 +47,17 @@ It is built straight from the [business analysis](ba.md): the seven requirements
 | In the transition table | Three new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
 | Full rides that cover it | JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
+
+### The gateway's transit rules, in plain words
+
+The case study follows the transit rules that payment gateways publish for the card schemes. Four of them shape the engine.
+
+| Rule | What it means | In the simulation |
+|---|---|---|
+| Known fare | The fare is known at the tap, so the full amount is authorized there and then | Flat fare (KFT) |
+| Aggregated fare | The fare is worked out at the end of a travel period, usually one day. The first tap only checks the card; one charge closes the period | Distance fare (MTT) |
+| Debt recovery | A declined fare is tried again. The operator can start it, the rider can pay, or the rider can tap the blocked card | Automatic tries on days 1, 4, 9 and 14; the rider pays at the gate, online or in cash |
+| First ride risk | The scheme lets the operator be paid for a first declined ride, up to a limit. The card's bank carries the loss | First Ride Risk, capped at one ride |
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -129,6 +138,40 @@ Click a diagram to open it over the page, then zoom and drag.
     </div>
 
 <details class="fold" markdown>
+<summary>What the hub sends to the payment gateway, step by step <span class="fold__n">8 rows</span></summary>
+
+Written from a payment gateway's public transit documentation, in my own words. Some steps differ by card scheme; both forms are shown.
+
+| Step | Request to the gateway | What it carries |
+|---|---|---|
+| Flat fare, at the tap | Authorize the full fare, then Capture | Fare type "known fare", chip data from the tap, terminal data |
+| Distance fare, first tap of the period | Authorize a small agreed amount marked as an estimate, or a zero-amount card check | Fare type "aggregated fare", date of the first tap, transport mode, chip data. A decline puts the card on the deny list |
+| Later taps in the same period | Nothing | The fare system adds up the trips |
+| End of the travel period | Capture the total on the first tap's order (it may be more than the amount authorized), or a new Authorize and Capture | The order of the first tap, the total fare |
+| Debt recovery, started by the operator | Authorize on a new order, marked as sent by the merchant and as a resubmission, then Capture | A reference to the declined order instead of the card details; date of the first trip, transport mode |
+| Debt recovery, started by the rider or by a tap | Authorize, then Capture | Chip data from the new tap or the rider's payment. On approval the card leaves the deny list, within an hour under one scheme |
+| First ride risk | Capture with no approval behind it, on a new order, for the declined amount | Chip data from the declined tap, date of the first tap, transport mode, the identifiers the bank returned with the decline |
+| After first ride risk | Authorize for a zero amount; if approved, Void it | Shows the card is good again, so it can leave the deny list |
+
+</details>
+
+<details class="fold" markdown>
+<summary>Chip data sent with a tap (EMV) <span class="fold__n">4 groups</span></summary>
+
+A contactless tap is a chip transaction. The terminal reads a set of EMV fields from the card and adds its own; the hub passes them to the gateway unchanged, and the card's bank uses them to check that the real card was there.
+
+| What it tells the bank | Fields | EMV tags |
+|---|---|---|
+| Which card and which application | Card number, application id, version, usage control, interchange profile | `5A`, `84`, `9F06`, `9F09`, `9F07`, `82` |
+| The transaction | Amount, currency, date, type, country, sequence counter | `9F02`, `9F03`, `5F2A`, `9A`, `9C`, `9F1A`, `9F41` |
+| Proof the chip took part | Cryptogram and its type, issuer application data, the card's transaction counter, the terminal's random number | `9F26`, `9F27`, `9F10`, `9F36`, `9F37` |
+| The terminal and its checks | Verification results, status, capabilities, terminal type, cardholder check result, device serial, form factor | `95`, `9B`, `9F33`, `9F35`, `9F34`, `9F1E`, `9F6E` |
+
+With it goes the terminal data: unattended, contactless chip, no PIN pad, and one terminal id per device.
+
+</details>
+
+<details class="fold" markdown>
 <summary>Where each requirement lives <span class="fold__n">7 rows</span></summary>
 
 | Requirement | In the engine | Tests |
@@ -162,7 +205,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
 **Assumed where the case study is silent**, among others: three Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
 
-**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: there is no real cryptogram or 3-D Secure challenge, and those steps are labelled as simulated. Real settlement files, fees or chargebacks.
+**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries a masked card number and a hash, not the chip data listed above; there is no real cryptogram or 3-D Secure challenge, and those steps are labelled as simulated. Real settlement files, fees or chargebacks.
 
 </details>
 
