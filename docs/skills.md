@@ -60,14 +60,14 @@ I built the workflow as well as the products. Each personal project uses the rol
 
 <div class="kit kit--3">
   <div class="kit__group"><span class="label">Analysis and modelling</span><ul><li>JIRA</li><li>draw.io</li><li>BPMN</li><li>Figma</li><li>Microsoft Office (Excel, Word, PowerPoint)</li></ul></div>
-  <div class="kit__group"><span class="label">Quality assurance</span><ul><li>Postman</li><li>Playwright</li><li>SQL</li><li>Chrome DevTools</li><li>MobaXterm</li></ul></div>
+  <div class="kit__group"><span class="label">Quality assurance</span><ul><li>Postman</li><li>Playwright</li><li>SQL</li><li>MobaXterm</li></ul></div>
   <div class="kit__group"><span class="label">System development</span><ul><li>Python</li><li>TypeScript</li><li>Supabase</li><li>Git</li></ul></div>
 </div>
 
 ## Domains and methods
 
 <div class="kit kit--3">
-  <div class="kit__group"><span class="label">Domains</span><ul><li>Card payments and transit fare collection</li><li>Retail banking operations</li><li>Insurance</li></ul></div>
+  <div class="kit__group"><span class="label">Domains</span><ul><li>Fintech</li><li>Insurance</li></ul></div>
   <div class="kit__group"><span class="label">Methods</span><ul><li>Agile / Scrum</li><li>Waterfall</li></ul></div>
-  <div class="kit__group"><span class="label">Standards I work to</span><ul><li>BPMN 2.0</li><li>UML</li><li>EMV 3DS 2.0</li><li>ISTQB test design techniques</li></ul></div>
+  <div class="kit__group"><span class="label">Standards I work to</span><ul><li>BPMN 2.0</li><li>UML</li><li>EMV 3DS 2.0</li><li>ISTQB</li></ul></div>
 </div>
