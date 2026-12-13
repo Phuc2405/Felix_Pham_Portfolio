@@ -8,12 +8,6 @@ title: UX design · Ngũ Thuật
 
 <p class="lede">Is it readable on a phone?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-went-about-it"><b>Level 2</b><strong>How I went about it</strong>Brief, two review rounds, what blocks</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Screens, flows, every finding</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short

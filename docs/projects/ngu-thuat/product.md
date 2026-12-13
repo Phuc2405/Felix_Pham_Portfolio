@@ -8,12 +8,6 @@ title: Product · Ngũ Thuật
 
 <p class="lede">What does a complete beginner need on the first screen?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-went-about-it"><b>Level 2</b><strong>How I went about it</strong>User, method, main findings</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Audit, backlog, measures, decisions</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short

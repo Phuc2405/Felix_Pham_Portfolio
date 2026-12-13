@@ -14,12 +14,6 @@ hide:
 
 <div class="links-row"><a class="btn btn--solid" href="https://ngu-thuat.vercel.app">Open the app</a></div>
 
-<div class="levels">
-  <a href="#overview"><b>Level 1</b><strong>Overview</strong>The problem, the idea, the proof</a>
-  <a href="#how-it-fits-together"><b>Level 2</b><strong>How it fits together</strong>Two builds, one rule engine, the timeline</a>
-  <a href="#whats-inside"><b>Level 3</b><strong>The detail</strong>Each feature, then each role's work</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## Overview

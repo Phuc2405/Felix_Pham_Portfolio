@@ -8,12 +8,6 @@ title: Quality assurance (QA) · Ngũ Thuật
 
 <p class="lede">Does it still work after every change?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-tested"><b>Level 2</b><strong>How I tested</strong>Risk, scenarios, kinds of test</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Traceability, every case, every defect</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short

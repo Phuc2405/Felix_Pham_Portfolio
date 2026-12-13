@@ -8,12 +8,6 @@ title: System development · Ngũ Thuật
 
 <p class="lede">How do you build a chart tool that does not collect birth data?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-it-is-built"><b>Level 2</b><strong>How it is built</strong>Two builds, the stack, where rules live</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Performance, review, decisions, debt</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
