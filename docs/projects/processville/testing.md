@@ -23,7 +23,7 @@ Each test case starts from a requirement, goes through a technique chosen for wh
   <div class="fact"><div class="fact__num">28</div><div class="fact__label">live requirements, each traced to its test cases</div></div>
   <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
   <div class="fact"><div class="fact__num">50</div><div class="fact__label">test cases, each naming the technique it comes from</div></div>
-  <div class="fact"><div class="fact__num">8</div><div class="fact__label">gaps found while writing them; 6 now settled</div></div>
+  <div class="fact"><div class="fact__num">8</div><div class="fact__label">gaps found while writing them; 7 now settled</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -136,7 +136,7 @@ How the tests are designed, how they trace back, and the state model they walk. 
 | A sudden question with no answer is still being clarified | TC-GM-03's expected result can change | Still open with the owner (Q-06); the case waits for the answer |
 | "No desk hidden" has no measure | Two testers judge the same view differently | Each desk's box must sit inside the visible map, measured once the card has opened (CH-07), so TC-LP-04 can be automated |
 | The 3D triangle budget has no number | No test case can check it from outside | The rule now gives the numbers (CH-07). They are counted per 3D model, so the developer's unit checks cover them, not a test from the screen |
-| What "Copy message" copies: the message alone, or the whole prepared email | A hand-sent email may lose the type or the screenshot list | Still open: the feature is being built; TC-PRV-14 expects the whole prepared text |
+| What "Copy message" copies: the message alone, or the whole prepared email | A hand-sent email may lose the type or the screenshot list | The whole prepared email, word for word the same as the email app gets; TC-PRV-14 checks it |
 
 </details>
 
