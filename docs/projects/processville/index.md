@@ -8,7 +8,7 @@ tags:
 
 # Processville
 
-<div class="pmeta"><span><b>Role</b> Product owner, BA and tester</span><span><b>When</b> 2026</span><span><b>Domain</b> Retail banking operations, for learners</span></div>
+<div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Retail banking operations, for learners</span></div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://processville.vercel.app">Open the live app</a></div>
 

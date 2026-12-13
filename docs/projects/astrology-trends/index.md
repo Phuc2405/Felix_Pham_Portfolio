@@ -6,7 +6,7 @@ hide:
 
 # Astrology trend radar
 
-<div class="pmeta"><span><b>Role</b> Product owner, analyst</span><span><b>When</b> Dec 2026</span><span><b>Domain</b> Content research on YouTube and TikTok</span></div>
+<div class="pmeta"><span><b>When</b> Dec 2026</span><span><b>Domain</b> Content research on YouTube and TikTok</span></div>
 
 <p class="lede">A small channel in a busy niche keeps asking what to make next. I built a tool that ranks what a niche publishes on YouTube and TikTok by views, likes, comments and shares, and points out the topics viewers want but few creators cover.</p>
 
