@@ -1,6 +1,7 @@
 ---
 title: Business analysis · Haven
 tags:
+  - Haven
   - ITBA
 ---
 

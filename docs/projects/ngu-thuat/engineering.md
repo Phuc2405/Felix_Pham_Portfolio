@@ -1,5 +1,7 @@
 ---
 title: System development · Ngũ Thuật
+tags:
+  - Ngũ Thuật
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

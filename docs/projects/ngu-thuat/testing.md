@@ -1,6 +1,7 @@
 ---
 title: Quality assurance · Ngũ Thuật
 tags:
+  - Ngũ Thuật
   - Tester
 ---
 

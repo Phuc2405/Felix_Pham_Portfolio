@@ -2,6 +2,8 @@
 title: Ngũ Thuật
 hide:
   - toc
+tags:
+  - Ngũ Thuật
 ---
 
 # Ngũ Thuật

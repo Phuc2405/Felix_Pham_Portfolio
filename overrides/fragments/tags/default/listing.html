@@ -1,18 +1,26 @@
-{#- Tag listing: show the project before the page name, so four "Business analysis" pages can be told apart. -#}
+{#- Tag listing. Under a job tag (ITBA, Tester) each entry is named by its project;
+    under a project tag each entry is named by its page (Overview, Business analysis…). -#}
 {% macro render(listing) %}
   {{ listing.content }}
   <ul>
+    {% for overview_first in [true, false] %}
     {% for mapping in listing.mappings %}
       {% set item = mapping.item %}
+      {% set project = item.parent.title if item.parent and item.parent.title and item.parent.title != "Projects" else "" %}
+      {% if (project and project == item.title) == overview_first %}
       <li>
         <a href="{{ item.url | url }}">
-          {%- if item.parent and item.parent.title and item.parent.title != item.title and item.parent.title != "Projects" -%}
-            {{ item.parent.title }} · {{ item.title }}
+          {%- if listing.tag.name in ["ITBA", "Tester"] and project -%}
+            {{ project }}
+          {%- elif project and project == item.title -%}
+            Overview
           {%- else -%}
             {{ item.title }}
           {%- endif -%}
         </a>
       </li>
+      {% endif %}
+    {% endfor %}
     {% endfor %}
     {% for child in listing %}
       <li style="list-style-type:none">{{ render(child) }}</li>
