@@ -30,7 +30,8 @@
         grow towards it, pressing fires every neuron in reach and starts
         new growth there, and dragging pulls the net along.
      ------------------------------------------------------------------ */
-  var INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
+  // deep blue page; the neurons are gold, and what fires, travels or grows is a brighter, paler yellow
+  var INK = '240,198,84', BRASS = '255,226,146', PAPER = 'rgb(10,26,51)';
   var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 2, MAX_GROWN = 14;
   var RIBBON = 22;                                   // samples along one fibre
   var canvas = document.createElement('canvas');
@@ -96,15 +97,20 @@
     }
   }
 
-  // a fibre: a smooth path that is pinned at both bodies and bows gently between them
-  function makeFibre(a, b, grown) {
-    return { a: a, b: b, m1: rand(-0.09, 0.09), m2: rand(-0.035, 0.035), m3: rand(-0.015, 0.015),
+  // a fibre: a smooth path pinned at both bodies. No two bend alike: some run almost straight, most bow
+  // gently, a few sweep in a long arc, to either side, and the bow peaks nearer one body or the other
+  // (m2 stays under half of m1, so a fibre leans but never turns into an S)
+  function makeFibre(a, b, grown, sweep) {
+    var kind = sweep ? 1 : Math.random();
+    var bow = kind < 0.3 ? rand(0, 0.012) : kind < 0.75 ? rand(0.03, 0.09) : rand(0.12, 0.22);
+    if (Math.random() < 0.5) bow = -bow;
+    return { a: a, b: b, m1: bow, m2: bow * rand(-0.45, 0.45), sw: rand(0.004, 0.014),
       ph: rand(0, 6.28), sp: rand(0.3, 0.7), grown: grown, born: clock, dying: 0 };
   }
   function along(fb, u, out) {
     var ax = fb.a.x, ay = fb.a.y, dx = fb.b.x - ax, dy = fb.b.y - ay;
-    var off = fb.m1 * (1 + 0.25 * Math.sin(clock * fb.sp + fb.ph)) * Math.sin(Math.PI * u)
-      + fb.m2 * Math.sin(2 * Math.PI * u) + fb.m3 * Math.sin(3 * Math.PI * u);
+    var off = (fb.m1 + fb.sw * Math.sin(clock * fb.sp + fb.ph)) * Math.sin(Math.PI * u)
+      + fb.m2 * Math.sin(2 * Math.PI * u);
     out.x = ax + dx * u - dy * off;
     out.y = ay + dy * u + dx * off;
   }
@@ -159,10 +165,10 @@
         if (!dup) { var fb = makeFibre(pts[i], o, false); links.push(fb); pts[i].fibres.push(fb); }
       }
     }
-    fillFibres(fctx, links, 'rgba(' + INK + ',0.09)', 1.6, 0.6);
-    fctx.fillStyle = 'rgba(' + INK + ',0.12)';
+    fillFibres(fctx, links, 'rgba(' + INK + ',0.11)', 1.6, 0.6);
+    fctx.fillStyle = 'rgba(' + INK + ',0.14)';
     fctx.beginPath(); fillDendrites(fctx, pts); fctx.fill();
-    fctx.fillStyle = 'rgba(' + INK + ',0.2)';
+    fctx.fillStyle = 'rgba(' + INK + ',0.24)';
     fctx.beginPath();
     for (i = 0; i < pts.length; i++) { fctx.moveTo(pts[i].x + 2, pts[i].y); fctx.arc(pts[i].x, pts[i].y, 2, 0, Math.PI * 2); }
     fctx.fill();
@@ -223,6 +229,11 @@
       for (var n = 0; n < take && n < near.length; n++) {
         if (near[n].d > Math.max(cw, ch) * 2.1) break;
         if (!joined(cells[i], cells[near[n].j])) link(makeFibre(cells[i], cells[near[n].j], false));
+      }
+      // now and then a long projection to a neuron further off, sweeping in an arc
+      if (Math.random() < 0.14 && near.length > 6) {
+        var far2 = near[3 + Math.floor(Math.random() * 3)];
+        if (far2.d < Math.max(cw, ch) * 3.2 && !joined(cells[i], cells[far2.j])) link(makeFibre(cells[i], cells[far2.j], false, true));
       }
     }
     for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
@@ -366,17 +377,17 @@
       fb = fibres[i];
       if (!fb.dying && !(fb.grown && clock - fb.born < 8)) settled.push(fb);
     }
-    fillFibres(ctx, settled, 'rgba(' + INK + ',0.2)', 2.6, 0.7);
+    fillFibres(ctx, settled, 'rgba(' + INK + ',0.3)', 2.6, 0.7);
     for (i = 0; i < fibres.length; i++) {
       fb = fibres[i];
       var fresh = fb.grown && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / 8) : 0;
       if (!fb.dying && !fresh) continue;
-      ctx.fillStyle = fb.dying ? 'rgba(' + INK + ',' + 0.2 * (1 - fb.dying) + ')' : 'rgba(' + BRASS + ',' + (0.2 + fresh * 0.5) + ')';
+      ctx.fillStyle = fb.dying ? 'rgba(' + INK + ',' + 0.3 * (1 - fb.dying) + ')' : 'rgba(' + BRASS + ',' + (0.3 + fresh * 0.5) + ')';
       ctx.beginPath(); ribbon(ctx, fb, 1, 2.6, 0.7 + fresh * 0.5); ctx.fill();
     }
 
     // dendrites around each body
-    ctx.fillStyle = 'rgba(' + INK + ',0.3)';
+    ctx.fillStyle = 'rgba(' + INK + ',0.44)';
     ctx.beginPath(); fillDendrites(ctx, cells); ctx.fill();
 
     // growth cones: the new projection so far, and a feeling tip at its end
@@ -450,7 +461,7 @@
       ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = c.hot > 0.02
         ? 'rgba(' + BRASS + ',' + Math.min(1, 0.5 + c.hot) + ')'
-        : 'rgba(' + INK + ',' + (0.42 + near * 0.3) + ')';
+        : 'rgba(' + INK + ',' + (0.72 + near * 0.28) + ')';
       ctx.fill();
       if (near > 0.05) {
         ctx.strokeStyle = 'rgba(' + BRASS + ',' + Math.min(1, 0.3 + near * 0.5) + ')';

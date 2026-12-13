@@ -8,16 +8,16 @@
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap");
 
 :root {
-  --paper: #0e1620;        /* page */
-  --panel: #151f2b;        /* cards, tables */
-  --panel-2: #1a2633;      /* raised: hover, sheet */
+  --paper: #0a1a33;        /* page */
+  --panel: #10233f;        /* cards, tables */
+  --panel-2: #152b4b;      /* raised: hover, sheet */
   --ink: #ece7db;          /* main text, cream */
   --ink-soft: #bcb8ad;
   --muted: #8b929b;
-  --line: #2a3644;
-  --line-strong: #3b4959;
+  --line: #233a5a;
+  --line-strong: #35507a;
   --accent: #c9a25a;       /* brass */
-  --accent-soft: #1d2732;
+  --accent-soft: #162945;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
@@ -25,9 +25,9 @@
 [data-md-color-scheme="slate"] {
   --md-hue: 212;
   --md-default-bg-color: var(--paper);
-  --md-default-bg-color--light: #0e1620cc;
-  --md-default-bg-color--lighter: #0e162066;
-  --md-default-bg-color--lightest: #0e162022;
+  --md-default-bg-color--light: #0a1a33cc;
+  --md-default-bg-color--lighter: #0a1a3366;
+  --md-default-bg-color--lightest: #0a1a3322;
   --md-default-fg-color: var(--ink);
   --md-default-fg-color--light: var(--ink-soft);
   --md-default-fg-color--lighter: #8b929b99;
@@ -43,7 +43,7 @@
   --md-typeset-a-color: var(--accent);
   --md-typeset-table-color: var(--line);
   --md-typeset-table-color--light: #ffffff08;
-  --md-code-bg-color: #121b26;
+  --md-code-bg-color: #0d1f3a;
   --md-code-fg-color: #d9d4c7;
   --md-footer-bg-color: var(--paper);
   --md-footer-bg-color--dark: var(--paper);
@@ -572,7 +572,7 @@
 .zoom {
   position: fixed; inset: 0; z-index: 30;
   display: flex; flex-direction: column;
-  background: #070b10;
+  background: #050d1c;
   color: var(--ink);
 }
 .zoom__bar {
