@@ -1,5 +1,5 @@
 ---
-title: Quality assurance (QA) · UPH Transit Payments
+title: Quality assurance · UPH Transit Payments
 tags:
     - Unified Payment Hub
     - Tester
@@ -7,7 +7,7 @@ tags:
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
 
-# Quality assurance (QA)
+# Quality assurance
 
 <p class="lede">How do you know the seven requirements are really covered?</p>
 

@@ -1,5 +1,5 @@
 ---
-title: Quality assurance (QA) · Home-service marketplace
+title: Quality assurance · Home-service marketplace
 tags:
   - Home-service marketplace
   - Tester
@@ -7,7 +7,7 @@ tags:
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
 
-# Quality assurance (QA)
+# Quality assurance
 
 <p class="lede">How do you know every business rule is covered by a test?</p>
 

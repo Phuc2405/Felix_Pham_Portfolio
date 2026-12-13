@@ -172,4 +172,4 @@ Every diagram on this page, as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../ba/">Business analysis</a><a href="../qa/">Quality assurance (QA)</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../ba/">Business analysis</a><a href="../qa/">Quality assurance</a></div>

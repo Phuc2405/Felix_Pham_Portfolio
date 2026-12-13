@@ -1,10 +1,10 @@
 ---
-title: Quality assurance (QA) · Ngũ Thuật
+title: Quality assurance · Ngũ Thuật
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
-# Quality assurance (QA)
+# Quality assurance
 
 <p class="lede">Does it still work after every change?</p>
 

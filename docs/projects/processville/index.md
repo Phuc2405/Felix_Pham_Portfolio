@@ -37,7 +37,7 @@ tags:
   <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">One bank, four kinds of learner. Where do they start?</span><span class="card__more">Read more</span></a>
   <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">How do you make a simulation behave like a real bank?</span><span class="card__more">Read more</span></a>
   <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you make a simulation you can trust?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="testing/"><span class="card__title">Quality assurance (QA)</span><span class="card__text">How were the test cases derived?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="testing/"><span class="card__title">Quality assurance</span><span class="card__text">How were the test cases derived?</span><span class="card__more">Read more</span></a>
   <a class="card" href="security/"><span class="card__title">Security</span><span class="card__text">What can a stranger reach, now that no data is held?</span><span class="card__more">Read more</span></a>
   <a class="card" href="seo/"><span class="card__title">SEO</span><span class="card__text">Can someone searching for how a bank works find it?</span><span class="card__more">Read more</span></a>
 </div>

@@ -201,4 +201,4 @@ The requirements pack has the stakeholders, all 30 requirements with their accep
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-BA-Pack.xlsx" download>Download the requirements pack (.xlsx)</a><a class="btn" href="../../../downloads/Processville-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
