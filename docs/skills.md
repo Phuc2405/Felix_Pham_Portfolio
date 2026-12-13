@@ -7,120 +7,35 @@ hide:
 
 # Skills
 
-What I can do, and where you can see me doing it. Each link opens the matching view inside a project.
+What I can do, and where you can see it. Each tick opens the matching view inside that project.
 
-<span class="label">Core</span>
-
-<div class="skills">
-
-  <div class="skill">
-    <div><div class="skill__name">Business analysis</div><div class="skill__level">Core</div></div>
-    <div class="skill__body">
-      <p>Eliciting and writing requirements, user stories with acceptance criteria, business rules, use cases and traceability from requirement to test.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/uph-transit/ba/">UPH Transit</a><a href="../projects/haven/brd/">Haven</a><a href="../projects/ngu-thuat/business-analysis/">Ngũ Thuật</a><a href="../projects/processville/business-analysis/">Processville</a><a href="../projects/housing-service/business-analysis/">Home-service app</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Software testing</div><div class="skill__level">Core</div></div>
-    <div class="skill__body">
-      <p>Test plans and test design from a state model, API testing with Postman, SQL data checks, browser automation with Playwright, and clear defect reports.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/uph-transit/qa/">UPH test suite</a><a href="../projects/ngu-thuat/testing/">Ngũ Thuật</a><a href="../projects/processville/testing/">Processville</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Process modelling</div><div class="skill__level">Core</div></div>
-    <div class="skill__body">
-      <p>BPMN across several organisations, state machines, sequence and data-flow diagrams, and running BPM projects.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/uph-transit/ba/">UPH Transit</a><a href="../projects/processville/">Processville</a><a href="../projects/housing-service/business-analysis/">Home-service app</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Workflow and process design</div><div class="skill__level">Core</div></div>
-    <div class="skill__body">
-      <p>Designing how work gets done, not only doing it: a rule book per role, a standard set of deliverables, handoffs between roles and checks before release, so every project is run the same way.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="#how-i-run-my-own-projects">How I run my own projects</a><a href="../projects/">Every personal project</a></div>
-    </div>
-  </div>
-
-</div>
-
-<span class="label">Around the product</span>
-
-<div class="skills">
-
-  <div class="skill">
-    <div><div class="skill__name">Product thinking</div><div class="skill__level">Growing</div></div>
-    <div class="skill__body">
-      <p>Deciding what to build first, cutting what confuses a new user, and explaining the product to people who might pay for it.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/housing-service/product/">Home-service app</a><a href="../projects/ngu-thuat/product/">Ngũ Thuật</a><a href="../projects/processville/product/">Processville</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">UI and UX design</div><div class="skill__level">Growing</div></div>
-    <div class="skill__body">
-      <p>Design briefs with a measurable goal, screen specs and flows, heuristic reviews, and measuring every screen at phone and desktop widths against WCAG 2.2 AA.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/ngu-thuat/ux/">Ngũ Thuật</a><a href="../projects/processville/product/">Processville declutter audit</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">SEO</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Technical audits of what a crawler can reach and read, one landing page per topic and language, keywords grouped by intent with no invented volumes, and the five fixes that matter first.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/processville/seo/">Processville</a></div>
-    </div>
-  </div>
-
-</div>
-
-<span class="label">Under the product</span>
-
-<div class="skills">
-
-  <div class="skill">
-    <div><div class="skill__name">Security review</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Agreeing the scope first, mapping entry points, modelling threats with STRIDE, checking what a live site exposes, and keeping the attack tests so they run again after every change.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/processville/security/">Processville</a><a href="../projects/ngu-thuat/security/">Ngũ Thuật</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Legal and privacy</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Reading the law that applies to a product, such as personal data, consent, licences and platform terms, scoring each gap, and turning it into requirements with tests. Not legal advice: I mark what needs a lawyer.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/ngu-thuat/security/">Ngũ Thuật</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Technical understanding</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Python, JavaScript / TypeScript and SQL; enough to read the code, measure performance and talk architecture with developers.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/ngu-thuat/engineering/">Ngũ Thuật</a><a href="../projects/processville/engineering/">Processville</a><a href="../projects/housing-service/engineering/">Home-service app</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Data and model evaluation</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Choosing a measure, a fixed test set and a pass mark before changing a model, and reporting numbers with their source and date.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/astrology-trends/">Astrology trend radar</a></div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <div><div class="skill__name">Card payments</div><div class="skill__level">Working knowledge</div></div>
-    <div class="skill__body">
-      <p>Card payment flows through a payment gateway, EMV 3DS 2.0, and fare recovery when a card is declined after the ride.</p>
-      <div class="skill__seen"><span class="label">Seen in</span><a href="../projects/uph-transit/">UPH Transit</a><a href="../projects/processville/">Processville</a></div>
-    </div>
-  </div>
-
+<div class="matrix-wrap">
+<table class="matrix">
+<thead><tr><th>Skill</th><th>What it covers</th>
+<th class="matrix__p"><a href="../projects/uph-transit/">UPH Transit</a></th>
+<th class="matrix__p"><a href="../projects/haven/">Haven</a></th>
+<th class="matrix__p"><a href="../projects/ngu-thuat/">Ngũ Thuật</a></th>
+<th class="matrix__p"><a href="../projects/processville/">Processville</a></th>
+<th class="matrix__p"><a href="../projects/housing-service/">Home-service app</a></th>
+<th class="matrix__p"><a href="../projects/astrology-trends/">Astrology trend radar</a></th>
+</tr></thead>
+<tbody>
+<tr class="matrix__group"><td colspan="8">Core</td></tr>
+<tr><td><div class="skill__name">Business analysis</div></td><td>Requirements, user stories with acceptance criteria, business rules, use cases and traceability to tests.</td><td class="matrix__tick"><a href="../projects/uph-transit/ba/" aria-label="Business analysis in UPH Transit">✓</a></td><td class="matrix__tick"><a href="../projects/haven/brd/" aria-label="Business analysis in Haven">✓</a></td><td class="matrix__tick"><a href="../projects/ngu-thuat/business-analysis/" aria-label="Business analysis in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/business-analysis/" aria-label="Business analysis in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/business-analysis/" aria-label="Business analysis in Home-service app">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Software testing</div></td><td>Test design from a state model, API tests in Postman, SQL checks, Playwright automation and defect reports.</td><td class="matrix__tick"><a href="../projects/uph-transit/qa/" aria-label="Software testing in UPH Transit">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/testing/" aria-label="Software testing in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/testing/" aria-label="Software testing in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/qa/" aria-label="Software testing in Home-service app">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Process modelling</div></td><td>BPMN, state machines, sequence and data-flow diagrams, and running BPM projects.</td><td class="matrix__tick"><a href="../projects/uph-transit/ba/" aria-label="Process modelling in UPH Transit">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/processville/" aria-label="Process modelling in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/business-analysis/" aria-label="Process modelling in Home-service app">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Workflow and process design</div></td><td>A rule book per role, standard deliverables, handoffs and checks before release.</td><td class="matrix__tick"><a href="../projects/uph-transit/" aria-label="Workflow and process design in UPH Transit">✓</a></td><td class="matrix__tick"><a href="../projects/haven/" aria-label="Workflow and process design in Haven">✓</a></td><td class="matrix__tick"><a href="../projects/ngu-thuat/" aria-label="Workflow and process design in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/" aria-label="Workflow and process design in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/" aria-label="Workflow and process design in Home-service app">✓</a></td><td class="matrix__tick"><a href="../projects/astrology-trends/" aria-label="Workflow and process design in Astrology trend radar">✓</a></td></tr>
+<tr class="matrix__group"><td colspan="8">Around the product</td></tr>
+<tr><td><div class="skill__name">Product thinking</div><div class="skill__level">Growing</div></td><td>What to build first, what to cut for a new user, and how to explain it to a buyer.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/product/" aria-label="Product thinking in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/product/" aria-label="Product thinking in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/product/" aria-label="Product thinking in Home-service app">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">UI and UX design</div><div class="skill__level">Growing</div></td><td>Design briefs, screen specs and flows, heuristic reviews, WCAG 2.2 AA checks at phone and desktop widths.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/ux/" aria-label="UI and UX design in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/product/" aria-label="UI and UX design in Processville">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">SEO</div><div class="skill__level">Working knowledge</div></td><td>Crawlability audits, one page per topic and language, keywords grouped by intent.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/processville/seo/" aria-label="SEO in Processville">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td></tr>
+<tr class="matrix__group"><td colspan="8">Under the product</td></tr>
+<tr><td><div class="skill__name">Security review</div><div class="skill__level">Working knowledge</div></td><td>Scope, entry points, STRIDE threat model, live-site checks and attack tests that run again after each change.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/security/" aria-label="Security review in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/security/" aria-label="Security review in Processville">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Legal and privacy</div><div class="skill__level">Working knowledge</div></td><td>Personal data, consent, licences and platform terms turned into requirements with tests; lawyer items flagged.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/security/" aria-label="Legal and privacy in Ngũ Thuật">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Technical understanding</div><div class="skill__level">Working knowledge</div></td><td>Reading Python, JavaScript / TypeScript and SQL, measuring performance, talking architecture.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/engineering/" aria-label="Technical understanding in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/engineering/" aria-label="Technical understanding in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/engineering/" aria-label="Technical understanding in Home-service app">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Data and model evaluation</div><div class="skill__level">Working knowledge</div></td><td>A measure, a fixed test set and a pass mark chosen before a model changes.</td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/astrology-trends/" aria-label="Data and model evaluation in Astrology trend radar">✓</a></td></tr>
+</tbody>
+</table>
 </div>
 
 ## How I run my own projects
