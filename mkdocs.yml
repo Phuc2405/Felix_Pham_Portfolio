@@ -1,7 +1,7 @@
 site_name: Felix Pham
 site_description: Business Analyst & QA portfolio of Felix (Nguyen Thien Phuc) Pham — requirements, process models, test design and the products behind them.
 site_url: https://phuc2405.github.io/Felix_Pham_Portfolio/
-copyright: © 2026 Felix Pham · Built with MkDocs Material
+copyright: © 2026 Felix Pham
 
 theme:
   name: material

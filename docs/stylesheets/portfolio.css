@@ -144,7 +144,7 @@
 .md-typeset__table table:not([class]) { display: table; width: 100%; }
 
 /* ---------- Intro (About me) ---------- */
-.intro { padding: 1.2rem 0 1.6rem; border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+.intro { padding: 0 0 0.4rem; margin: -0.8rem 0 1.2rem; }   /* name close under the header; the facts row's top rule is the only line below */
 .md-typeset .intro h1 { font-size: 2.6rem; margin: 0; }
 .intro__role { font-size: 0.95rem; color: var(--accent); font-weight: 600; margin: 0.3rem 0 1rem; }
 .md-typeset .intro p { max-width: 42rem; }
