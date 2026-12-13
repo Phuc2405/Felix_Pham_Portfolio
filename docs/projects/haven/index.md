@@ -8,7 +8,7 @@ tags:
 
 # Haven
 
-<div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Emotional check-in, not therapy</span></div>
+<div class="pmeta"><span><b>Role</b> Business Analyst</span><span><b>When</b> 2026</span><span><b>Domain</b> Emotional check-in, not therapy</span></div>
 
 <p class="lede">People want somewhere private to put feelings into words, and stigma stops many of them asking anyone. My job was to write the requirements for that space, including the rules for when a supportive chat must stop and point to real help.</p>
 
