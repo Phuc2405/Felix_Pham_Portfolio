@@ -199,7 +199,7 @@
     cells = []; fibres = []; signals = []; growths = []; waiting = []; sprouts = [];
 
     // many small points, a few larger ones: all of them are there from the start
-    var want = Math.max(46, Math.min(240, Math.round(W * H / 6000)));
+    var want = Math.max(38, Math.min(190, Math.round(W * H / 7500)));
     SIZE = Math.sqrt(W * H / want);
     cells = scatter(want, W, H, function (x, y) {
       return { hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: Math.random() < 0.14 ? rand(3, 4.2) : rand(1.5, 2.6), hot: 0, rest: 0, fibres: [],
