@@ -79,7 +79,7 @@ One operation per requirement. The fare system calls each one through the paymen
 
 | API | What it does | Who calls it, and when |
 |---|---|---|
-| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. | Fare system, when a rider taps in |
+| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. The request carries the chip data read at the tap, which passes through the hub to the gateway and is never stored. | Fare system, when a rider taps in |
 | Final Tap | Charges the total of a travel cycle as one payment. | Fare system, when the cycle closes: tap out, fare cap or end of the travel period |
 | Debt Recovery | Collects a fare the bank declined after the rider had already travelled. | Payment hub on days 1, 4, 9 and 14; fare system whenever the cardholder pays |
 | First Ride Risk | Asks the card's bank to pay the operator for one ride when recovery has failed. | Fare system, at the end of the travel period |
