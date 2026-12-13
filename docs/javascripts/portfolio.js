@@ -14,15 +14,16 @@
 
   /* ------------------------------------------------------------------
      1. Background: living neurons. Each neuron is a bright cell body
-        with branching, tapering dendrites; neighbours are joined by
-        wavy fibres. Behind them, a blurred far layer of larger neurons
-        gives depth and drifts slowly.
+        with short dendrites; every link to a neighbour is a dendrite
+        that reached it, thick where it leaves each body and fine in the
+        middle, so no branch ends in mid-air. Behind them, a finer and
+        dimmer net further away drifts slowly for depth.
         A neuron that fires sends a signal down some of its fibres; a
         signal that arrives fires the next neuron, weaker each time.
         Learning: now and then a neuron grows a new projection, a growth
-        cone feeling its way to a neighbour; when it arrives the two link,
-        flash, and sprout small new twigs. Old new links are pruned, so
-        the net keeps changing without filling up.
+        cone feeling its way to a neighbour; when it arrives the two link
+        and flash. The oldest new links fade, so the net keeps changing
+        without filling up.
         The pointer is part of it: neurons near it lean towards it,
         passing close fires them, moving through the net makes neurons
         grow towards it, pressing fires every neuron in reach and starts
@@ -30,7 +31,9 @@
      ------------------------------------------------------------------ */
   var INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
   var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 3, MAX_GROWN = 14;
-  var LEVEL_W = [1.7, 1, 0.55], LEVEL_A = [0.34, 0.22, 0.13];
+  var LEVEL_W = [1.3, 0.7], LEVEL_A = [0.3, 0.17];
+  // a fibre is a dendrite that reached its neighbour: thick where it leaves each body, fine in the middle
+  var TAPER = [{ w: 1.9, a: 0.32 }, { w: 1.2, a: 0.2 }, { w: 0.75, a: 0.13 }], FIBRE_STEPS = 14;
   var canvas = document.createElement('canvas');
   canvas.id = 'bg-flow';
   canvas.setAttribute('aria-hidden', 'true');
@@ -81,40 +84,41 @@
     return out;
   }
 
-  // the far layer: a few large, faint, blurred neurons, drawn once
+  // the far layer: a second, finer net further away, drawn once, sharp; depth comes from size and dimness
   function buildFar(want) {
     far.width = W + FAR_PAD * 2; far.height = H + FAR_PAD * 2;
     fctx.clearRect(0, 0, far.width, far.height);
     fctx.lineCap = 'round'; fctx.lineJoin = 'round';
-    try { fctx.filter = 'blur(1.8px)'; } catch (e) { /* older browsers draw it sharp */ }
-    var n = Math.max(5, Math.min(16, Math.round(want / 6))), pts = [];
-    for (var i = 0; i < n; i++) pts.push({ x: rand(0, far.width), y: rand(0, far.height) });
-    fctx.strokeStyle = 'rgba(' + INK + ',0.05)'; fctx.lineWidth = 1.6;
-    for (i = 0; i < n; i++) {
-      for (var j = i + 1; j < n; j++) {
+    var n = Math.round(want * 1.3), size = Math.sqrt(far.width * far.height / n);
+    var cols = Math.max(2, Math.round(far.width / size)), rows = Math.max(2, Math.round(far.height / size));
+    var cw = far.width / cols, ch = far.height / rows, pts = [], links = [];
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        pts.push({ x: (c + 0.5) * cw + rand(-0.4, 0.4) * cw, y: (r + 0.5) * ch + rand(-0.4, 0.4) * ch,
+          tree: tree(Math.floor(rand(3, 5)), rand(4, 7), 2), fibres: [] });
+      }
+    }
+    for (var i = 0; i < pts.length; i++) {
+      var near = [];
+      for (var j = 0; j < pts.length; j++) {
+        if (j === i) continue;
         var dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
-        if (dx * dx + dy * dy > SIZE * SIZE * 9) continue;
-        var b = rand(-0.3, 0.3);
-        fctx.beginPath(); fctx.moveTo(pts[i].x, pts[i].y);
-        fctx.bezierCurveTo(pts[i].x + dx / 3 - dy * b, pts[i].y + dy / 3 + dx * b,
-          pts[i].x + dx * 2 / 3 + dy * b, pts[i].y + dy * 2 / 3 - dx * b, pts[j].x, pts[j].y);
-        fctx.stroke();
+        near.push({ j: j, d: dx * dx + dy * dy });
+      }
+      near.sort(function (p, q) { return p.d - q.d; });
+      for (var k = 0; k < 2; k++) {
+        var o = pts[near[k].j], dup = false;
+        for (var m = 0; m < o.fibres.length; m++) if (o.fibres[m].b === pts[i]) dup = true;
+        if (!dup) { var fb = makeFibre(pts[i], o, false); links.push(fb); pts[i].fibres.push(fb); }
       }
     }
-    for (i = 0; i < n; i++) {
-      var t = tree(Math.floor(rand(5, 8)), rand(70, 130), 3);
-      for (var l = 0; l < 3; l++) {
-        fctx.strokeStyle = 'rgba(' + INK + ',' + (0.1 - l * 0.025) + ')';
-        fctx.lineWidth = [3, 1.8, 1][l];
-        fctx.beginPath();
-        var s = t[l];
-        for (var k = 0; k < s.length; k += 4) { fctx.moveTo(pts[i].x + s[k], pts[i].y + s[k + 1]); fctx.lineTo(pts[i].x + s[k + 2], pts[i].y + s[k + 3]); }
-        fctx.stroke();
-      }
-      fctx.fillStyle = 'rgba(' + INK + ',0.13)';
-      fctx.beginPath(); fctx.arc(pts[i].x, pts[i].y, rand(6, 10), 0, Math.PI * 2); fctx.fill();
-    }
-    try { fctx.filter = 'none'; } catch (e) { /* ignore */ }
+    var dim = { w: 0.6, a: 0.5, rgb: INK, flat: true };
+    strokeFibres(fctx, links, dim);
+    strokeTrees(fctx, pts, dim);
+    fctx.fillStyle = 'rgba(' + INK + ',0.2)';
+    fctx.beginPath();
+    for (i = 0; i < pts.length; i++) { fctx.moveTo(pts[i].x + 2, pts[i].y); fctx.arc(pts[i].x, pts[i].y, 2, 0, Math.PI * 2); }
+    fctx.fill();
   }
 
   function makeFibre(a, b, grown) {
@@ -154,8 +158,8 @@
       for (var c = 0; c < cols; c++) {
         var cell = {
           hx: (c + 0.5) * cw + rand(-0.38, 0.38) * cw, hy: (r + 0.5) * ch + rand(-0.38, 0.38) * ch,
-          x: 0, y: 0, vx: 0, vy: 0, r: rand(2.6, 4.6), hot: 0, rest: 0, fibres: [], sprouts: [],
-          tree: tree(Math.floor(rand(4, 7)), rand(17, 30), 3),
+          x: 0, y: 0, vx: 0, vy: 0, r: rand(2.6, 4.6), hot: 0, rest: 0, fibres: [],
+          tree: tree(Math.floor(rand(4, 7)), rand(10, 16), 2),
           ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6)
         };
         cell.x = cell.hx; cell.y = cell.hy;
@@ -213,7 +217,7 @@
   function grow(from, to) {
     if (!from || !to || from === to || growths.length >= MAX_GROWTHS || joined(from, to)) return false;
     var dx = to.hx - from.hx, dy = to.hy - from.hy;
-    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(55, 80) / (Math.sqrt(dx * dx + dy * dy) || 1) });
+    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(85, 120) / (Math.sqrt(dx * dx + dy * dy) || 1) });
     from.hot = Math.max(from.hot, 0.6);
     return true;
   }
@@ -223,7 +227,7 @@
       var c = cells[i];
       if (c === from) continue;
       var dx = c.hx - from.hx, dy = c.hy - from.hy, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > SIZE * 2.4 || joined(from, c)) continue;
+      if (d > SIZE * 1.9 || joined(from, c)) continue;
       var px = c.x - nearX, py = c.y - nearY;
       list.push({ c: c, score: nearX === undefined ? Math.random() : px * px + py * py });
     }
@@ -242,10 +246,6 @@
     var from = nearestCell(x, y);
     if (from) grow(from, candidates(from, x, y));
   }
-  function sprout(cell) {
-    cell.sprouts.push({ a: rand(0, 6.28), l: rand(7, 13), k: rand(-0.6, 0.6), g: 0 });
-    if (cell.sprouts.length > 3) cell.sprouts.shift();
-  }
 
   function step(dt) {
     clock += dt;
@@ -261,7 +261,6 @@
       c.x += c.vx * dt; c.y += c.vy * dt;
       c.hot = Math.max(0, c.hot - dt * 1.3);
       c.rest = Math.max(0, c.rest - dt);
-      for (var p = 0; p < c.sprouts.length; p++) c.sprouts[p].g = Math.min(1, c.sprouts[p].g + dt * 0.7);
       if (live && c.rest <= 0) {                 // passing close to a neuron fires it
         var dx = c.x - pointer.x, dy = c.y - pointer.y;
         if (dx * dx + dy * dy < 46 * 46) fire(c, 1, null);
@@ -276,7 +275,7 @@
       }
     }
 
-    // growth cones creep on; one that arrives becomes a fibre, both ends flash and sprout
+    // growth cones creep on; one that arrives becomes a fibre and both ends flash
     for (var g = growths.length - 1; g >= 0; g--) {
       var gr = growths[g];
       gr.t += gr.v * dt;
@@ -285,7 +284,7 @@
       gr.fb.born = clock;
       link(gr.fb);
       gr.fb.b.rest = 0;
-      sprout(gr.fb.a); sprout(gr.fb.b);
+      gr.fb.a.hot = 1;
       fire(gr.fb.b, 1.1, null);
     }
     // the net keeps only so many new links: the oldest fade away
@@ -320,15 +319,40 @@
     }
   }
 
-  function strokeTrees(lvl) {
-    ctx.lineWidth = LEVEL_W[lvl];
-    ctx.strokeStyle = 'rgba(' + INK + ',' + LEVEL_A[lvl] + ')';
-    ctx.beginPath();
-    for (var i = 0; i < cells.length; i++) {
-      var c = cells[i], s = c.tree[lvl];
-      for (var k = 0; k < s.length; k += 4) { ctx.moveTo(c.x + s[k], c.y + s[k + 1]); ctx.lineTo(c.x + s[k + 2], c.y + s[k + 3]); }
+  // short dendrites around each body, thick at the root and fine at the tips
+  function strokeTrees(g, list, k) {
+    for (var lvl = 0; lvl < LEVEL_W.length; lvl++) {
+      g.lineWidth = LEVEL_W[lvl] * k.w;
+      g.strokeStyle = 'rgba(' + INK + ',' + LEVEL_A[lvl] * k.a + ')';
+      g.beginPath();
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i], s = c.tree[lvl];
+        for (var j = 0; j < s.length; j += 4) { g.moveTo(c.x + s[j], c.y + s[j + 1]); g.lineTo(c.x + s[j + 2], c.y + s[j + 3]); }
+      }
+      g.stroke();
     }
-    ctx.stroke();
+  }
+  // fibres drawn in three bands of width, so each one tapers from both bodies to a fine middle
+  function band(u) { var e = Math.min(u, 1 - u); return e < 0.09 ? 0 : e < 0.2 ? 1 : 2; }
+  function strokeFibres(g, list, k, upto) {
+    // k.flat: one even width (the far net), so a faint fibre still reads as one line
+    for (var b = k.flat ? 1 : 0; b < (k.flat ? 2 : 3); b++) {
+      g.lineWidth = TAPER[b].w * k.w;
+      g.strokeStyle = 'rgba(' + k.rgb + ',' + Math.min(1, TAPER[b].a * k.a) + ')';
+      g.beginPath();
+      for (var i = 0; i < list.length; i++) {
+        var fb = list[i], end = upto === undefined ? 1 : upto;
+        knees(fb);
+        along(fb, 0, P1);
+        var n = Math.max(2, Math.ceil(FIBRE_STEPS * end));
+        for (var q = 1; q <= n; q++) {
+          along(fb, end * q / n, P2);
+          if (k.flat || band(end * (q - 0.5) / n) === b) { g.moveTo(P1.x, P1.y); g.lineTo(P2.x, P2.y); }
+          P1.x = P2.x; P1.y = P2.y;
+        }
+      }
+      g.stroke();
+    }
   }
 
   function draw(dt) {
@@ -344,57 +368,28 @@
     ctx.drawImage(far, -FAR_PAD + ox, -FAR_PAD + oy);
 
     // fibres: settled ones in one pass, new or fading ones on their own
-    ctx.lineWidth = 0.9;
-    ctx.strokeStyle = 'rgba(' + INK + ',0.13)';
-    ctx.beginPath();
+    var settled = [], one = [null];
     for (i = 0; i < fibres.length; i++) {
       fb = fibres[i];
-      if (fb.dying || (fb.grown && clock - fb.born < 5)) continue;
-      knees(fb);
-      ctx.moveTo(fb.a.x, fb.a.y);
-      ctx.bezierCurveTo(K1.x, K1.y, K2.x, K2.y, fb.b.x, fb.b.y);
+      if (!fb.dying && !(fb.grown && clock - fb.born < 5)) settled.push(fb);
     }
-    ctx.stroke();
+    strokeFibres(ctx, settled, { w: 1, a: 1, rgb: INK });
     for (i = 0; i < fibres.length; i++) {
       fb = fibres[i];
       var fresh = fb.grown && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / 5) : 0;
       if (!fb.dying && !fresh) continue;
-      knees(fb);
-      ctx.lineWidth = 0.9 + fresh * 0.6;
-      ctx.strokeStyle = fb.dying
-        ? 'rgba(' + INK + ',' + (0.13 * (1 - fb.dying)) + ')'
-        : 'rgba(' + BRASS + ',' + (0.13 + fresh * 0.5) + ')';
-      ctx.beginPath(); ctx.moveTo(fb.a.x, fb.a.y);
-      ctx.bezierCurveTo(K1.x, K1.y, K2.x, K2.y, fb.b.x, fb.b.y);
-      ctx.stroke();
+      one[0] = fb;
+      strokeFibres(ctx, one, fb.dying ? { w: 1, a: 1 - fb.dying, rgb: INK } : { w: 1 + fresh * 0.3, a: 1 + fresh * 2.2, rgb: BRASS });
     }
 
-    // dendrites: thick near the body, thinning out to the tips
-    for (i = 0; i < 3; i++) strokeTrees(i);
-
-    // new twigs, sprouted where a link was made: brass while they grow
-    ctx.lineWidth = 0.9;
-    for (i = 0; i < cells.length; i++) {
-      c = cells[i];
-      for (var t = 0; t < c.sprouts.length; t++) {
-        var sp = c.sprouts[t], l = sp.l * sp.g;
-        ctx.strokeStyle = 'rgba(' + (sp.g < 1 ? BRASS : INK) + ',' + (sp.g < 1 ? 0.7 : 0.22) + ')';
-        ctx.beginPath(); ctx.moveTo(c.x, c.y);
-        ctx.quadraticCurveTo(c.x + Math.cos(sp.a + sp.k) * l * 0.6, c.y + Math.sin(sp.a + sp.k) * l * 0.6,
-          c.x + Math.cos(sp.a) * l, c.y + Math.sin(sp.a) * l);
-        ctx.stroke();
-      }
-    }
+    // dendrites around each body
+    strokeTrees(ctx, cells, { w: 1, a: 1 });
 
     // growth cones: the new projection so far, and a feeling tip at its end
     for (i = 0; i < growths.length; i++) {
-      var gr = growths[i], n = Math.max(2, Math.ceil(gr.t * 22));
-      knees(gr.fb);
-      ctx.lineWidth = 1.1;
-      ctx.strokeStyle = 'rgba(' + BRASS + ',0.55)';
-      ctx.beginPath(); ctx.moveTo(gr.fb.a.x, gr.fb.a.y);
-      for (var q = 1; q <= n; q++) { along(gr.fb, gr.t * q / n, P2); ctx.lineTo(P2.x, P2.y); }
-      ctx.stroke();
+      var gr = growths[i];
+      one[0] = gr.fb;
+      strokeFibres(ctx, one, { w: 1, a: 3, rgb: BRASS }, gr.t);
       along(gr.fb, Math.max(0, gr.t - 0.03), P1);
       var dir = Math.atan2(P2.y - P1.y, P2.x - P1.x);
       ctx.lineWidth = 0.8;
