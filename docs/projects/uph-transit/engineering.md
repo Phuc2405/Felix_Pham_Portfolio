@@ -141,7 +141,7 @@ Click a diagram to open it over the page, then zoom and drag.
     </div>
 
 <details class="fold" markdown>
-<summary>What the hub sends to the payment gateway, step by step <span class="fold__n">8 rows</span></summary>
+<summary>What the hub sends to the payment gateway, step by step <span class="fold__n">7 rows</span></summary>
 
 Written from a payment gateway's public transit documentation, in my own words. Some steps differ by card scheme; both forms are shown.
 
@@ -154,7 +154,6 @@ Written from a payment gateway's public transit documentation, in my own words. 
 | Debt recovery, started by the operator | Authorize on a new order, marked as sent by the merchant and as a resubmission, then Capture | A reference to the declined order instead of the card details; date of the first trip, transport mode |
 | Debt recovery, started by the rider or by a tap | Authorize, then Capture | Chip data from the new tap or the rider's payment. On approval the card leaves the deny list, within an hour under one scheme |
 | First ride risk | Capture with no approval behind it, on a new order, for the declined amount | Chip data from the declined tap, date of the first tap, transport mode, the identifiers the bank returned with the decline |
-| After first ride risk | Authorize for a zero amount; if approved, Void it | Shows the card is good again, so it can leave the deny list |
 
 </details>
 
