@@ -16,7 +16,7 @@ tags:
 
 I reviewed the live site and the code twice: once with accounts (1 Dec 2026), and again after the account, database and feedback form were removed (12 Dec 2026). The page may now connect to its own site only, so most of the earlier attack surface no longer exists.
 
-The one medium risk left sits outside the app: the old database project still runs, holds the old users' data and still accepts sign-ups. Deleting it is on the owner's list.
+The one risk left sits outside the app: the old database project holds the old users' data. On 13 Dec 2026 the owner turned sign-up off and paused it, so it is now low; deleting it is on the owner's list.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to: its own site</div></div>
@@ -68,7 +68,7 @@ Where the data is, and what crosses each line. Click the diagram to open it over
 | TM-07 | The page is framed to trick a click | Low · mitigated |
 | TM-08 | A secret leaks through history, shipped code or a screenshot | Low · mitigated: the app holds no key |
 | TM-09 | An admin action leaves no trace | Removed: no admin |
-| TM-10 | Old user data sits on the old database; strangers sign up with the old key | Medium · open (SEC-07) |
+| TM-10 | Old user data sits on the old database; strangers sign up with the old key | Low · sign-up off, project paused (SEC-07) |
 | TM-11 | A player edits their own records in the browser | Low · accepted: affects only them |
 | TM-12 | Someone injects a recipient into the feedback email | Low · mitigated: fixed recipient and subject |
 | TM-13 | Page views carry identifying data out | Low · accepted: path only |
@@ -112,7 +112,7 @@ It runs read only against the live site and is rerun after each release.
 <details class="fold" markdown>
 <summary>Open items, and whose they are <span class="fold__n">3 items</span></summary>
 
-1. **The old database project.** Delete it, or first turn sign-up off and pause it. The owner's job.
+1. **The old database project, form service and sign-in client.** Sign-up is off and the project is paused (13 Dec 2026); delete all three. The owner's job.
 2. **A static code scan in the automated checks.** A free scanner that blocks on a new high finding. System development.
 3. **Leftover URL rules** from the old sign-in, and a test switch that should work on the developer's machine only. System development.
 
