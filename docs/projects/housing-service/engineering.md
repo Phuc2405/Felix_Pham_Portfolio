@@ -64,6 +64,80 @@ Screens depend on the rules, adapters depend on the rules, and the rules depend 
 
 ## The detail
 
+### How it is built, and the data
+
+Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+
+=== "Architecture"
+
+    **Shows:** what the system is made of. The app has three layers; one file picks the adapters: the real database, or sample data for the demo.
+
+    <div class="wide" markdown>
+
+    [![Architecture: the Expo app for phone and web in three layers (screens, business rules, adapters), the hosted database with its functions and tables, and the outside services for push, email and the bank](../../images/housing-service-eng-architecture.svg){ .flow loading=lazy }](../../images/housing-service-eng-architecture.svg "Open full size")
+
+    </div>
+
+=== "Booking data"
+
+    **Shows:** people, their customer and provider profiles, services and bookings, with the private details kept in their own table.
+
+    <div class="wide" markdown>
+
+    [![Data model: person, customer profile, provider profile, service, booking and booking private details, with their keys and limits](../../images/housing-service-er-booking.svg){ .flow loading=lazy }](../../images/housing-service-er-booking.svg "Open full size")
+
+    </div>
+
+=== "Reviews data"
+
+    **Shows:** one review per completed booking, its replies and likes. A trigger recomputes the provider's rating from this table.
+
+    <div class="wide" markdown>
+
+    [![Data model: booking, person, review, reply and like, with one review per completed booking](../../images/housing-service-er-reviews.svg){ .flow loading=lazy }](../../images/housing-service-er-reviews.svg "Open full size")
+
+    </div>
+
+=== "Chat data"
+
+    **Shows:** conversations, messages, notifications and push tokens. Participants are an array of ids; access is checked by row-level security and server functions.
+
+    <div class="wide" markdown>
+
+    [![Data model: person, conversation, message, notification and push token](../../images/housing-service-er-chat-notifications.svg){ .flow loading=lazy }](../../images/housing-service-er-chat-notifications.svg "Open full size")
+
+    </div>
+
+=== "Wallet data"
+
+    **Shows:** the provider's wallet: top-up requests and wallet entries. The balance is the sum of the entries, never a stored number.
+
+    <div class="wide" markdown>
+
+    [![Data model: provider, wallet entry (top-up, fee, adjustment) and top-up request with its code and status](../../images/housing-service-er-wallet.svg){ .flow loading=lazy }](../../images/housing-service-er-wallet.svg "Open full size")
+
+    </div>
+
+=== "Notification flow"
+
+    **Shows:** where a notification goes: an event, the trigger that writes it, then the live update in the app, push and email by the user's channel choice.
+
+    <div class="wide" markdown>
+
+    [![Data flow: booking and message events, the notification trigger, the notifications table, live updates, the send function, push and email](../../images/housing-service-data-flow-notifications.svg){ .flow loading=lazy }](../../images/housing-service-data-flow-notifications.svg "Open full size")
+
+    </div>
+
+=== "Money flow"
+
+    **Shows:** where the money goes: cash from customer to provider, the wallet top-up through the bank, and the 15% fee taken once on completion.
+
+    <div class="wide" markdown>
+
+    [![Data flow: customer pays cash, provider tops up by bank transfer with a code, the wallet is checked on Accept and the fee is taken on Complete](../../images/housing-service-data-flow-wallet.svg){ .flow loading=lazy }](../../images/housing-service-data-flow-wallet.svg "Open full size")
+
+    </div>
+
 <details class="fold" markdown>
 <summary>Where each rule lives: the write paths <span class="fold__n">8 rows</span></summary>
 
@@ -180,5 +254,11 @@ The brief asked that a later move to a document database stay cheap. Six rules i
 6. A personal-data review against current Vietnamese law before any release: consent and the right to delete an account.
 
 </details>
+
+## Download
+
+Every diagram on this page, as PNG pictures anyone can open.
+
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a></div>
