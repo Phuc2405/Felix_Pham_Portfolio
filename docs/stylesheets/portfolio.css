@@ -76,11 +76,11 @@
   z-index: -1;
   pointer-events: none;
   /* strong at the page margins, quiet behind the text column */
-  -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,0.38) 24%, rgba(0,0,0,0.38) 76%, #000 100%);
-          mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,0.38) 24%, rgba(0,0,0,0.38) 76%, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,0.62) 24%, rgba(0,0,0,0.62) 76%, #000 100%);
+          mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,0.62) 24%, rgba(0,0,0,0.62) 76%, #000 100%);
 }
 @media (max-width: 900px) {
-  #bg-flow { -webkit-mask-image: none; mask-image: none; opacity: 0.45; }
+  #bg-flow { -webkit-mask-image: none; mask-image: none; opacity: 0.6; }
 }
 @media print { #bg-flow { display: none; } }
 
