@@ -58,7 +58,7 @@ Each project page says what I decided. [How the workflow is set up](skills/#how-
     <div class="tl-date">Jun 2022 – Sep 2023</div>
     <div><div class="tl-title">Operations Management Trainee <span class="tl-org">· Generali Vietnam</span></div>
     <p>Coordinated two Business Process Management projects (Claims, Underwriting), kept them on time and managed their risks.</p>
-    <p>Ran the Learning Culture initiative: 30+ topics shared with 1,000+ colleagues.</p></div>
+    <p>Ran the Learning Culture initiative: 30+ topics shared with 1,000+ colleagues, and a company-wide “Ring the Golden Bell” quiz contest.</p></div>
   </div>
   <div class="tl-item">
     <div class="tl-date">Jul 2021 – Oct 2021</div>
