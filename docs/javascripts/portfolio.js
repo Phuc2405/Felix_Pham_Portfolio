@@ -31,7 +31,7 @@
         new growth there, and dragging pulls the net along.
      ------------------------------------------------------------------ */
   var INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
-  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 3, MAX_GROWN = 14;
+  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 2, MAX_GROWN = 14;
   var RIBBON = 22;                                   // samples along one fibre
   var canvas = document.createElement('canvas');
   canvas.id = 'bg-flow';
@@ -246,7 +246,7 @@
   function grow(from, to) {
     if (!from || !to || from === to || growths.length >= MAX_GROWTHS || joined(from, to)) return false;
     var dx = to.hx - from.hx, dy = to.hy - from.hy;
-    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(60, 85) / (Math.sqrt(dx * dx + dy * dy) || 1) });
+    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(35, 50) / (Math.sqrt(dx * dx + dy * dy) || 1) });
     from.hot = Math.max(from.hot, 0.6);
     return true;
   }
@@ -338,11 +338,11 @@
     }
     nextGrowth -= dt;
     if (nextGrowth <= 0 && cells.length) {        // and it keeps learning on its own
-      nextGrowth = rand(1.6, 3.2);
+      nextGrowth = rand(4, 7);
       var from = cells[Math.floor(Math.random() * cells.length)];
       grow(from, candidates(from));
     }
-    if (live && pointer.travel > 240) {           // moving through the net teaches it
+    if (live && pointer.travel > 400) {           // moving through the net teaches it
       pointer.travel = 0;
       growNear(pointer.x, pointer.y);
     }
