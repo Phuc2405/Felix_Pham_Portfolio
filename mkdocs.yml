@@ -61,6 +61,7 @@ nav:
           - Product: projects/housing-service/product.md
           - Business analysis: projects/housing-service/business-analysis.md
           - System development: projects/housing-service/engineering.md
+          - Quality assurance (QA): projects/housing-service/qa.md
       - Haven:
           - projects/haven/index.md
           - Business analysis: projects/haven/brd.md
