@@ -93,6 +93,24 @@ The highest-risk part of the product. Each rule is written so a test can prove i
 
 ## The detail
 
+### How one message flows
+
+Every message meets the crisis check before anything else (BR-01, BR-02). Click a diagram to open it over the page, then zoom and drag.
+
+<div class="cards cards--diagrams">
+  <a class="card" href="../../../images/haven-flow-one-message.svg" title="Open full size"><img src="../../../images/haven-flow-one-message.svg" alt="One message: the crisis check runs first; if it fires, the chat stops and help lines show; otherwise the user picks an emotion and gets a pre-written reply" loading="lazy"><span class="card__title">One message, from send to reply</span><span class="card__text"><b>When:</b> the user sends a message. <b>Ends:</b> help lines shown, or a pre-written reply shown and the emotion saved.</span></a>
+</div>
+
+### Who uses Haven, and for what
+
+**Shows:** the user and the six things they come for. Every check-in includes the crisis check; when it fires, getting help takes over. Help lines sit outside Haven. Only the emotion and the time are kept, on the device. The diagram is wide: scroll sideways, or click it to open it over the page.
+
+<div class="wide" markdown>
+
+[![Use cases: the user reads the disclaimer, checks in, gets help in a crisis, opens help any time, looks back at moods and clears history; every check-in includes the crisis check](../../images/haven-use-case.svg){ .flow loading=lazy }](../../images/haven-use-case.svg "Open full size")
+
+</div>
+
 <details class="fold" markdown>
 <summary>Functional requirements in full <span class="fold__n">9 rows</span></summary>
 
@@ -173,3 +191,11 @@ When the app was built, the project had to cost nothing, so these changed:
 </ol>
 
 </details>
+
+## Download
+
+The pack also has each use case written out, the business rules with examples, a data dictionary and the change log.
+
+The diagrams come as PNG pictures anyone can open.
+
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/Haven-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
