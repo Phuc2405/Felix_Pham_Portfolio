@@ -121,9 +121,12 @@
     fctx.fill();
   }
 
+  // a fibre runs nearly straight, like an axon, with a slight bow and small irregular kinks along it
+  var KINKS = 7;
   function makeFibre(a, b, grown) {
-    var fb = { a: a, b: b, b1: rand(-0.28, 0.28), b2: 0, grown: grown, born: clock, dying: 0 };
-    fb.b2 = -fb.b1 * rand(0.3, 1.1);
+    var fb = { a: a, b: b, bow: rand(-0.05, 0.05), j: [0], grown: grown, born: clock, dying: 0 };
+    for (var k = 1; k < KINKS; k++) fb.j.push(rand(-0.028, 0.028));
+    fb.j.push(0);
     return fb;
   }
   function link(fb) { fibres.push(fb); fb.a.fibres.push(fb); fb.b.fibres.push(fb); }
@@ -186,17 +189,14 @@
     for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
   }
 
-  // the two control points of a fibre's S-curve, from where its ends are now
-  var K1 = { x: 0, y: 0 }, K2 = { x: 0, y: 0 }, P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
-  function knees(fb) {
-    var ax = fb.a.x, ay = fb.a.y, dx = fb.b.x - ax, dy = fb.b.y - ay;
-    K1.x = ax + dx / 3 - dy * fb.b1; K1.y = ay + dy / 3 + dx * fb.b1;
-    K2.x = ax + dx * 2 / 3 - dy * fb.b2; K2.y = ay + dy * 2 / 3 + dx * fb.b2;
-  }
+  // the point a fraction u of the way along a fibre, from where its ends are now
+  var P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
   function along(fb, u, out) {
-    var m = 1 - u, a = m * m * m, b = 3 * m * m * u, c = 3 * m * u * u, d = u * u * u;
-    out.x = a * fb.a.x + b * K1.x + c * K2.x + d * fb.b.x;
-    out.y = a * fb.a.y + b * K1.y + c * K2.y + d * fb.b.y;
+    var ax = fb.a.x, ay = fb.a.y, dx = fb.b.x - ax, dy = fb.b.y - ay;
+    var f = u * KINKS, k = Math.min(KINKS - 1, Math.floor(f)), r = f - k;
+    var off = fb.j[k] + (fb.j[k + 1] - fb.j[k]) * r + fb.bow * Math.sin(Math.PI * u);
+    out.x = ax + dx * u - dy * off;
+    out.y = ay + dy * u + dx * off;
   }
 
   // a neuron fires: it lights, rests for a moment, and passes the signal on, weaker, down some of its other fibres
@@ -217,7 +217,7 @@
   function grow(from, to) {
     if (!from || !to || from === to || growths.length >= MAX_GROWTHS || joined(from, to)) return false;
     var dx = to.hx - from.hx, dy = to.hy - from.hy;
-    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(85, 120) / (Math.sqrt(dx * dx + dy * dy) || 1) });
+    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(60, 85) / (Math.sqrt(dx * dx + dy * dy) || 1) });
     from.hot = Math.max(from.hot, 0.6);
     return true;
   }
@@ -309,7 +309,7 @@
     }
     nextGrowth -= dt;
     if (nextGrowth <= 0 && cells.length) {        // and it keeps learning on its own
-      nextGrowth = rand(2.8, 5.5);
+      nextGrowth = rand(1.6, 3.2);
       var from = cells[Math.floor(Math.random() * cells.length)];
       grow(from, candidates(from));
     }
@@ -342,7 +342,6 @@
       g.beginPath();
       for (var i = 0; i < list.length; i++) {
         var fb = list[i], end = upto === undefined ? 1 : upto;
-        knees(fb);
         along(fb, 0, P1);
         var n = Math.max(2, Math.ceil(FIBRE_STEPS * end));
         for (var q = 1; q <= n; q++) {
@@ -371,12 +370,12 @@
     var settled = [], one = [null];
     for (i = 0; i < fibres.length; i++) {
       fb = fibres[i];
-      if (!fb.dying && !(fb.grown && clock - fb.born < 5)) settled.push(fb);
+      if (!fb.dying && !(fb.grown && clock - fb.born < 8)) settled.push(fb);
     }
     strokeFibres(ctx, settled, { w: 1, a: 1, rgb: INK });
     for (i = 0; i < fibres.length; i++) {
       fb = fibres[i];
-      var fresh = fb.grown && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / 5) : 0;
+      var fresh = fb.grown && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / 8) : 0;
       if (!fb.dying && !fresh) continue;
       one[0] = fb;
       strokeFibres(ctx, one, fb.dying ? { w: 1, a: 1 - fb.dying, rgb: INK } : { w: 1 + fresh * 0.3, a: 1 + fresh * 2.2, rgb: BRASS });
@@ -389,7 +388,7 @@
     for (i = 0; i < growths.length; i++) {
       var gr = growths[i];
       one[0] = gr.fb;
-      strokeFibres(ctx, one, { w: 1, a: 3, rgb: BRASS }, gr.t);
+      strokeFibres(ctx, one, { w: 1.5, a: 3, rgb: BRASS }, gr.t);
       along(gr.fb, Math.max(0, gr.t - 0.03), P1);
       var dir = Math.atan2(P2.y - P1.y, P2.x - P1.x);
       ctx.lineWidth = 0.8;
@@ -400,8 +399,10 @@
         ctx.moveTo(P2.x, P2.y); ctx.lineTo(P2.x + Math.cos(fa) * fl, P2.y + Math.sin(fa) * fl);
       }
       ctx.stroke();
+      ctx.fillStyle = 'rgba(' + BRASS + ',0.18)';
+      ctx.beginPath(); ctx.arc(P2.x, P2.y, 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(' + BRASS + ',0.95)';
-      ctx.beginPath(); ctx.arc(P2.x, P2.y, 1.7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(P2.x, P2.y, 2.2, 0, Math.PI * 2); ctx.fill();
     }
 
     // lines from the pointer to the neurons in reach
@@ -423,7 +424,6 @@
     ctx.lineWidth = 1.4;
     for (i = 0; i < signals.length; i++) {
       var sg = signals[i], back = sg.from === sg.fb.b, TAIL = 0.22, STEPS = 7;
-      knees(sg.fb);
       var u0 = Math.max(0, sg.t - TAIL);
       along(sg.fb, back ? 1 - u0 : u0, P1);
       for (var s = 1; s <= STEPS; s++) {
