@@ -15,7 +15,7 @@
   /* ------------------------------------------------------------------
      1. Background: a living network. Many small bright points, each
         joined to its nearest neighbours by fine straight lines; the
-        points gather in loose clusters and thin out between them, and a
+        points cover the whole page, denser in some places, and a
         short line is brighter than a long one. Behind them two finer,
         dimmer nets further away drift slowly for depth, the deepest least.
         A point that fires sends a signal down some of its lines; a
@@ -86,22 +86,24 @@
   }
   function link(fb, list) { (list || fibres).push(fb); fb.a.fibres.push(fb); fb.b.fibres.push(fb); }
 
-  // scatter points unevenly: most gather round a few centres strung across the area, the rest lie anywhere
+  // scatter points: first a loose grid over the whole area, so every corner has its share; then the rest
+  // gather round centres, one in each sixth of the area, so the net is denser in places but empty nowhere
   function scatter(n, w, h, make) {
-    var out = [], hubs = [], count = 3 + Math.floor(Math.random() * 3), i;
-    var x0 = rand(0.05, 0.3) * w, y0 = rand(0.1, 0.9) * h, x1 = rand(0.7, 0.95) * w, y1 = rand(0.1, 0.9) * h;
-    for (i = 0; i < count; i++) {
-      var u = count > 1 ? i / (count - 1) : 0.5;
-      hubs.push({ x: x0 + (x1 - x0) * u + rand(-0.08, 0.08) * w, y: y0 + (y1 - y0) * u + rand(-0.18, 0.18) * h, r: rand(0.16, 0.3) * Math.max(w, h) });
+    var out = [], hubs = [], i, x, y;
+    var base = Math.round(n * 0.55), size = Math.sqrt(w * h / base);
+    var cols = Math.max(2, Math.round(w / size)), rows = Math.max(2, Math.round(h / size)), cw = w / cols, ch = h / rows;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) out.push(make((c + 0.5 + rand(-0.48, 0.48)) * cw, (r + 0.5 + rand(-0.48, 0.48)) * ch));
     }
-    var gap = Math.sqrt(w * h / n) * 0.34, tries = n * 30;
+    var hc = w >= h ? 3 : 2, hr = w >= h ? 2 : 3;
+    for (r = 0; r < hr; r++) {
+      for (c = 0; c < hc; c++) hubs.push({ x: (c + rand(0.2, 0.8)) * w / hc, y: (r + rand(0.2, 0.8)) * h / hr, r: rand(0.1, 0.2) * Math.max(w, h) });
+    }
+    var gap = Math.sqrt(w * h / n) * 0.3, tries = n * 30;
     while (out.length < n && tries-- > 0) {
-      var x, y;
-      if (Math.random() < 0.68) {
-        var hb = hubs[Math.floor(Math.random() * hubs.length)], ang = rand(0, 6.2832), rr = hb.r * (Math.random() + Math.random()) / 2;
-        x = hb.x + Math.cos(ang) * rr * 1.25; y = hb.y + Math.sin(ang) * rr * 0.8;
-      } else { x = rand(0, w); y = rand(0, h); }
-      if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue;
+      var hb = hubs[Math.floor(Math.random() * hubs.length)], ang = rand(0, 6.2832), rr = hb.r * (Math.random() + Math.random()) / 2;
+      x = hb.x + Math.cos(ang) * rr * 1.2; y = hb.y + Math.sin(ang) * rr * 0.85;
+      if (x < 0 || y < 0 || x > w || y > h) continue;
       var clear = true;
       for (i = 0; i < out.length && clear; i++) {
         var dx = out[i].hx - x, dy = out[i].hy - y;

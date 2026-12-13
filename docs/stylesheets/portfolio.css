@@ -178,6 +178,7 @@
 .fact + .fact { padding-left: 1rem; border-left: 1px solid var(--line); }
 .fact__num { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
 .fact__label { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.4; }
+.fact__label strong { color: var(--ink); font-weight: 700; }
 @media (max-width: 600px) { .fact + .fact { border-left: 0; padding-left: 0; } .fact { border-bottom: 1px solid var(--line); } }
 
 /* ---------- Small caps label ---------- */
