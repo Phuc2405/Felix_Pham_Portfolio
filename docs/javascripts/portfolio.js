@@ -23,9 +23,10 @@
         Learning: now and then a point grows a new line towards a
         neighbour; when it arrives the two link and flash. The oldest new
         links fade, so the net keeps changing without filling up.
-        The page opens on a sparse net: about a quarter of the points.
-        The rest arrive one by one over the first minute, each lighting
-        up and sending a line to the neighbours already there.
+        The page opens with every point in place but few lines between
+        them, as a grown brain has its neurons and goes on making
+        connections. The other lines are drawn one by one over the first
+        minute, each reaching from one point to its neighbour.
         The pointer is part of it: points near it lean towards it,
         passing close fires them, moving through the net makes points
         grow towards it, pressing fires every point in reach and starts
@@ -42,9 +43,11 @@
   document.body.insertBefore(canvas, document.body.firstChild);
   var ctx = canvas.getContext('2d');
   var far = document.createElement('canvas'), deep = document.createElement('canvas'), FAR_PAD = 40;
+  var farDots = document.createElement('canvas'), farLines = document.createElement('canvas');
+  var deepDots = document.createElement('canvas'), deepLines = document.createElement('canvas'), composedAt = -1;
   var W = 0, H = 0, SIZE = 100, cells = [], fibres = [], signals = [], growths = [], raf = 0, last = 0, clock = 0;
   var nextSpark = 1, nextGrowth = 2;
-  var unborn = [], waiting = [], sprouts = [], total = 1, nextBirth = 0, birthGap = 0.3;   // the net starts sparse and fills in
+  var waiting = [], sprouts = [], total = 0, nextBirth = 0, birthGap = 0.15;   // the points are all there; the lines fill in
   var pointer = { x: -9999, y: -9999, down: false, grab: 0, travel: 0 };
   var pullOut = { x: 0, y: 0 };
   var RX = new Float32Array(RIBBON + 1), RY = new Float32Array(RIBBON + 1);
@@ -135,22 +138,36 @@
     }
   }
 
-  // a layer further away, drawn once: smaller points and fainter lines the further back it sits
-  function buildLayer(cv, n, rMin, rMax, lineA, lineW, dotA) {
-    var g = cv.getContext('2d'), links = [], i;
-    cv.width = W + FAR_PAD * 2; cv.height = H + FAR_PAD * 2;
-    g.clearRect(0, 0, cv.width, cv.height);
+  // a layer further away, drawn once: smaller points and fainter lines the further back it sits.
+  // Points and lines go on separate sheets, so the lines can come in as the net makes its connections.
+  function buildLayer(cv, cvLines, n, rMin, rMax, lineA, lineW, dotA) {
+    var g = cv.getContext('2d'), gl = cvLines.getContext('2d'), links = [], i;
+    cv.width = cvLines.width = W + FAR_PAD * 2; cv.height = cvLines.height = H + FAR_PAD * 2;
     var pts = scatter(n, cv.width, cv.height, function (x, y) { return { x: x, y: y, hx: x, hy: y, r: rand(rMin, rMax), fibres: [] }; });
     connect(pts, Math.sqrt(cv.width * cv.height / n), links);
-    g.lineWidth = lineW;
-    g.strokeStyle = 'rgba(' + INK + ',' + lineA + ')';
-    g.beginPath();
-    for (i = 0; i < links.length; i++) { g.moveTo(links[i].a.x, links[i].a.y); g.lineTo(links[i].b.x, links[i].b.y); }
-    g.stroke();
+    gl.lineWidth = lineW;
+    gl.strokeStyle = 'rgba(' + INK + ',' + lineA + ')';
+    gl.beginPath();
+    for (i = 0; i < links.length; i++) { gl.moveTo(links[i].a.x, links[i].a.y); gl.lineTo(links[i].b.x, links[i].b.y); }
+    gl.stroke();
     g.fillStyle = 'rgba(' + INK + ',' + dotA + ')';
     g.beginPath();
     for (i = 0; i < pts.length; i++) { g.moveTo(pts[i].x + pts[i].r, pts[i].y); g.arc(pts[i].x, pts[i].y, pts[i].r, 0, Math.PI * 2); }
     g.fill();
+  }
+
+  // put a distant layer together: its points in full, its lines as strong as the net is connected so far.
+  // Done only when that has changed, so a frame still draws just two sheets.
+  function compose() {
+    var k = total ? 1 - (waiting.length + sprouts.length) / total : 1, pairs = [[far, farDots, farLines], [deep, deepDots, deepLines]];
+    composedAt = k;
+    for (var i = 0; i < pairs.length; i++) {
+      var cv = pairs[i][0], g = cv.getContext('2d');
+      cv.width = pairs[i][1].width; cv.height = pairs[i][1].height;
+      g.drawImage(pairs[i][1], 0, 0);
+      g.globalAlpha = 0.25 + 0.75 * k;
+      g.drawImage(pairs[i][2], 0, 0);
+    }
   }
 
   function unlink(fb) {
@@ -178,51 +195,44 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // how far the net had grown before this rebuild (a resize must not start it over)
-    var grownSoFar = reduce.matches ? 1 : total > 1 ? cells.length / total : 0;
-    cells = []; fibres = []; signals = []; growths = []; unborn = []; waiting = []; sprouts = [];
+    var grownSoFar = reduce.matches ? 1 : total ? 1 - (waiting.length + sprouts.length) / total : 0;
+    cells = []; fibres = []; signals = []; growths = []; waiting = []; sprouts = [];
 
-    // many small points, a few larger ones
+    // many small points, a few larger ones: all of them are there from the start
     var want = Math.max(46, Math.min(240, Math.round(W * H / 6000)));
     SIZE = Math.sqrt(W * H / want);
-    var all = scatter(want, W, H, function (x, y) {
+    cells = scatter(want, W, H, function (x, y) {
       return { hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: Math.random() < 0.14 ? rand(3, 4.2) : rand(1.5, 2.6), hot: 0, rest: 0, fibres: [],
-        born: -10, live: false, ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6) };
-    }), links = [], i;
-    total = all.length;
+        ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6) };
+    });
+    var links = [], i;
     // depth: a net in the middle distance, and a deeper one of many tiny points behind it
-    buildLayer(far, Math.round(want * 0.9), 0.8, 1.5, 0.15, 0.6, 0.36);
-    buildLayer(deep, Math.round(want * 1.7), 0.4, 0.9, 0.07, 0.5, 0.24);
-    connect(all, SIZE, links);
+    buildLayer(farDots, farLines, Math.round(want * 0.9), 0.8, 1.5, 0.15, 0.6, 0.36);
+    buildLayer(deepDots, deepLines, Math.round(want * 1.7), 0.4, 0.9, 0.07, 0.5, 0.24);
+    connect(cells, SIZE, links);
+    total = links.length;
 
-    // the page opens on a sparse net; the other points arrive one by one and reach for their neighbours
-    var keep = Math.max(0.28, grownSoFar);
-    for (i = 0; i < all.length; i++) {
-      if (Math.random() < keep) { all[i].live = true; cells.push(all[i]); } else unborn.push(all[i]);
-    }
+    // the page opens with few lines; the others wait their turn, in no particular order
+    var keep = Math.max(0.25, grownSoFar);
     for (i = 0; i < links.length; i++) {
       var fb = links[i];
-      if (fb.a.live && fb.b.live) { fibres.push(fb); continue; }
+      if (Math.random() < keep) { fibres.push(fb); continue; }
       fb.a.fibres.splice(fb.a.fibres.indexOf(fb), 1);
       fb.b.fibres.splice(fb.b.fibres.indexOf(fb), 1);
       waiting.push(fb);
     }
-    for (i = unborn.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), sw = unborn[i]; unborn[i] = unborn[j]; unborn[j] = sw; }
-    birthGap = unborn.length ? 45 / unborn.length : 1;
+    for (i = waiting.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), sw = waiting[i]; waiting[i] = waiting[j]; waiting[j] = sw; }
+    birthGap = waiting.length ? 50 / waiting.length : 1;
     nextBirth = 1.5;
-    for (var s = 0; s < 3 && cells.length; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
+    compose();
+    for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
   }
 
-  // a new point arrives: it lights up and starts a line towards each neighbour that is already there
+  // a new connection: one point lights up and starts a line towards its neighbour
   function birth() {
-    var c = unborn.pop();
-    c.live = true; c.born = clock; c.hot = 0.9; c.rest = 0.6;
-    cells.push(c);
-    for (var i = waiting.length - 1; i >= 0; i--) {
-      var fb = waiting[i];
-      if ((fb.a !== c && fb.b !== c) || !fb.a.live || !fb.b.live) continue;
-      waiting.splice(i, 1);
-      sprouts.push({ fb: fb, from: c, t: 0 });
-    }
+    var fb = waiting.pop(), from = Math.random() < 0.5 ? fb.a : fb.b;
+    from.hot = Math.max(from.hot, 0.6);
+    sprouts.push({ fb: fb, from: from, t: 0 });
   }
 
   // a neuron fires: it lights, rests for a moment, and passes the signal on, weaker, down some of its other fibres
@@ -331,7 +341,7 @@
     if (grown > MAX_GROWN && oldest) oldest.dying = 0.001;
 
     nextBirth -= dt;
-    if (nextBirth <= 0 && unborn.length) { nextBirth = birthGap * rand(0.5, 1.5); birth(); }
+    if (nextBirth <= 0 && waiting.length) { nextBirth = birthGap * rand(0.5, 1.5); birth(); }
     for (i = sprouts.length - 1; i >= 0; i--) {
       var sp = sprouts[i];
       sp.t += dt / 0.9;
@@ -340,6 +350,7 @@
       sp.fb.born = clock; sp.fb.flash = 3;
       link(sp.fb);
     }
+    if (total && 1 - (waiting.length + sprouts.length) / total - composedAt > 0.05 || (!waiting.length && !sprouts.length && composedAt < 1)) compose();
 
     nextSpark -= dt;
     if (nextSpark <= 0 && cells.length) {         // the net is never quite silent
@@ -368,10 +379,8 @@
     // the layers behind drift slowly, and a little against the pointer; the deeper one moves less
     var ox = Math.sin(clock * 0.07) * 16, oy = Math.cos(clock * 0.05) * 12;
     if (live) { ox -= (pointer.x - W / 2) * 0.02; oy -= (pointer.y - H / 2) * 0.02; }
-    ctx.globalAlpha = 0.35 + 0.65 * cells.length / total;      // the distance fills in as the net grows
     ctx.drawImage(deep, -FAR_PAD + ox * 0.4, -FAR_PAD + oy * 0.4);
     ctx.drawImage(far, -FAR_PAD + ox, -FAR_PAD + oy);
-    ctx.globalAlpha = 1;
 
     // lines: settled ones in three strokes, the shorter the brighter; new or fading ones on their own
     ctx.lineWidth = 0.8;
@@ -394,7 +403,7 @@
       ctx.beginPath(); ctx.moveTo(fb.a.x, fb.a.y); ctx.lineTo(fb.b.x, fb.b.y); ctx.stroke();
     }
 
-    // lines a new point is sending out
+    // connections being made
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = 'rgba(' + BRASS + ',0.7)';
     ctx.beginPath();
@@ -473,7 +482,7 @@
         ctx.beginPath(); ctx.arc(c.x, c.y, c.r + (1 - c.hot) * 16, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.fillStyle = PAPER;
-      ctx.beginPath(); ctx.arc(c.x, c.y, c.r * Math.min(1, (clock - c.born) / 0.6), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = c.hot > 0.02
         ? 'rgba(' + BRASS + ',' + Math.min(1, 0.5 + c.hot) + ')'
         : 'rgba(' + INK + ',' + (0.95 + near * 0.05) + ')';
