@@ -56,7 +56,7 @@ It is built straight from the [business analysis](ba.md): the seven requirements
 
 ### How it is built, and the data
 
-Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+Click a diagram to open it over the page, then zoom and drag.
 
 === "Architecture"
 

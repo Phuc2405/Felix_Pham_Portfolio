@@ -111,7 +111,7 @@ One diagram per process: what is checked, in which order, and how it ends. Click
 
 ### Who uses the app, and for what
 
-**Shows:** what customers and providers use the app for. Both are signed-in users, so they share the cases in the bottom row; one person can hold both roles. The diagram is wide: scroll sideways, or click it to open it over the page.
+**Shows:** what customers and providers use the app for. Both are signed-in users, so they share the cases in the bottom row; one person can hold both roles. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 

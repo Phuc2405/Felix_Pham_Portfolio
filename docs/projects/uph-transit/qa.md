@@ -80,7 +80,7 @@ The other 39 follow the same shape. They are all in the download below.
 
 ### The test diagrams
 
-How the tests are designed, how they trace back, and the two state models they walk. Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+How the tests are designed, how they trace back, and the two state models they walk. Click a diagram to open it over the page, then zoom and drag.
 
 === "Test design"
 

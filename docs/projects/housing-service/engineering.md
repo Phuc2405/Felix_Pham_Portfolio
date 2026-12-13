@@ -66,7 +66,7 @@ Screens depend on the rules, adapters depend on the rules, and the rules depend 
 
 ### How it is built, and the data
 
-Click a diagram to open it over the page, then zoom and drag. These diagrams are wide: scroll sideways too.
+Click a diagram to open it over the page, then zoom and drag.
 
 === "Architecture"
 

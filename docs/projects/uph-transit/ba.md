@@ -93,20 +93,47 @@ One operation per requirement. The fare system calls each one through the paymen
 
 ### The six process flows
 
-One diagram per process: who does what, and when. Read each one top to bottom; a tinted band is one case, and the sentence at its top says when it happens. Click a diagram to open it over the page, then zoom and drag.
+One diagram per process: who does what, and when. Pick a process. Read each one top to bottom; a tinted band is one case, and the sentence at its top says when it happens. Click a diagram to open it over the page, then zoom and drag.
 
-<div class="cards cards--diagrams">
-  <a class="card" href="../../../images/uph-transit-flow-flat-fare.svg" title="Open full size"><img src="../../../images/uph-transit-flow-flat-fare.svg" alt="Flat fare: tap, deny-list check, then the bank approves or declines" loading="lazy"><span class="card__title">1. Flat fare</span><span class="card__text"><b>When:</b> a rider taps on a bus with a fixed fare. <b>Ends:</b> fare charged, or card on the deny list.</span></a>
-  <a class="card" href="../../../images/uph-transit-flow-distance-fare.svg" title="Open full size"><img src="../../../images/uph-transit-flow-distance-fare.svg" alt="Distance fare: First Tap verifies the card, fares add up, Final Tap charges the total" loading="lazy"><span class="card__title">2. Distance fare</span><span class="card__text"><b>When:</b> a rider taps in on a train or ferry; the fare is known at tap out, a fare cap or the end of the travel period. <b>Ends:</b> the total charged, or a debt.</span></a>
-  <a class="card" href="../../../images/uph-transit-flow-auto-recovery.svg" title="Open full size"><img src="../../../images/uph-transit-flow-auto-recovery.svg" alt="Automatic recovery: up to four tries on days 1, 4, 9 and 14" loading="lazy"><span class="card__title">3. Automatic recovery</span><span class="card__text"><b>When:</b> the day after a Hard decline, then days 4, 9 and 14. <b>Ends:</b> fare collected and card unblocked, or recovery stops.</span></a>
-  <a class="card" href="../../../images/uph-transit-flow-cardholder-pays.svg" title="Open full size"><img src="../../../images/uph-transit-flow-cardholder-pays.svg" alt="Cardholder pays: cash, same card or online, then the card is unblocked or stays blocked" loading="lazy"><span class="card__title">4. Cardholder pays</span><span class="card__text"><b>When:</b> any time the card owes a fare, also after automatic recovery has failed. <b>Ends:</b> debt paid and card unblocked, or nothing changes.</span></a>
-  <a class="card" href="../../../images/uph-transit-flow-first-ride-risk.svg" title="Open full size"><img src="../../../images/uph-transit-flow-first-ride-risk.svg" alt="First Ride Risk: the operator is paid up to one ride at the end of the travel period" loading="lazy"><span class="card__title">5. First Ride Risk</span><span class="card__text"><b>When:</b> end of the travel period, after a failed recovery with one of eight eligible codes. <b>Ends:</b> the operator is paid up to one ride; the card stays blocked.</span></a>
-  <a class="card" href="../../../images/uph-transit-flow-settlement.svg" title="Open full size"><img src="../../../images/uph-transit-flow-settlement.svg" alt="Clearing and settlement: daily file, clearing, funds and report to the operator" loading="lazy"><span class="card__title">6. Settlement</span><span class="card__text"><b>When:</b> end of every day. <b>Ends:</b> money in the operator's account, differences traced as disputes.</span></a>
-</div>
+=== "Flat fare"
+
+    **When:** a rider taps on a bus with a fixed fare. **Ends:** fare charged, or card on the deny list.
+
+    [![Flat fare: tap, deny-list check, then the bank approves or declines](../../images/uph-transit-flow-flat-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-flat-fare.svg "Open full size")
+
+=== "Distance fare"
+
+    **When:** a rider taps in on a train or ferry; the fare is known at tap out, a fare cap, or the end of the travel period (24 hours at most). **Ends:** the aggregated fare charged, or a debt.
+
+    [![Distance fare: First Tap verifies the card, fares add up, Final Tap charges the total](../../images/uph-transit-flow-distance-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-distance-fare.svg "Open full size")
+
+=== "Automatic recovery"
+
+    **When:** the day after a Hard decline, then on days 4, 9 and 14. **Ends:** fare collected and card unblocked, or recovery stops.
+
+    [![Automatic recovery: up to four tries on days 1, 4, 9 and 14](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
+
+=== "Cardholder pays"
+
+    **When:** any time the card owes a fare, also after automatic recovery has failed. **Ends:** debt paid and card unblocked, or nothing changes.
+
+    [![Cardholder pays: cash, same card or online, then the card is unblocked or stays blocked](../../images/uph-transit-flow-cardholder-pays.svg){ .flow loading=lazy }](../../images/uph-transit-flow-cardholder-pays.svg "Open full size")
+
+=== "First Ride Risk"
+
+    **When:** at the end of the travel period, for a failed recovery with one of eight eligible codes. **Ends:** the operator is paid up to one ride; the card stays blocked until the rider pays.
+
+    [![First Ride Risk: the operator is paid up to one ride at the end of the travel period](../../images/uph-transit-flow-first-ride-risk.svg){ .flow loading=lazy }](../../images/uph-transit-flow-first-ride-risk.svg "Open full size")
+
+=== "Settlement"
+
+    **When:** end of every day. **Ends:** money in the operator's account, differences traced as disputes.
+
+    [![Clearing and settlement: daily file, clearing, funds and report to the operator](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
 
 ### Who uses the payment hub, and for what
 
-**Shows:** the rider, the operator and the clock start the six processes; the fare system calls the seven API operations; the payment gateway and the cardholder's bank answer. A dashed arrow means the process always runs that operation. The diagram is wide: scroll sideways, or click it to open it over the page.
+**Shows:** the rider, the operator and the clock start the six processes; the fare system calls the seven API operations; the payment gateway and the cardholder's bank answer. A dashed arrow means the process always runs that operation. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 

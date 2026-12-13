@@ -103,7 +103,7 @@ Every message meets the crisis check before anything else (BR-01, BR-02). Click 
 
 ### Who uses Haven, and for what
 
-**Shows:** the user and the six things they come for. Every check-in includes the crisis check; when it fires, getting help takes over. Help lines sit outside Haven. Only the emotion and the time are kept, on the device. The diagram is wide: scroll sideways, or click it to open it over the page.
+**Shows:** the user and the six things they come for. Every check-in includes the crisis check; when it fires, getting help takes over. Help lines sit outside Haven. Only the emotion and the time are kept, on the device. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 
