@@ -2,6 +2,7 @@
 title: System development · Ngũ Thuật
 tags:
   - Ngũ Thuật
+  - System development
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

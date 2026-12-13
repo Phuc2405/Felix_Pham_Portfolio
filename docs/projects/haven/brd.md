@@ -2,7 +2,7 @@
 title: Business analysis · Haven
 tags:
   - Haven
-  - ITBA
+  - Business analysis
 ---
 
 <p class="crumb"><a href="../">Haven</a></p>

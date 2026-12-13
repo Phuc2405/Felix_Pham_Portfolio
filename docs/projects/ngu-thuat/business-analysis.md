@@ -2,7 +2,7 @@
 title: Business analysis · Ngũ Thuật
 tags:
   - Ngũ Thuật
-  - ITBA
+  - Business analysis
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>

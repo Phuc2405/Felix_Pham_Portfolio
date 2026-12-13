@@ -2,6 +2,7 @@
 title: SEO · Processville
 tags:
   - Processville
+  - SEO
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
