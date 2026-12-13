@@ -150,7 +150,7 @@ Each page goes from a one-minute answer down to the tables behind it.
   <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">Cut the first screen down to what a beginner needs.</span><span class="card__more">Read more</span></a>
   <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">Documented the app as built, then every change as a request.</span><span class="card__more">Read more</span></a>
   <a class="card" href="ux/"><span class="card__title">UX design</span><span class="card__text">Reviewed every screen on desktop and phone.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">Engineering</span><span class="card__text">Kept birth data on the device unless the user saves it.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="testing/"><span class="card__title">Testing</span><span class="card__text">34 test cases traced to requirements, 8 defects found and fixed.</span><span class="card__more">Read more</span></a>
+  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">Kept birth data on the device unless the user saves it.</span><span class="card__more">Read more</span></a>
+  <a class="card" href="testing/"><span class="card__title">Quality assurance (QA)</span><span class="card__text">34 test cases traced to requirements, 8 defects found and fixed.</span><span class="card__more">Read more</span></a>
   <a class="card" href="security/"><span class="card__title">Security and privacy</span><span class="card__text">Locked the data down and added what the privacy law asks for.</span><span class="card__more">Read more</span></a>
 </div>

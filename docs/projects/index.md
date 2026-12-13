@@ -34,7 +34,7 @@ One case study from work, the products I build on my own, and one requirements s
     <span class="label">Live</span>
     <span class="card__title">Ngũ Thuật</span>
     <span class="card__text">Lunar calendar, Zi Wei charts, hexagrams and a picture-first course in the classics, all worked out in the browser.</span>
-    <span class="card__roles">Product · BA · UX · Engineering · Testing · Security</span>
+    <span class="card__roles">Product · Business analysis · UX design · System development · Quality assurance (QA) · Security</span>
   </a>
 
   <a class="card" href="processville/">

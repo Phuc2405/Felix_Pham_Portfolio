@@ -22,7 +22,7 @@ What I can do, and where you can see it. Each tick opens the matching view insid
 <tbody>
 <tr class="matrix__group"><td colspan="8"><span>Core</span></td></tr>
 <tr><td><div class="skill__name">Business analysis</div></td><td>Requirements, user stories with acceptance criteria, business rules, use cases and traceability to tests.</td><td class="matrix__tick"><a href="../projects/uph-transit/ba/" aria-label="Business analysis in UPH Transit">✓</a></td><td class="matrix__tick"><a href="../projects/haven/brd/" aria-label="Business analysis in Haven">✓</a></td><td class="matrix__tick"><a href="../projects/ngu-thuat/business-analysis/" aria-label="Business analysis in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/business-analysis/" aria-label="Business analysis in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/business-analysis/" aria-label="Business analysis in Home-service marketplace">✓</a></td><td class="matrix__tick"></td></tr>
-<tr><td><div class="skill__name">Software testing</div></td><td>Test design from a state model, API tests in Postman, SQL checks, Playwright automation and defect reports.</td><td class="matrix__tick"><a href="../projects/uph-transit/qa/" aria-label="Software testing in UPH Transit">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/testing/" aria-label="Software testing in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/testing/" aria-label="Software testing in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/qa/" aria-label="Software testing in Home-service marketplace">✓</a></td><td class="matrix__tick"></td></tr>
+<tr><td><div class="skill__name">Quality assurance (QA)</div></td><td>Test design from a state model, API tests in Postman, SQL checks, Playwright automation and defect reports.</td><td class="matrix__tick"><a href="../projects/uph-transit/qa/" aria-label="Quality assurance (QA) in UPH Transit">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/ngu-thuat/testing/" aria-label="Quality assurance (QA) in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/testing/" aria-label="Quality assurance (QA) in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/qa/" aria-label="Quality assurance (QA) in Home-service marketplace">✓</a></td><td class="matrix__tick"></td></tr>
 <tr><td><div class="skill__name">Process modelling</div></td><td>BPMN, state machines, sequence and data-flow diagrams, and running BPM projects.</td><td class="matrix__tick"><a href="../projects/uph-transit/ba/" aria-label="Process modelling in UPH Transit">✓</a></td><td class="matrix__tick"></td><td class="matrix__tick"></td><td class="matrix__tick"><a href="../projects/processville/" aria-label="Process modelling in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/business-analysis/" aria-label="Process modelling in Home-service marketplace">✓</a></td><td class="matrix__tick"></td></tr>
 <tr><td><div class="skill__name">Workflow and process design</div></td><td>A rule book per role, standard deliverables, handoffs and checks before release.</td><td class="matrix__tick"><a href="../projects/uph-transit/" aria-label="Workflow and process design in UPH Transit">✓</a></td><td class="matrix__tick"><a href="../projects/haven/" aria-label="Workflow and process design in Haven">✓</a></td><td class="matrix__tick"><a href="../projects/ngu-thuat/" aria-label="Workflow and process design in Ngũ Thuật">✓</a></td><td class="matrix__tick"><a href="../projects/processville/" aria-label="Workflow and process design in Processville">✓</a></td><td class="matrix__tick"><a href="../projects/housing-service/" aria-label="Workflow and process design in Home-service marketplace">✓</a></td><td class="matrix__tick"><a href="../projects/astrology-trends/" aria-label="Workflow and process design in Astrology trend radar">✓</a></td></tr>
 <tr class="matrix__group"><td colspan="8"><span>Around the product</span></td></tr>
@@ -40,28 +40,28 @@ What I can do, and where you can see it. Each tick opens the matching view insid
 
 ## How I run my own projects
 
-I built the workflow as well as the products. Every personal project goes through the same roles, follows the same written rules and has to pass the same checks, so the quality does not depend on which project I happened to care about that week.
+I built the workflow as well as the products. Each personal project uses the roles it needs, follows the same written rules and has to pass the same checks, so the quality does not depend on which project I happened to care about that week.
 
 <div class="chain">
   <div><span class="chain__n">1</span><strong>I set the goal</strong>The requirements and every decision are mine, written down with their date.</div>
-  <div><span class="chain__n">2</span><strong>A role drafts</strong>An AI assistant works as one role at a time, following that role's rule book.</div>
+  <div><span class="chain__n">2</span><strong>A role drafts</strong>An AI assistant works as one role at a time, following that role's rule book. I wrote each rule book and improve it with every new project.</div>
   <div><span class="chain__n">3</span><strong>Roles hand off</strong>A question or a defect goes to the role that owns it, in writing.</div>
   <div><span class="chain__n">4</span><strong>A coordinator plans</strong>One plan per project: owner, priority, due date, blockers.</div>
   <div class="chain--end"><span class="chain__n">5</span><strong>I review and sign off</strong>Nothing is released until I have read it, corrected it and agreed.</div>
 </div>
 
 <div class="kit kit--3">
-  <div class="kit__group"><span class="label">Roles on every project</span><ul><li>Product</li><li>Business analysis</li><li>UI and UX</li><li>Engineering</li><li>Testing</li><li>Security</li><li>Legal</li><li>Finance</li><li>SEO</li><li>Machine learning</li><li>Coordination</li></ul></div>
+  <div class="kit__group"><span class="label">Roles, chosen per project</span><ul><li>Product</li><li>Business analysis</li><li>UI and UX</li><li>System development</li><li>Quality assurance (QA)</li><li>Security</li><li>Legal</li><li>Finance</li><li>SEO</li><li>Machine learning</li><li>Coordination</li></ul></div>
   <div class="kit__group"><span class="label">Rules I wrote</span><ul><li>One rule book per role</li><li>A standard pack of deliverables per role</li><li>Ask, never assume</li><li>Every requirement names its source and date</li><li>Every claim labelled: measured, observed, heard or assumed</li><li>No invented numbers</li></ul></div>
-  <div class="kit__group"><span class="label">Checks before release</span><ul><li>Coverage: no role's pack missing</li><li>Requirement traced to a test</li><li>Legal, security, product and design review before anything goes public</li><li>My sign-off</li></ul></div>
+  <div class="kit__group"><span class="label">Checks before release</span><ul><li>Coverage: every chosen role has its pack</li><li>Requirement traced to a test</li><li>Legal, security, product and design review before anything goes public</li><li>My sign-off</li></ul></div>
 </div>
 
 ## Tools
 
 <div class="kit kit--3">
-  <div class="kit__group"><span class="label">Analysis and modelling</span><ul><li>JIRA</li><li>draw.io</li><li>BPMN</li><li>Excel</li><li>Figma</li></ul></div>
-  <div class="kit__group"><span class="label">Testing</span><ul><li>Postman</li><li>Playwright</li><li>SQL</li><li>Chrome DevTools</li><li>MobaXterm</li></ul></div>
-  <div class="kit__group"><span class="label">Building</span><ul><li>Python</li><li>TypeScript</li><li>Supabase</li><li>Git</li></ul></div>
+  <div class="kit__group"><span class="label">Analysis and modelling</span><ul><li>JIRA</li><li>draw.io</li><li>BPMN</li><li>Figma</li><li>Microsoft Office (Excel, Word, PowerPoint)</li></ul></div>
+  <div class="kit__group"><span class="label">Quality assurance (QA)</span><ul><li>Postman</li><li>Playwright</li><li>SQL</li><li>Chrome DevTools</li><li>MobaXterm</li></ul></div>
+  <div class="kit__group"><span class="label">System development</span><ul><li>Python</li><li>TypeScript</li><li>Supabase</li><li>Git</li></ul></div>
 </div>
 
 ## Domains and methods
