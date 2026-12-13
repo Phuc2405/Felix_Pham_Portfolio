@@ -8,7 +8,7 @@ tags:
 
 # Home-service marketplace
 
-<div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Home services in Vietnam, a two-sided marketplace</span></div>
+<div class="pmeta"><span><b>Role</b> Product owner, BA</span><span><b>When</b> 2026</span><span><b>Domain</b> Home services in Vietnam, a two-sided marketplace</span></div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
 
