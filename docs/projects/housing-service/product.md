@@ -164,4 +164,4 @@ Anything not built is written as "coming" or left out. It is never described as 
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../qa/">Quality assurance (QA)</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../qa/">Quality assurance</a></div>

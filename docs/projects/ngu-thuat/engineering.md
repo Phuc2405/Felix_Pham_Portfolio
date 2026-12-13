@@ -141,4 +141,4 @@ A day later, on an idle machine, the test suite measured a median of 8 ms and a 
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security and privacy</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../testing/">Quality assurance</a><a href="../security/">Security and privacy</a></div>

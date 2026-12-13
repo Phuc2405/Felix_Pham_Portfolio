@@ -142,4 +142,4 @@ The learning tab opened with 132 things to press. The plan brings that under 40 
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>

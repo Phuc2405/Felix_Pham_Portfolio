@@ -1,5 +1,5 @@
 ---
-title: Quality assurance (QA) · Processville
+title: Quality assurance · Processville
 tags:
   - Processville
   - Tester
@@ -7,7 +7,7 @@ tags:
 
 <p class="crumb"><a href="../">Processville</a></p>
 
-# Quality assurance (QA)
+# Quality assurance
 
 <p class="lede">How were the test cases derived?</p>
 

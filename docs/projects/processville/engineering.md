@@ -130,4 +130,4 @@ Every diagram on this page, as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../testing/">Quality assurance</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>

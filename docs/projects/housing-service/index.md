@@ -37,5 +37,5 @@ tags:
   <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">How does the app get paid when customers pay in cash?</span><span class="card__more">Read more</span></a>
   <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">What can happen to a booking, and who is allowed to make it happen?</span><span class="card__more">Read more</span></a>
   <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How is the app built so the rules hold, and so it feels local?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="qa/"><span class="card__title">Quality assurance (QA)</span><span class="card__text">How do you know every business rule is covered by a test?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="qa/"><span class="card__title">Quality assurance</span><span class="card__text">How do you know every business rule is covered by a test?</span><span class="card__more">Read more</span></a>
 </div>
