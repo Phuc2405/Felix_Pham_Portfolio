@@ -1,4 +1,4 @@
-/* Portfolio behaviour: the network of neurons firing behind the page, cards that carry
+/* Portfolio behaviour: living neurons behind the page that fire and grow new links, cards that carry
    you into a page and back, cards that open into a sheet, folds that open in place, diagrams that open
    over the page to zoom and drag.
    Works with Material's instant navigation (document$). No dependencies. */
@@ -13,25 +13,33 @@
   var EASE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
 
   /* ------------------------------------------------------------------
-     1. Background: a network of neurons. Each neuron is a small cell
-        body with a few short dendrites, joined to its nearest neighbours
-        by curved fibres. A neuron that fires sends a signal down some of
-        its fibres; a signal that arrives fires the next neuron, a little
-        weaker each time, so a burst spreads and dies out.
-        The pointer is part of it: neurons near it lean towards it and are
-        joined to it by a line, passing close to one fires it, pressing
-        fires every neuron in reach, and dragging pulls the net along.
-        Letting go lets it spring back.
+     1. Background: living neurons. Each neuron is a bright cell body
+        with branching, tapering dendrites; neighbours are joined by
+        wavy fibres. Behind them, a blurred far layer of larger neurons
+        gives depth and drifts slowly.
+        A neuron that fires sends a signal down some of its fibres; a
+        signal that arrives fires the next neuron, weaker each time.
+        Learning: now and then a neuron grows a new projection, a growth
+        cone feeling its way to a neighbour; when it arrives the two link,
+        flash, and sprout small new twigs. Old new links are pruned, so
+        the net keeps changing without filling up.
+        The pointer is part of it: neurons near it lean towards it,
+        passing close fires them, moving through the net makes neurons
+        grow towards it, pressing fires every neuron in reach and starts
+        new growth there, and dragging pulls the net along.
      ------------------------------------------------------------------ */
   var INK = '236,231,219', BRASS = '201,162,90', PAPER = 'rgb(14,22,32)';
-  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48;
+  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 3, MAX_GROWN = 14;
+  var LEVEL_W = [1.7, 1, 0.55], LEVEL_A = [0.34, 0.22, 0.13];
   var canvas = document.createElement('canvas');
   canvas.id = 'bg-flow';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(canvas, document.body.firstChild);
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, cells = [], fibres = [], signals = [], raf = 0, last = 0, clock = 0, nextSpark = 1;
-  var pointer = { x: -9999, y: -9999, down: false, grab: 0 };
+  var far = document.createElement('canvas'), fctx = far.getContext('2d'), FAR_PAD = 40;
+  var W = 0, H = 0, SIZE = 100, cells = [], fibres = [], signals = [], growths = [], raf = 0, last = 0, clock = 0;
+  var nextSpark = 1, nextGrowth = 2.5;
+  var pointer = { x: -9999, y: -9999, down: false, grab: 0, travel: 0 };
   var pullOut = { x: 0, y: 0 };
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -46,33 +54,117 @@
     return w;
   }
 
+  // a dendrite: a few jittered segments, then one or two thinner branches from its end
+  function dendrite(out, x, y, a, len, lvl, levels) {
+    var px = x, py = y, seg = len / 3;
+    for (var i = 0; i < 3; i++) {
+      a += rand(-0.38, 0.38);
+      var nx = px + Math.cos(a) * seg, ny = py + Math.sin(a) * seg;
+      out[lvl].push(px, py, nx, ny);
+      px = nx; py = ny;
+    }
+    if (lvl + 1 >= levels) return;
+    if (Math.random() < 0.72) {
+      dendrite(out, px, py, a - rand(0.3, 0.75), len * rand(0.5, 0.72), lvl + 1, levels);
+      dendrite(out, px, py, a + rand(0.3, 0.75), len * rand(0.5, 0.72), lvl + 1, levels);
+    } else {
+      dendrite(out, px, py, a + rand(-0.3, 0.3), len * rand(0.55, 0.75), lvl + 1, levels);
+    }
+  }
+  function tree(primaries, len, levels) {
+    var out = [];
+    for (var l = 0; l < levels; l++) out.push([]);
+    var a0 = rand(0, 6.28);
+    for (var p = 0; p < primaries; p++) {
+      dendrite(out, 0, 0, a0 + p * 6.28 / primaries + rand(-0.35, 0.35), len * rand(0.65, 1.15), 0, levels);
+    }
+    return out;
+  }
+
+  // the far layer: a few large, faint, blurred neurons, drawn once
+  function buildFar(want) {
+    far.width = W + FAR_PAD * 2; far.height = H + FAR_PAD * 2;
+    fctx.clearRect(0, 0, far.width, far.height);
+    fctx.lineCap = 'round'; fctx.lineJoin = 'round';
+    try { fctx.filter = 'blur(1.8px)'; } catch (e) { /* older browsers draw it sharp */ }
+    var n = Math.max(5, Math.min(16, Math.round(want / 6))), pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: rand(0, far.width), y: rand(0, far.height) });
+    fctx.strokeStyle = 'rgba(' + INK + ',0.05)'; fctx.lineWidth = 1.6;
+    for (i = 0; i < n; i++) {
+      for (var j = i + 1; j < n; j++) {
+        var dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        if (dx * dx + dy * dy > SIZE * SIZE * 9) continue;
+        var b = rand(-0.3, 0.3);
+        fctx.beginPath(); fctx.moveTo(pts[i].x, pts[i].y);
+        fctx.bezierCurveTo(pts[i].x + dx / 3 - dy * b, pts[i].y + dy / 3 + dx * b,
+          pts[i].x + dx * 2 / 3 + dy * b, pts[i].y + dy * 2 / 3 - dx * b, pts[j].x, pts[j].y);
+        fctx.stroke();
+      }
+    }
+    for (i = 0; i < n; i++) {
+      var t = tree(Math.floor(rand(5, 8)), rand(70, 130), 3);
+      for (var l = 0; l < 3; l++) {
+        fctx.strokeStyle = 'rgba(' + INK + ',' + (0.1 - l * 0.025) + ')';
+        fctx.lineWidth = [3, 1.8, 1][l];
+        fctx.beginPath();
+        var s = t[l];
+        for (var k = 0; k < s.length; k += 4) { fctx.moveTo(pts[i].x + s[k], pts[i].y + s[k + 1]); fctx.lineTo(pts[i].x + s[k + 2], pts[i].y + s[k + 3]); }
+        fctx.stroke();
+      }
+      fctx.fillStyle = 'rgba(' + INK + ',0.13)';
+      fctx.beginPath(); fctx.arc(pts[i].x, pts[i].y, rand(6, 10), 0, Math.PI * 2); fctx.fill();
+    }
+    try { fctx.filter = 'none'; } catch (e) { /* ignore */ }
+  }
+
+  function makeFibre(a, b, grown) {
+    var fb = { a: a, b: b, b1: rand(-0.28, 0.28), b2: 0, grown: grown, born: clock, dying: 0 };
+    fb.b2 = -fb.b1 * rand(0.3, 1.1);
+    return fb;
+  }
+  function link(fb) { fibres.push(fb); fb.a.fibres.push(fb); fb.b.fibres.push(fb); }
+  function unlink(fb) {
+    fibres.splice(fibres.indexOf(fb), 1);
+    fb.a.fibres.splice(fb.a.fibres.indexOf(fb), 1);
+    fb.b.fibres.splice(fb.b.fibres.indexOf(fb), 1);
+    for (var s = signals.length - 1; s >= 0; s--) if (signals[s].fb === fb) signals.splice(s, 1);
+  }
+  function joined(a, b) {
+    for (var i = 0; i < a.fibres.length; i++) if (a.fibres[i].a === b || a.fibres[i].b === b) return true;
+    for (i = 0; i < growths.length; i++) {
+      var g = growths[i].fb;
+      if ((g.a === a && g.b === b) || (g.a === b && g.b === a)) return true;
+    }
+    return false;
+  }
+
   function build() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cells = []; fibres = []; signals = [];
+    cells = []; fibres = []; signals = []; growths = [];
 
     // one neuron per cell of a loose grid, so the net covers the page evenly without looking ruled
-    var want = Math.max(16, Math.min(90, Math.round(W * H / 24000)));
-    var size = Math.sqrt(W * H / want);
-    var cols = Math.max(2, Math.round(W / size)), rows = Math.max(2, Math.round(H / size));
+    var want = Math.max(14, Math.min(70, Math.round(W * H / 30000)));
+    SIZE = Math.sqrt(W * H / want);
+    var cols = Math.max(2, Math.round(W / SIZE)), rows = Math.max(2, Math.round(H / SIZE));
     var cw = W / cols, ch = H / rows;
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
         var cell = {
           hx: (c + 0.5) * cw + rand(-0.38, 0.38) * cw, hy: (r + 0.5) * ch + rand(-0.38, 0.38) * ch,
-          x: 0, y: 0, vx: 0, vy: 0, r: rand(2.4, 4.4), hot: 0, rest: 0, fibres: [], twigs: [],
+          x: 0, y: 0, vx: 0, vy: 0, r: rand(2.6, 4.6), hot: 0, rest: 0, fibres: [], sprouts: [],
+          tree: tree(Math.floor(rand(4, 7)), rand(17, 30), 3),
           ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6)
         };
         cell.x = cell.hx; cell.y = cell.hy;
-        for (var d = Math.floor(rand(2, 5)); d > 0; d--) cell.twigs.push({ a: rand(0, 6.28), l: rand(7, 15), k: rand(-0.6, 0.6) });
         cells.push(cell);
       }
     }
+    buildFar(want);
 
-    // each neuron reaches for its two or three nearest neighbours
-    var seen = {};
+    // each neuron reaches for its two nearest neighbours (sometimes three)
     for (var i = 0; i < cells.length; i++) {
       var near = [];
       for (var j = 0; j < cells.length; j++) {
@@ -81,29 +173,26 @@
         near.push({ j: j, d: Math.sqrt(dx * dx + dy * dy) });
       }
       near.sort(function (p, q) { return p.d - q.d; });
-      var take = Math.random() < 0.55 ? 3 : 2;
+      var take = Math.random() < 0.4 ? 3 : 2;
       for (var n = 0; n < take && n < near.length; n++) {
         if (near[n].d > Math.max(cw, ch) * 2.1) break;
-        var key = Math.min(i, near[n].j) + '-' + Math.max(i, near[n].j);
-        if (seen[key]) continue;
-        seen[key] = true;
-        var fibre = { a: cells[i], b: cells[near[n].j], bend: rand(-0.22, 0.22) };
-        fibres.push(fibre); fibre.a.fibres.push(fibre); fibre.b.fibres.push(fibre);
+        if (!joined(cells[i], cells[near[n].j])) link(makeFibre(cells[i], cells[near[n].j], false));
       }
     }
     for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
   }
 
-  // the control point of a fibre's curve, from where its two ends are now
-  function knee(fb, out) {
-    var ax = fb.a.x, ay = fb.a.y, bx = fb.b.x, by = fb.b.y;
-    out.x = (ax + bx) / 2 - (by - ay) * fb.bend;
-    out.y = (ay + by) / 2 + (bx - ax) * fb.bend;
+  // the two control points of a fibre's S-curve, from where its ends are now
+  var K1 = { x: 0, y: 0 }, K2 = { x: 0, y: 0 }, P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
+  function knees(fb) {
+    var ax = fb.a.x, ay = fb.a.y, dx = fb.b.x - ax, dy = fb.b.y - ay;
+    K1.x = ax + dx / 3 - dy * fb.b1; K1.y = ay + dy / 3 + dx * fb.b1;
+    K2.x = ax + dx * 2 / 3 - dy * fb.b2; K2.y = ay + dy * 2 / 3 + dx * fb.b2;
   }
-  function along(fb, k, u, out) {
-    var m = 1 - u;
-    out.x = m * m * fb.a.x + 2 * m * u * k.x + u * u * fb.b.x;
-    out.y = m * m * fb.a.y + 2 * m * u * k.y + u * u * fb.b.y;
+  function along(fb, u, out) {
+    var m = 1 - u, a = m * m * m, b = 3 * m * m * u, c = 3 * m * u * u, d = u * u * u;
+    out.x = a * fb.a.x + b * K1.x + c * K2.x + d * fb.b.x;
+    out.y = a * fb.a.y + b * K1.y + c * K2.y + d * fb.b.y;
   }
 
   // a neuron fires: it lights, rests for a moment, and passes the signal on, weaker, down some of its other fibres
@@ -112,7 +201,7 @@
     cell.hot = 1; cell.rest = 1.1;
     for (var i = 0; i < cell.fibres.length; i++) {
       var fb = cell.fibres[i];
-      if (fb === via || signals.length >= MAX_SIGNALS) continue;
+      if (fb === via || fb.dying || signals.length >= MAX_SIGNALS) continue;
       if (Math.random() < Math.min(0.8, energy * 0.44)) {
         var dx = fb.b.hx - fb.a.hx, dy = fb.b.hy - fb.a.hy;
         signals.push({ fb: fb, from: cell, t: 0, v: rand(95, 150) / (Math.sqrt(dx * dx + dy * dy) || 1), energy: energy * 0.82 });
@@ -120,11 +209,49 @@
     }
   }
 
+  // learning: a neuron sends out a growth cone towards a neighbour it is not joined to yet
+  function grow(from, to) {
+    if (!from || !to || from === to || growths.length >= MAX_GROWTHS || joined(from, to)) return false;
+    var dx = to.hx - from.hx, dy = to.hy - from.hy;
+    growths.push({ fb: makeFibre(from, to, true), t: 0, v: rand(55, 80) / (Math.sqrt(dx * dx + dy * dy) || 1) });
+    from.hot = Math.max(from.hot, 0.6);
+    return true;
+  }
+  function candidates(from, nearX, nearY) {
+    var list = [];
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      if (c === from) continue;
+      var dx = c.hx - from.hx, dy = c.hy - from.hy, d = Math.sqrt(dx * dx + dy * dy);
+      if (d > SIZE * 2.4 || joined(from, c)) continue;
+      var px = c.x - nearX, py = c.y - nearY;
+      list.push({ c: c, score: nearX === undefined ? Math.random() : px * px + py * py });
+    }
+    list.sort(function (p, q) { return p.score - q.score; });
+    return list.length ? list[0].c : null;
+  }
+  function nearestCell(x, y) {
+    var best = null, bd = Infinity;
+    for (var i = 0; i < cells.length; i++) {
+      var dx = cells[i].x - x, dy = cells[i].y - y, d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = cells[i]; }
+    }
+    return best;
+  }
+  function growNear(x, y) {
+    var from = nearestCell(x, y);
+    if (from) grow(from, candidates(from, x, y));
+  }
+  function sprout(cell) {
+    cell.sprouts.push({ a: rand(0, 6.28), l: rand(7, 13), k: rand(-0.6, 0.6), g: 0 });
+    if (cell.sprouts.length > 3) cell.sprouts.shift();
+  }
+
   function step(dt) {
     clock += dt;
     pointer.grab += ((pointer.down ? 1 : 0) - pointer.grab) * Math.min(1, dt * 8);
-    var live = pointer.x > -999;
-    for (var i = 0; i < cells.length; i++) {
+    var live = pointer.x > -999, i;
+    for (i = 0; i < cells.length; i++) {
       var c = cells[i];
       // a slow drift around the resting place, plus the pointer's pull, followed on a spring
       var tx = c.hx + Math.sin(clock * c.f1 + c.ph) * 5, ty = c.hy + Math.cos(clock * c.f2 + c.ph) * 5;
@@ -134,6 +261,7 @@
       c.x += c.vx * dt; c.y += c.vy * dt;
       c.hot = Math.max(0, c.hot - dt * 1.3);
       c.rest = Math.max(0, c.rest - dt);
+      for (var p = 0; p < c.sprouts.length; p++) c.sprouts[p].g = Math.min(1, c.sprouts[p].g + dt * 0.7);
       if (live && c.rest <= 0) {                 // passing close to a neuron fires it
         var dx = c.x - pointer.x, dy = c.y - pointer.y;
         if (dx * dx + dy * dy < 46 * 46) fire(c, 1, null);
@@ -147,49 +275,143 @@
         fire(sg.from === sg.fb.a ? sg.fb.b : sg.fb.a, sg.energy, sg.fb);
       }
     }
+
+    // growth cones creep on; one that arrives becomes a fibre, both ends flash and sprout
+    for (var g = growths.length - 1; g >= 0; g--) {
+      var gr = growths[g];
+      gr.t += gr.v * dt;
+      if (gr.t < 1) continue;
+      growths.splice(g, 1);
+      gr.fb.born = clock;
+      link(gr.fb);
+      gr.fb.b.rest = 0;
+      sprout(gr.fb.a); sprout(gr.fb.b);
+      fire(gr.fb.b, 1.1, null);
+    }
+    // the net keeps only so many new links: the oldest fade away
+    var grown = 0, oldest = null;
+    for (i = fibres.length - 1; i >= 0; i--) {
+      var fb = fibres[i];
+      if (fb.dying) {
+        fb.dying += dt * 0.5;
+        if (fb.dying >= 1) unlink(fb);
+        continue;
+      }
+      if (!fb.grown) continue;
+      grown++;
+      if (!oldest || fb.born < oldest.born) oldest = fb;
+    }
+    if (grown > MAX_GROWN && oldest) oldest.dying = 0.001;
+
     nextSpark -= dt;
     if (nextSpark <= 0 && cells.length) {         // the net is never quite silent
       nextSpark = rand(1.1, 2.4);
       fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
     }
+    nextGrowth -= dt;
+    if (nextGrowth <= 0 && cells.length) {        // and it keeps learning on its own
+      nextGrowth = rand(2.8, 5.5);
+      var from = cells[Math.floor(Math.random() * cells.length)];
+      grow(from, candidates(from));
+    }
+    if (live && pointer.travel > 240) {           // moving through the net teaches it
+      pointer.travel = 0;
+      growNear(pointer.x, pointer.y);
+    }
   }
 
-  var K = { x: 0, y: 0 }, P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
+  function strokeTrees(lvl) {
+    ctx.lineWidth = LEVEL_W[lvl];
+    ctx.strokeStyle = 'rgba(' + INK + ',' + LEVEL_A[lvl] + ')';
+    ctx.beginPath();
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i], s = c.tree[lvl];
+      for (var k = 0; k < s.length; k += 4) { ctx.moveTo(c.x + s[k], c.y + s[k + 1]); ctx.lineTo(c.x + s[k + 2], c.y + s[k + 3]); }
+    }
+    ctx.stroke();
+  }
 
   function draw(dt) {
     ctx.clearRect(0, 0, W, H);
     if (dt > 0) step(dt);
     var live = dt > 0 && pointer.x > -999;
-    var i, c;
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 1;
+    var i, c, fb;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
-    // fibres
+    // the far layer drifts slowly, and a little against the pointer
+    var ox = Math.sin(clock * 0.07) * 16, oy = Math.cos(clock * 0.05) * 12;
+    if (live) { ox -= (pointer.x - W / 2) * 0.02; oy -= (pointer.y - H / 2) * 0.02; }
+    ctx.drawImage(far, -FAR_PAD + ox, -FAR_PAD + oy);
+
+    // fibres: settled ones in one pass, new or fading ones on their own
+    ctx.lineWidth = 0.9;
     ctx.strokeStyle = 'rgba(' + INK + ',0.13)';
     ctx.beginPath();
     for (i = 0; i < fibres.length; i++) {
-      var fb = fibres[i];
-      knee(fb, K);
+      fb = fibres[i];
+      if (fb.dying || (fb.grown && clock - fb.born < 5)) continue;
+      knees(fb);
       ctx.moveTo(fb.a.x, fb.a.y);
-      ctx.quadraticCurveTo(K.x, K.y, fb.b.x, fb.b.y);
+      ctx.bezierCurveTo(K1.x, K1.y, K2.x, K2.y, fb.b.x, fb.b.y);
     }
     ctx.stroke();
+    for (i = 0; i < fibres.length; i++) {
+      fb = fibres[i];
+      var fresh = fb.grown && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / 5) : 0;
+      if (!fb.dying && !fresh) continue;
+      knees(fb);
+      ctx.lineWidth = 0.9 + fresh * 0.6;
+      ctx.strokeStyle = fb.dying
+        ? 'rgba(' + INK + ',' + (0.13 * (1 - fb.dying)) + ')'
+        : 'rgba(' + BRASS + ',' + (0.13 + fresh * 0.5) + ')';
+      ctx.beginPath(); ctx.moveTo(fb.a.x, fb.a.y);
+      ctx.bezierCurveTo(K1.x, K1.y, K2.x, K2.y, fb.b.x, fb.b.y);
+      ctx.stroke();
+    }
 
-    // dendrites: a few short curved twigs on every cell body
-    ctx.strokeStyle = 'rgba(' + INK + ',0.16)';
-    ctx.beginPath();
+    // dendrites: thick near the body, thinning out to the tips
+    for (i = 0; i < 3; i++) strokeTrees(i);
+
+    // new twigs, sprouted where a link was made: brass while they grow
+    ctx.lineWidth = 0.9;
     for (i = 0; i < cells.length; i++) {
       c = cells[i];
-      for (var t = 0; t < c.twigs.length; t++) {
-        var tw = c.twigs[t], ex = c.x + Math.cos(tw.a) * tw.l, ey = c.y + Math.sin(tw.a) * tw.l;
-        ctx.moveTo(c.x, c.y);
-        ctx.quadraticCurveTo(c.x + Math.cos(tw.a + tw.k) * tw.l * 0.6, c.y + Math.sin(tw.a + tw.k) * tw.l * 0.6, ex, ey);
+      for (var t = 0; t < c.sprouts.length; t++) {
+        var sp = c.sprouts[t], l = sp.l * sp.g;
+        ctx.strokeStyle = 'rgba(' + (sp.g < 1 ? BRASS : INK) + ',' + (sp.g < 1 ? 0.7 : 0.22) + ')';
+        ctx.beginPath(); ctx.moveTo(c.x, c.y);
+        ctx.quadraticCurveTo(c.x + Math.cos(sp.a + sp.k) * l * 0.6, c.y + Math.sin(sp.a + sp.k) * l * 0.6,
+          c.x + Math.cos(sp.a) * l, c.y + Math.sin(sp.a) * l);
+        ctx.stroke();
       }
     }
-    ctx.stroke();
+
+    // growth cones: the new projection so far, and a feeling tip at its end
+    for (i = 0; i < growths.length; i++) {
+      var gr = growths[i], n = Math.max(2, Math.ceil(gr.t * 22));
+      knees(gr.fb);
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(' + BRASS + ',0.55)';
+      ctx.beginPath(); ctx.moveTo(gr.fb.a.x, gr.fb.a.y);
+      for (var q = 1; q <= n; q++) { along(gr.fb, gr.t * q / n, P2); ctx.lineTo(P2.x, P2.y); }
+      ctx.stroke();
+      along(gr.fb, Math.max(0, gr.t - 0.03), P1);
+      var dir = Math.atan2(P2.y - P1.y, P2.x - P1.x);
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(' + BRASS + ',0.8)';
+      ctx.beginPath();
+      for (var f = -1; f <= 1; f++) {
+        var fa = dir + f * 0.75 + Math.sin(clock * 7 + f * 2 + i) * 0.3, fl = 5 + 2 * Math.sin(clock * 5 + f + i);
+        ctx.moveTo(P2.x, P2.y); ctx.lineTo(P2.x + Math.cos(fa) * fl, P2.y + Math.sin(fa) * fl);
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(' + BRASS + ',0.95)';
+      ctx.beginPath(); ctx.arc(P2.x, P2.y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
 
     // lines from the pointer to the neurons in reach
     var linked = false;
+    ctx.lineWidth = 1;
     if (live) {
       var reach = 190 + 80 * pointer.grab;
       for (i = 0; i < cells.length; i++) {
@@ -197,7 +419,7 @@
         var cd = Math.sqrt((c.x - pointer.x) * (c.x - pointer.x) + (c.y - pointer.y) * (c.y - pointer.y));
         if (cd >= reach) continue;
         linked = true;
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.34 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.06) + ')';
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.26 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.04) + ')';
         ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(c.x, c.y); ctx.stroke();
       }
     }
@@ -206,13 +428,13 @@
     ctx.lineWidth = 1.4;
     for (i = 0; i < signals.length; i++) {
       var sg = signals[i], back = sg.from === sg.fb.b, TAIL = 0.22, STEPS = 7;
-      knee(sg.fb, K);
+      knees(sg.fb);
       var u0 = Math.max(0, sg.t - TAIL);
-      along(sg.fb, K, back ? 1 - u0 : u0, P1);
-      for (var q = 1; q <= STEPS; q++) {
-        var u = u0 + (sg.t - u0) * q / STEPS;
-        along(sg.fb, K, back ? 1 - u : u, P2);
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (0.75 * q / STEPS) + ')';
+      along(sg.fb, back ? 1 - u0 : u0, P1);
+      for (var s = 1; s <= STEPS; s++) {
+        var u = u0 + (sg.t - u0) * s / STEPS;
+        along(sg.fb, back ? 1 - u : u, P2);
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (0.75 * s / STEPS) + ')';
         ctx.beginPath(); ctx.moveTo(P1.x, P1.y); ctx.lineTo(P2.x, P2.y); ctx.stroke();
         P1.x = P2.x; P1.y = P2.y;
       }
@@ -221,24 +443,27 @@
     }
     ctx.lineWidth = 1;
 
-    // cell bodies; one that has just fired fills with brass and sends out a ring
+    // cell bodies: the brightest part of a neuron; one that has just fired turns brass, with a soft halo and a ring
     for (i = 0; i < cells.length; i++) {
       c = cells[i];
       var dx = c.x - pointer.x, dy = c.y - pointer.y;
       var near = live ? Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 190) : 0;
+      if (c.hot > 0.02) {
+        ctx.fillStyle = 'rgba(' + BRASS + ',' + (0.12 * c.hot) + ')';
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 10 * c.hot, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (c.hot * 0.45) + ')';
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + (1 - c.hot) * 16, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.fillStyle = PAPER;
       ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-      if (c.hot > 0.02) {
-        ctx.fillStyle = 'rgba(' + BRASS + ',' + Math.min(1, c.hot) + ')';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (c.hot * 0.5) + ')';
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + (1 - c.hot) * 14, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fillStyle = c.hot > 0.02
+        ? 'rgba(' + BRASS + ',' + Math.min(1, 0.5 + c.hot) + ')'
+        : 'rgba(' + INK + ',' + (0.42 + near * 0.3) + ')';
+      ctx.fill();
+      if (near > 0.05) {
+        ctx.strokeStyle = 'rgba(' + BRASS + ',' + Math.min(1, 0.3 + near * 0.5) + ')';
+        ctx.stroke();
       }
-      ctx.strokeStyle = near > 0.05 || c.hot > 0.02
-        ? 'rgba(' + BRASS + ',' + Math.min(1, 0.35 + near * 0.5 + c.hot * 0.5) + ')'
-        : 'rgba(' + INK + ',0.36)';
-      ctx.stroke();
     }
 
     if (linked) {                                  // the pointer becomes a neuron of its own
@@ -260,20 +485,24 @@
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
-  function away() { pointer.x = -9999; pointer.y = -9999; pointer.down = false; }
-  // pressing fires every neuron in reach at once
+  function away() { pointer.x = -9999; pointer.y = -9999; pointer.down = false; pointer.travel = 0; }
+  // pressing fires every neuron in reach at once, and sets new growth going there
   function burst() {
     for (var i = 0; i < cells.length; i++) {
       var dx = cells[i].x - pointer.x, dy = cells[i].y - pointer.y;
       if (dx * dx + dy * dy < 150 * 150) { cells[i].rest = 0; fire(cells[i], 1.2, null); }
     }
+    growNear(pointer.x, pointer.y);
   }
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { build(); start(); }, 160);
   });
-  window.addEventListener('pointermove', function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  window.addEventListener('pointermove', function (e) {
+    if (pointer.x > -999) pointer.travel += Math.abs(e.clientX - pointer.x) + Math.abs(e.clientY - pointer.y);
+    pointer.x = e.clientX; pointer.y = e.clientY;
+  }, { passive: true });
   window.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
     pointer.down = true; pointer.x = e.clientX; pointer.y = e.clientY;
