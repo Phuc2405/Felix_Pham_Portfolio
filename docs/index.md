@@ -19,7 +19,7 @@ hide:
 <div class="facts">
   <div class="fact"><div class="fact__num">2+ years</div><div class="fact__label">in fintech and insurance</div></div>
   <div class="fact"><div class="fact__num">8 projects</div><div class="fact__label">across 3 companies: payments, insurance and market research</div></div>
-  <div class="fact"><div class="fact__num">1 of 6</div><div class="fact__label">chosen from 4,000+ applicants, Generali Management Trainee 2022</div></div>
+  <div class="fact"><div class="fact__num">1 of 6</div><div class="fact__label">chosen from <strong>4,000+</strong> applicants, Generali Management Trainee 2022</div></div>
   <div class="fact"><div class="fact__num">6.75 / 7</div><div class="fact__label">current GPA, Master of IT at QUT (graduating 2027)</div></div>
 </div>
 
