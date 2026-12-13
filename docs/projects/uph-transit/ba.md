@@ -57,7 +57,7 @@ I worked out which party does what and where, which processes the business needs
 | Automatic Debt Recovery | The bank can decline after the rider has already travelled | Hub, gateway, terminal network |
 | Cardholder pays a debt | A blocked rider needs a way to pay and ride again | Cardholder, terminal or app, hub, gateway |
 | First Ride Risk | Some declines can still be collected, up to one ride | Fare system, hub, gateway |
-| Clearing and settlement | Approved fares must turn into money in the operator's account | Hub, acquiring bank, card schemes, operator |
+| Clearing and settlement | Approved fares must turn into money in the operator's account | Hub, acquiring bank, card schemes, cardholder's bank, operator |
 
 **Each process is drawn step by step** in [The six process flows](#the-six-process-flows) below, all six on view at once. The [use case diagram](#who-uses-the-payment-hub-and-for-what) shows who starts each one.
 
@@ -151,7 +151,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Clearing and settlement: daily file, clearing, funds and report to the operator](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
+    [![Clearing and settlement: daily file, clearing, funds from the cardholder's bank, deposit and report, then the operator reconciles](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
 
     </div>
 
