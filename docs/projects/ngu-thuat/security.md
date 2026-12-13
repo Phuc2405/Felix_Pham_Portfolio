@@ -8,12 +8,6 @@ title: Security and privacy · Ngũ Thuật
 
 <p class="lede">The app stores birth dates. What does that require before strangers sign up?</p>
 
-<div class="levels">
-  <a href="#in-short"><b>Level 1</b><strong>In short</strong>The answer in a minute</a>
-  <a href="#how-i-checked"><b>Level 2</b><strong>How I checked</strong>Scope, two surfaces, two questions</a>
-  <a href="#the-detail"><b>Level 3</b><strong>The detail</strong>Every check, finding and legal item</a>
-</div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
