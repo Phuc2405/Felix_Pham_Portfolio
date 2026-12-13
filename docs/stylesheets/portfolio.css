@@ -126,7 +126,7 @@
 .md-typeset a:hover { color: var(--ink); }
 .md-typeset hr { border-bottom: 1px solid var(--line); }
 .md-typeset code { border: 1px solid var(--line); }
-.lede { font-size: 0.98rem; line-height: 1.65; color: var(--ink-soft); max-width: 40rem; }
+.lede { font-size: 0.98rem; line-height: 1.65; color: var(--ink-soft); max-width: 56rem; }
 
 /* tables */
 .md-typeset table:not([class]) {
@@ -147,7 +147,7 @@
 .intro { padding: 0 0 0.4rem; margin: -0.8rem 0 1.2rem; }   /* name close under the header; the facts row's top rule is the only line below */
 .md-typeset .intro h1 { font-size: 2.6rem; margin: 0; }
 .intro__role { font-size: 0.95rem; color: var(--accent); font-weight: 600; margin: 0.3rem 0 1rem; }
-.md-typeset .intro p { max-width: 42rem; }
+.md-typeset .intro p { max-width: 56rem; }
 .links-row { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin-top: 1rem; font-weight: 600; font-size: 0.8rem; }
 
 /* plain text button */
@@ -538,9 +538,12 @@
 .md-typeset .mermaid { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 0.6rem; margin: 1rem 0 1.3rem; overflow-x: auto; text-align: center; }
 /* process-flow diagrams (diagram-kit SVG, light paper): never wider than drawn, so the text keeps its size */
 .md-typeset img.flow {
-  display: block; width: auto; max-width: 100%; height: auto; margin: 0.6rem 0 1rem;
+  display: block; width: auto; max-width: 100%; max-height: 78vh; height: auto; margin: 0.6rem 0 1rem;   /* whole diagram in view; click to zoom */
   border: 1px solid var(--line, #2a3340); border-radius: 6px;
 }
+
+/* Fit the screen: the page column is wider than Material's 61rem default, so text has room (owner: "khung chữ bị đẩy vô dữ quá") */
+.md-grid { max-width: 86rem; }
 
 /* a large diagram is shown whole at first (fits the column and the screen height); click opens it to zoom and drag */
 .md-typeset .wide { margin: 0.6rem 0 1rem; }

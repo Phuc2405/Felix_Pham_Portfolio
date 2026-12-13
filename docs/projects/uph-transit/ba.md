@@ -99,37 +99,61 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     **When:** a rider taps on a bus with a fixed fare. **Ends:** fare charged, or card on the deny list.
 
+    <div class="wide" markdown>
+
     [![Flat fare: tap, deny-list check, then the bank approves or declines](../../images/uph-transit-flow-flat-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-flat-fare.svg "Open full size")
+
+    </div>
 
 === "Distance fare"
 
     **When:** a rider taps in on a train or ferry; the fare is known at tap out, a fare cap, or the end of the travel period (24 hours at most). **Ends:** the aggregated fare charged, or a debt.
 
+    <div class="wide" markdown>
+
     [![Distance fare: First Tap verifies the card, fares add up, Final Tap charges the total](../../images/uph-transit-flow-distance-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-distance-fare.svg "Open full size")
+
+    </div>
 
 === "Automatic recovery"
 
     **When:** the day after a Hard decline, then on days 4, 9 and 14. **Ends:** fare collected and card unblocked, or recovery stops.
 
+    <div class="wide" markdown>
+
     [![Automatic recovery: up to four tries on days 1, 4, 9 and 14](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
+
+    </div>
 
 === "Cardholder pays"
 
     **When:** any time the card owes a fare, also after automatic recovery has failed. **Ends:** debt paid and card unblocked, or nothing changes.
 
+    <div class="wide" markdown>
+
     [![Cardholder pays: cash, same card or online, then the card is unblocked or stays blocked](../../images/uph-transit-flow-cardholder-pays.svg){ .flow loading=lazy }](../../images/uph-transit-flow-cardholder-pays.svg "Open full size")
+
+    </div>
 
 === "First Ride Risk"
 
     **When:** at the end of the travel period, for a failed recovery with one of eight eligible codes. **Ends:** the operator is paid up to one ride; the card stays blocked until the rider pays.
 
+    <div class="wide" markdown>
+
     [![First Ride Risk: the operator is paid up to one ride at the end of the travel period](../../images/uph-transit-flow-first-ride-risk.svg){ .flow loading=lazy }](../../images/uph-transit-flow-first-ride-risk.svg "Open full size")
+
+    </div>
 
 === "Settlement"
 
     **When:** end of every day. **Ends:** money in the operator's account, differences traced as disputes.
 
+    <div class="wide" markdown>
+
     [![Clearing and settlement: daily file, clearing, funds and report to the operator](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
+
+    </div>
 
 ### Who uses the payment hub, and for what
 
