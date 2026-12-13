@@ -116,7 +116,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | REQ-ACC1 | No account: progress, records and settings stay in the browser on this device; nothing is sent to a server; every feature works without signing in | Must |
 | REQ-ACC2 | The first start after 10 Dec 2026 removes the old sign-in keys and the old scoreboard copy, and keeps progress. Clearing the site's data removes everything; "Start over" clears the days run, the ledger and progress | Must |
 | REQ-ACC3 | Retired 10 Dec 2026: nicknames, as there is no public scoreboard | Won't |
-| REQ-FB1 | Feedback opens the user's own email app with the message written, and always shows the address with Copy buttons; the user attaches any screenshot; Processville sends and stores nothing | Should |
+| REQ-FB1 | Feedback opens the user's own email app with the message written, and always shows the address with Copy buttons (Copy message copies the whole prepared email, word for word what the email app gets); the user attaches any screenshot; Processville sends and stores nothing | Should |
 | REQ-LG1 | Privacy and terms pages are public, linked from the app, and say that no personal data is collected | Must |
 | REQ-LG2 | Processville collects, stores and transfers no personal data to any server, so no cross-border transfer arises under Luật 91/2025/QH15 and Decree 356/2025 | Must |
 | REQ-MOB1 | Phone held upright: the process is read in a sheet under the map with three stops; the top bar stays on one row | Must |
@@ -152,7 +152,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 | UC-01 Learn a process step by step | Overview with the map dimmed; choose a role and its desk lights; each step lights its route; value and risk; watch it run with the postings | Back returns one stage. Switching process restarts at the overview. On a phone the panel is a three-stop sheet |
 | UC-02 Work a shift at a desk | A case appears; decide; see the consequence, posting and accuracy; next case; at the end, your record is saved on the device if it is better | A sudden question covers the desk with a countdown. A trial run saves no record |
 | UC-03 Keep progress on the device | On start, remove the old account keys; read progress, settings and records; save each change at once | Nothing saved yet: start from the beginning. Storage blocked: works for this visit only |
-| UC-04 Send feedback by email | Choose the kind, write, add up to 3 screenshots; the user's email app opens with the message; the user attaches and sends | Typing or pasting past 5,000 characters: the box stops at 5,000, with no warning. Wrong image: refused with the reason. No email app on the computer: Copy address and Copy message, then send from webmail |
+| UC-04 Send feedback by email | Choose the kind, write, add up to 3 screenshots; the user's email app opens with the message; the user attaches and sends | Typing or pasting past 5,000 characters: the box stops at 5,000, with no warning. Wrong image: refused with the reason. No email app on the computer: Copy address and Copy message (the whole prepared email), then send from webmail |
 
 </details>
 
