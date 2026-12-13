@@ -31,7 +31,7 @@
         new growth there, and dragging pulls the net along.
      ------------------------------------------------------------------ */
   // deep blue page; the neurons are gold, and what fires, travels or grows is a brighter, paler yellow
-  var INK = '240,198,84', BRASS = '255,226,146', PAPER = 'rgb(10,26,51)';
+  var INK = '240,198,84', BRASS = '255,226,146', PAPER = 'rgb(6,18,43)';
   var SPRING = 70, DAMP = 9, MAX_SIGNALS = 48, MAX_GROWTHS = 2, MAX_GROWN = 14;
   var RIBBON = 22;                                   // samples along one fibre
   var canvas = document.createElement('canvas');
