@@ -1,8 +1,7 @@
 ---
 title: Business analysis · UPH Transit Payments
 tags:
-    - Unified Payment Hub
-    - ITBA
+  - ITBA
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>

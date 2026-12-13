@@ -2,8 +2,6 @@
 title: Home-service marketplace
 hide:
   - toc
-tags:
-  - Home-service marketplace
 ---
 
 # Home-service marketplace

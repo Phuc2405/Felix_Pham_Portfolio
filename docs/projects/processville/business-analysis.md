@@ -1,7 +1,6 @@
 ---
 title: Business analysis · Processville
 tags:
-  - Processville
   - ITBA
 ---
 

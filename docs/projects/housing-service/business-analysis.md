@@ -1,7 +1,6 @@
 ---
 title: Business analysis · Home-service marketplace
 tags:
-  - Home-service marketplace
   - ITBA
 ---
 

@@ -7,7 +7,7 @@ hide:
 
 # Projects
 
-One case study from work, the products I build on my own, and one requirements study. Open a project to see what is inside it and what each role did.
+One case study from work, the products I build on my own, and one requirements study. Open a project to see what is inside it and what each role did. Or go straight to the pages for one job: <a href="../tags/#itba">ITBA</a> or <a href="../tags/#tester">Tester</a>.
 
 ## Work case study
 

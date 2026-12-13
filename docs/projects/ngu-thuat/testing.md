@@ -1,5 +1,7 @@
 ---
 title: Quality assurance · Ngũ Thuật
+tags:
+  - Tester
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>
