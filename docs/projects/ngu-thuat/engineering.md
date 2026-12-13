@@ -1,10 +1,10 @@
 ---
-title: Engineering · Ngũ Thuật
+title: System development · Ngũ Thuật
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
-# Engineering
+# System development
 
 <p class="lede">How do you build a chart tool that does not collect birth data?</p>
 
@@ -147,4 +147,4 @@ A day later, on an idle machine, the test suite measured a median of 8 ms and a 
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../testing/">Testing</a><a href="../security/">Security and privacy</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security and privacy</a></div>

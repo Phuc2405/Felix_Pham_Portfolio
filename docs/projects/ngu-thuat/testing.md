@@ -1,10 +1,10 @@
 ---
-title: Testing · Ngũ Thuật
+title: Quality assurance (QA) · Ngũ Thuật
 ---
 
 <p class="crumb"><a href="../">Ngũ Thuật</a></p>
 
-# Testing
+# Quality assurance (QA)
 
 <p class="lede">Does it still work after every change?</p>
 
@@ -170,4 +170,4 @@ A ninth fault came from a suite written for one day's changes. Its first run pas
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../security/">Security and privacy</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">System development</a><a href="../security/">Security and privacy</a></div>

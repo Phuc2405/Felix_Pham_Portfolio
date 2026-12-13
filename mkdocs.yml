@@ -45,8 +45,8 @@ nav:
           - Product: projects/ngu-thuat/product.md
           - Business analysis: projects/ngu-thuat/business-analysis.md
           - UX design: projects/ngu-thuat/ux.md
-          - Engineering: projects/ngu-thuat/engineering.md
-          - Testing: projects/ngu-thuat/testing.md
+          - System development: projects/ngu-thuat/engineering.md
+          - Quality assurance (QA): projects/ngu-thuat/testing.md
           - Security and privacy: projects/ngu-thuat/security.md
       - Processville:
           - projects/processville/index.md
@@ -93,7 +93,7 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
-      permalink: true
+      permalink: false
   - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true

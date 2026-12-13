@@ -144,4 +144,4 @@ Order of work: P2, P4, P1, P3, P5, P6. After each one, count again.
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">Engineering</a><a href="../testing/">Testing</a><a href="../security/">Security and privacy</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance (QA)</a><a href="../security/">Security and privacy</a></div>
