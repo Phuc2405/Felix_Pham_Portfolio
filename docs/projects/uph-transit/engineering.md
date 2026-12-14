@@ -153,7 +153,7 @@ Written from a payment gateway's public transit documentation, in my own words. 
 | End of the travel period | Capture the total on the first tap's order (it may be more than the amount authorized), or a new Authorize and Capture | The order of the first tap, the total fare |
 | Debt recovery, started by the operator | Authorize on a new order, marked as sent by the merchant and as a resubmission, then Capture | A reference to the declined order instead of the card details; date of the first trip, transport mode |
 | Debt recovery, started by the rider or by a tap | Authorize, then Capture | Chip data from the new tap or the rider's payment. On approval the card leaves the deny list, within an hour under one scheme |
-| First ride risk | Capture with no approval behind it, on a new order, for the declined amount | Chip data from the declined tap, date of the first tap, transport mode, the identifiers the bank returned with the decline |
+| First ride risk | Capture with no approval behind it, on a new order, for the declined amount | A reference to the declined order instead of the card details; date of the first tap, transport mode, the identifiers the bank returned with the decline |
 
 </details>
 
@@ -207,7 +207,7 @@ With it goes the terminal data: unattended, contactless chip, no PIN pad, and on
 
 **Assumed where the case study is silent**, among others: three Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
 
-**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries stand-in chip data with no real cryptogram, and there is no 3-D Secure challenge; those steps are labelled as simulated. Real settlement files, fees or chargebacks.
+**Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries stand-in chip data with no real cryptogram, and there is no 3-D Secure challenge; those steps are labelled as simulated. Clearing and settlement, which run outside the hub: no real files, fees or chargebacks.
 
 </details>
 
