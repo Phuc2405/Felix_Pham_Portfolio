@@ -16,7 +16,7 @@ What I can do, and where you can see it. Each tick opens the matching view insid
 <th class="matrix__p"><a href="../projects/haven/">Haven</a></th>
 <th class="matrix__p"><a href="../projects/ngu-thuat/">Ngũ Thuật</a></th>
 <th class="matrix__p"><a href="../projects/processville/">Processville</a></th>
-<th class="matrix__p"><a href="../projects/housing-service/">Home-service marketplace</a></th>
+<th class="matrix__p"><a href="../projects/housing-service/">Home&#8209;service marketplace</a></th>
 <th class="matrix__p"><a href="../projects/astrology-trends/">Astrology trend radar</a></th>
 </tr></thead>
 <tbody>
