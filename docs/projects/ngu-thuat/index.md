@@ -143,12 +143,12 @@ Open a card for the detail.
 Each page goes from a one-minute answer down to the tables behind it.
 
 <div class="cards cards--roles">
-  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">Cut the first screen down to what a beginner needs.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">Documented the app as built, then every change as a request.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="ux/"><span class="card__title">UX design</span><span class="card__text">Reviewed every screen on desktop and phone.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">Kept birth data on the device unless the user saves it.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="testing/"><span class="card__title">Quality assurance</span><span class="card__text">34 test cases traced to requirements, 8 defects found and fixed.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="security/"><span class="card__title">Security and privacy</span><span class="card__text">Locked the data down and added what the privacy law asks for.</span><span class="card__more">Read more</span></a>
+  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">What does a complete beginner need on the first screen?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">How do you write requirements for an app that already exists?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="ux/"><span class="card__title">UX design</span><span class="card__text">Is it readable on a phone?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you build a chart tool that does not collect birth data?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="testing/"><span class="card__title">Quality assurance</span><span class="card__text">Does it still work after every change?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="security/"><span class="card__title">Security and privacy</span><span class="card__text">The app stores birth dates. What does that require before strangers sign up?</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://ngu-thuat.vercel.app">Open the app</a></div>
