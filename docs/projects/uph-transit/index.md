@@ -10,8 +10,6 @@ tags:
 
 <div class="pmeta"><span><b>When</b> 2024–2025</span><span><b>Domain</b> Card payments through a payment gateway</span></div>
 
-<div class="links-row"><a class="btn btn--solid" href="https://uph-transit-sim.vercel.app">Open the simulation</a></div>
-
 <p class="lede">Ho Chi Minh City wanted passengers to tap any contactless bank card at the gate instead of buying a transit card first. My job was to turn card-scheme rulebooks and four separate parties into requirements a team could build and test.</p>
 
 <div class="summary3">
@@ -31,3 +29,5 @@ Written at a methodology level to respect my non-disclosure agreement: company, 
   <a class="card" href="qa/"><span class="card__title">Quality assurance</span><span class="card__text">How do you know the seven requirements are really covered?</span><span class="card__more">Read more</span></a>
   <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">Does the case study hold up when it has to run? A browser simulation in English and Vietnamese.</span><span class="card__more">Read more</span></a>
 </div>
+
+<div class="links-row"><a class="btn btn--solid" href="https://uph-transit-sim.vercel.app">Open the simulation</a></div>
