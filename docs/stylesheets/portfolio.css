@@ -195,6 +195,9 @@
 .md-typeset .btn:active { transform: translateY(0) scale(0.98); }
 .md-typeset .btn--solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .md-typeset .btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+/* download buttons: one look, one width, whatever the label says */
+.md-typeset .links-row .btn[download] { flex: 0 1 19rem; text-align: center; }
+@media (max-width: 30em) { .md-typeset .links-row .btn[download] { padding-inline: 0.4rem; font-size: 0.7rem; } }
 
 /* ---------- Facts row (numbers) ---------- */
 .facts {

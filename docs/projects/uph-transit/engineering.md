@@ -106,7 +106,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
     <div class="wide" markdown>
 
-    [![Sequence of one Tap in: page to engine, deny-list check, First Tap, the fare authorized with its chip data, mock gateway and bank answer with the card's code, state updated, result and trace back to the page, status saved to localStorage, gate open or closed](../../images/uph-transit-eng-sequence-tap.svg){ .flow loading=lazy }](../../images/uph-transit-eng-sequence-tap.svg "Open full size")
+    [![One Tap in, in BPMN: the page calls the engine, a blocked card ends with the gate closed, otherwise First Tap checks the fields, the fare is authorized with its chip data, the mock gateway answers with the card's code, the state is set, and the page saves the status and plays the trace](../../images/uph-transit-eng-flow-tap-in.svg){ .flow loading=lazy }](../../images/uph-transit-eng-flow-tap-in.svg "Open full size")
 
     </div>
 
