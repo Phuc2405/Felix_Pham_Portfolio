@@ -690,3 +690,7 @@
 .md-typeset .tagcols > h3 { margin: 0 0 0.3rem; break-after: avoid; }
 .md-typeset .tagcols > ul { margin: 0 0 1.1rem; break-inside: avoid; }
 .md-typeset .tagcols > ul > li { margin-bottom: 0.15rem; }
+
+/* Processville product page: a cut from the live app beside each change, opening full size */
+.md-typeset img.ex { display: block; width: 13rem; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset td:has(> a > img.ex) { width: 13.5rem; }

@@ -55,22 +55,22 @@ Read left to right: the goal, the five things that must be true for it, and each
 
 ### Every change, traced up to the goal
 
-One row per action, in the order of the tree. Under "See less at once" nothing is taken away: each thing stays out of sight until you act, with a click, the menu or a switch, and only then shows its information.
+One row per action, in the order of the tree above. Nothing is taken away: what used to crowd the screen stays out of sight until you act, with a click, the menu or a switch, and only then shows its information. Each example is a cut from the live app, with the change ringed; click it to see it full size.
 
-| Must be true | What I did | How it works |
+| What I did | How it works | Example |
 |---|---|---|
-| Know where to start | First screen asks what you want | Four ways in on one screen: a course of 18 chapters, one process to explore, a desk to play, or the whole bank to run. One click picks |
-| Know where to start | Guide button on each screen | The question-mark button starts a short tour of the screen you are on, pointing at each part in turn |
-| See less at once | Knowledge library in the menu | Processes, the ledger, payment channels, the law and revision sit behind the menu, and open only when you choose them |
-| See less at once | Feedback in the menu | Sending feedback starts from the menu instead of a button that is always on screen |
-| See less at once | Left panel folds away | On the bank screen the side panel folds to a thin strip; one click opens it again |
-| See less at once | Map legend on a click | What each colour and symbol on the map means opens from one button, instead of covering the map |
-| See less at once | Plain words first | Standard describes each step in everyday words. Account numbers, debit and credit lines and message codes appear only after you switch to Expert |
-| See less at once | One process at a time | In the sub-process view only the desks of the process you picked stay lit and the rest fades. Full process runs the whole bank when you ask for it |
-| Read it with ease | Text size A− and A+ | One step smaller or larger, remembered on this device |
-| Read it with ease | Vietnamese or English | One switch in the top bar changes every screen |
-| Start at once | No sign-up needed | Every feature works straight away, and progress saves on the device (see Decisions for why) |
-| Keep what regulars use | Search stays in the top bar | Finds desks, terms and ledger accounts, also with Ctrl K. The audit suggested hiding it; I kept it |
+| First screen asks what you want | Four ways in on one screen: a course of 18 chapters, one process to explore, a desk to play, or the whole bank to run. One click picks | [![The first screen: four ways in, ringed](../../images/processville-product/01-first-screen.jpg){ .ex loading=lazy }](../../images/processville-product/01-first-screen.jpg "Open full size") |
+| Guide button on each screen | The question-mark button starts a short tour of the screen you are on, pointing at each part in turn | [![The guide button in the top bar, ringed](../../images/processville-product/02-guide.jpg){ .ex loading=lazy }](../../images/processville-product/02-guide.jpg "Open full size") |
+| Knowledge library in the menu | Processes, the ledger, payment channels, the law and revision sit behind the menu, and open only when you choose them | [![The menu open, Knowledge Base ringed](../../images/processville-product/03-knowledge-library.jpg){ .ex loading=lazy }](../../images/processville-product/03-knowledge-library.jpg "Open full size") |
+| Feedback in the menu | Sending feedback starts from the menu instead of a button that is always on screen | [![The menu open, Feedback ringed](../../images/processville-product/04-feedback.jpg){ .ex loading=lazy }](../../images/processville-product/04-feedback.jpg "Open full size") |
+| Left panel folds away | On the bank screen the side panel folds to a thin strip; one click opens it again | [![The left panel folded to a thin strip, ringed](../../images/processville-product/05-left-panel.jpg){ .ex loading=lazy }](../../images/processville-product/05-left-panel.jpg "Open full size") |
+| Map legend on a click | What each colour and symbol on the map means opens from one button, instead of covering the map | [![The map legend opened from its button, ringed](../../images/processville-product/06-map-legend.jpg){ .ex loading=lazy }](../../images/processville-product/06-map-legend.jpg "Open full size") |
+| Plain words first | Standard describes each step in everyday words. Account numbers, debit and credit lines and message codes appear only after you switch to Expert | [![The Standard and Expert switch, ringed](../../images/processville-product/07-plain-words.jpg){ .ex loading=lazy }](../../images/processville-product/07-plain-words.jpg "Open full size") |
+| One process at a time | In the sub-process view only the desks of the process you picked stay lit and the rest fades. Full process runs the whole bank when you ask for it | [![The Sub-process and Full process switch over a map where only one process is lit](../../images/processville-product/08-one-process.jpg){ .ex loading=lazy }](../../images/processville-product/08-one-process.jpg "Open full size") |
+| Text size A− and A+ | One step smaller or larger, remembered on this device | [![The A− and A+ text size buttons, ringed](../../images/processville-product/09-text-size.jpg){ .ex loading=lazy }](../../images/processville-product/09-text-size.jpg "Open full size") |
+| Vietnamese or English | One switch in the top bar changes every screen | [![The language switch in the top bar, ringed](../../images/processville-product/10-language.jpg){ .ex loading=lazy }](../../images/processville-product/10-language.jpg "Open full size") |
+| No sign-up needed | Every feature works straight away, and progress saves on the device (see Decisions for why) | [![The Banking Academy card, its saved progress line ringed](../../images/processville-product/11-no-sign-up.jpg){ .ex loading=lazy }](../../images/processville-product/11-no-sign-up.jpg "Open full size") |
+| Search stays in the top bar | Finds desks, terms and ledger accounts, also with Ctrl K. The audit suggested hiding it; I kept it | [![The search box in the top bar, ringed](../../images/processville-product/12-search.jpg){ .ex loading=lazy }](../../images/processville-product/12-search.jpg "Open full size") |
 
 <details class="fold" markdown>
 <summary>Decisions <span class="fold__n">3 rows</span></summary>
