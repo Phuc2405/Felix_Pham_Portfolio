@@ -17,15 +17,13 @@ tags:
 
 ## In short
 
-After the engagement I turned the public case study into a working simulation. Pick one of 25 scenarios, choose the code the bank answers with, and watch each message move between the six parties, step by step. You can also ride freely with a test card, or send 34 deliberately wrong API calls. It runs entirely in the browser, sends nothing anywhere, and uses no real card, bank or gateway.
-
-It is built straight from the [business analysis](ba.md): the seven requirements, the six processes and the state diagrams on the [QA page](qa.md). Building it surfaced two rules the case study had not settled; the worked example below shows one.
+After the engagement I turned the case study into a browser simulation: pick one of 25 scenarios, choose the bank's answer, and watch each message move between the six parties. It is built straight from the [business analysis](ba.md) and the state diagrams on the [QA page](qa.md), with test cards only: no real card, bank or gateway.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">25</div><div class="fact__label">scenarios to play, each with the bank code you choose</div></div>
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">API operations, behind one table of allowed state moves</div></div>
   <div class="fact"><div class="fact__num">2</div><div class="fact__label">languages, English and Vietnamese, from one text file</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">network requests: the page is not allowed to make any</div></div>
+  <div class="fact"><div class="fact__num">34</div><div class="fact__label">wrong API calls to try, each with the error it must return</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>

@@ -15,9 +15,7 @@ tags:
 
 ## In short
 
-The app already had thousands of the developer's unit tests. My job was to find what a person meets that they do not cover: narrow phones, keyboard access, a question that arrives at random, and, once the account was removed, proof that nothing leaves the device.
-
-Each test case starts from a requirement, goes through a technique chosen for what that requirement looks like, and is traced back to it.
+The app already had thousands of unit tests. I designed the cases they miss: what a person meets on a narrow phone, with a keyboard, or when a question arrives at random. Each case starts from a requirement, goes through a technique chosen for it, and is traced back.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">28</div><div class="fact__label">live requirements, each traced to its test cases</div></div>

@@ -17,13 +17,11 @@ tags:
 
 ## In short
 
-Customer traffic is a pure function of the seed and the day, so any day can be reset and replayed exactly. Every finished payment posts balanced debit and credit lines, and the 2D map and the 3D office read the same state, so they always agree.
-
-Since 10 Dec 2026 everything runs in the learner's browser. The host serves static files only; there is no account, no database and no server code to attack. The worked example below shows one rule that change needed.
+Any day can be replayed exactly from its seed, every finished payment posts balanced debit and credit lines, and the 2D map and the 3D office read the same state. It all runs in the learner's browser, and progress is saved on the device.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">1</div><div class="fact__label">simulation engine behind all four ways in</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">servers of its own: no account, no database</div></div>
+  <div class="fact"><div class="fact__num">2</div><div class="fact__label">views of one bank, a 2D map and a 3D office, from the same state</div></div>
   <div class="fact"><div class="fact__num">1</div><div class="fact__label">place the page may connect to: its own site</div></div>
   <div class="fact"><div class="fact__num">1.2 MB</div><div class="fact__label">compressed first-load budget, held by a test</div></div>
 </div>

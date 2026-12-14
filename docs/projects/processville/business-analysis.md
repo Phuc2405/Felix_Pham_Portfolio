@@ -15,12 +15,10 @@ tags:
 
 ## In short
 
-Each chapter follows one real process, such as 3-D Secure, an instant transfer or end-of-day reconciliation, and the route a payment takes is decided by that process. The role-play desks give the same data a real clerk sees, and the rules the bank obeys are written as business rules with an example each, so a tester can check them.
-
-The app was built before it was specified, so the requirements are written back from the working product. A requirement only counts if I can point at the commit or the test that proves it.
+Each chapter follows one real banking process, and the rules the bank obeys are written as business rules with a worked example each. The app came first, so I wrote the requirements from it: each one points at the commit or test that proves it.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">30</div><div class="fact__label">requirements: 27 agreed, 2 retired with the account, 1 draft</div></div>
+  <div class="fact"><div class="fact__num">28</div><div class="fact__label">requirements: 27 agreed, 1 draft</div></div>
   <div class="fact"><div class="fact__num">8</div><div class="fact__label">business rules, each with a worked example</div></div>
   <div class="fact"><div class="fact__num">6 · 4</div><div class="fact__label">user stories with acceptance criteria, and use cases</div></div>
   <div class="fact"><div class="fact__num">3</div><div class="fact__label">open questions waiting on the owner</div></div>

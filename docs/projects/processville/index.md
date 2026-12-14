@@ -8,14 +8,14 @@ tags:
 
 # Processville
 
-<div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Retail banking operations, for learners</span></div>
+<div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Retail banking operations</span></div>
 
-<p class="lede">A simulated bank in the browser, in Vietnamese and English. Customers queue, staff work their desks, payments travel from desk to desk, and every finished transaction is posted to the ledger.</p>
+<p class="lede">A web app for learning how a retail bank works, in Vietnamese and English: follow a payment desk by desk, explore one process at a time, or sit at a desk and play.</p>
 
 <div class="summary3">
-  <div><span class="label">The problem</span>Banking processes are taught as text and flowcharts. A learner never sees how a payment actually moves through a bank.</div>
-  <div><span class="label">What I did</span>Built one simulation engine with four ways in: a course, a process explorer, staff role-play and the whole bank. Then wrote the requirements, tests and security checks back from the working app.</div>
-  <div><span class="label">Outcome</span>Live on the web. Since 12 December 2026 it has no account and no server: progress stays on the learner's device.</div>
+  <div><span class="label">The problem</span>A bank runs a great many processes, and no one place brings them together. A learner never sees how a payment actually moves through a bank.</div>
+  <div><span class="label">What I did</span>Built one app to learn, explore and play: an 18-chapter course, a process explorer, role-play at 10 bank desks and a whole bank to run. Then wrote the requirements, tests and security checks from the working app.</div>
+  <div><span class="label">Outcome</span>A live app where a learner follows a payment through a bank, desk by desk, in Vietnamese or English.</div>
 </div>
 
 <figure class="shot"><img src="../../images/projects/processville.jpg" alt="Processville: the mode chooser over the running bank" loading="lazy"></figure>
@@ -23,10 +23,6 @@ tags:
 <div class="cols2">
   <div><span class="label">Learn</span><p><strong>Banking Academy.</strong> 18 chapters, each following one transaction desk by desk.</p><p><strong>Flow Explorer.</strong> Pick one process and walk it in five stages.</p></div>
   <div><span class="label">Experience</span><p><strong>Staff role-play.</strong> Sit at one of 10 desks, such as AML or card disputes, and decide cases.</p><p><strong>Bank simulation.</strong> Run the whole bank day after day and change its rules.</p></div>
-</div>
-
-<div class="aside" markdown>
-**Why there is no account.** Vietnam's personal-data law (Luật 91/2025/QH15) treats data held on a foreign server as a cross-border transfer. A free learning app does not need a learner's email to work, so I removed the reason to collect it rather than file for it.
 </div>
 
 ## What each role did

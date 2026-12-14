@@ -40,7 +40,7 @@ One case study from work, the products I build on my own, and one requirements s
   <a class="card" href="processville/">
     <span class="label">Live</span>
     <span class="card__title">Processville</span>
-    <span class="card__text">A simulated bank you can watch and work in, to learn how a payment really moves between teams. No account and no personal data: your records stay on your device.</span>
+    <span class="card__text">A web app for learning how a retail bank works: follow a payment desk by desk, explore one process, or sit at a desk and play.</span>
     <span class="card__roles">Product · Business analysis · System development · Quality assurance · Security · SEO</span>
   </a>
 
