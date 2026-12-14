@@ -70,7 +70,7 @@ Where the data is, and what crosses each line. Click the diagram to open it over
 | TM-08 | A secret leaks through history, shipped code or a screenshot | Low · mitigated: the app holds no key |
 | TM-09 | An admin action leaves no trace | Removed: no admin |
 | TM-10 | Old user data sits on the old database; strangers sign up with the old key | Low · sign-up off, project paused (SEC-07) |
-| TM-11 | A player edits their own records in the browser | Low · accepted: affects only them |
+| TM-11 | A learner edits their own records in the browser | Low · accepted: affects only them |
 | TM-12 | Someone injects a recipient into the feedback email | Low · mitigated: fixed recipient and subject |
 | TM-13 | Page views carry identifying data out | Low · accepted: path only |
 | TM-14 | Floods use up the hosting bandwidth | Low · mitigated: the host's firewall challenges |
