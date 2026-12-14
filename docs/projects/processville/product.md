@@ -55,6 +55,8 @@ Read left to right: the goal, the five things that must be true for it, and what
 | Rare | Used now and then | Move into a menu |
 | Duplicate | A second way to the same place | Show only where it helps |
 
+The class sets the usual action. In the detail below, every element that changed carries its class and action, under the branch of the tree it serves.
+
 <div class="aside" markdown>
 **Where I overruled the audit.** It proposed moving search and sound into a menu. I use those constantly, so they stayed in the top bar. An audit ranks options; the owner still decides, and the decision is written down with its reason.
 </div>
@@ -62,6 +64,21 @@ Read left to right: the goal, the five things that must be true for it, and what
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
+
+### Every change, traced up to the goal
+
+One row per box on the right of the tree, in the same order. The last column names what is on screen, its class and the action that class leads to.
+
+| Must be true | What I did | On screen: class → action |
+|---|---|---|
+| Know where to start | First screen asks what you want | Welcome box with four ways in: Core → keep, as the first thing a newcomer meets |
+| See less at once | Library and feedback in the menu | Knowledge library: Advanced → into the menu. Feedback: Rare → into the menu |
+| See less at once | Left panel folds away | Long left panel on the bank screen: Supporting → show later; side sections open on a click |
+| Read it with ease | Text size A− and A+ | Text size buttons: Supporting → keep, added to the top bar and remembered on the device |
+| Read it with ease | Vietnamese or English | Language switch: Core → keep, one switch in the top bar |
+| Start at once | No sign-up needed | Sign-in, nickname, progress sync, shared scoreboard: Supporting, retired for a legal reason (see Decisions); progress saves on the device |
+| Keep what regulars use | Nothing removed for clutter | All 24 elements: reworded, grouped, moved or folded; none cut for clutter |
+| Keep what regulars use | Search and sound stay in the bar | Search: Supporting → show later. Sound: Rare → into a menu. I kept both in the top bar |
 
 <details class="fold" markdown>
 <summary>Decisions <span class="fold__n">3 rows</span></summary>
