@@ -9,7 +9,7 @@ tags:
 
 # Business analysis
 
-<p class="lede">How do you charge a fare when you only know the price at the end of the trip?</p>
+<p class="lede">How does a tap at the gate become a payment the bank will accept?</p>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
