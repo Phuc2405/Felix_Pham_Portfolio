@@ -17,7 +17,7 @@ tags:
 
 The city wanted passengers to tap any contactless bank card at the gate. Behind that tap sit several parties: the terminal at the gate, the fare system, a payment hub, the acquiring bank with its payment gateway, and the cardholder's bank. Each works under card-scheme rules for certification, data and liability.
 
-I worked out which party does what and where, which processes the business needs, and turned them into seven requirements and seven API operations that the engineering and test teams could build and test against.
+I worked out which party does what and where, which processes the business needs, and turned them into seven requirements and seven API operations that the engineering and test teams could build and test against. They cover the payment hub: taking the payment and passing it to the gateway in the right format. Working out the fare stays with the fare system; clearing and settlement stay with the gateway and the bank.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in three places: the station, the operator, the card payment side</div></div>
@@ -69,7 +69,7 @@ I worked out which party does what and where, which processes the business needs
 | `REQ-TRN-02` | Final Tap | Distance fare |
 | `REQ-TRN-03` | Debt Recovery | Automatic recovery, cardholder pays |
 | `REQ-TRN-04` | First Ride Risk | First Ride Risk |
-| `REQ-TRN-05` | Transaction Inquiry | Settlement and disputes |
+| `REQ-TRN-05` | Transaction Inquiry | Reconciliation and disputes |
 | `REQ-TRN-06` | Void | Distance fare, when nothing is charged |
 | `REQ-TRN-07` | Refund | Disputes and fare corrections |
 
@@ -147,7 +147,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
 === "Settlement"
 
-    **When:** end of every day. **Ends:** money in the operator's account, differences cleared with the acquiring bank.
+    **When:** end of every day. **Ends:** money in the operator's account, differences cleared with the acquiring bank. It runs outside the hub; the hub's part is a record of every fare that the operator can look up when reconciling.
 
     <div class="wide" markdown>
 
