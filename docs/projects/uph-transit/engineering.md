@@ -80,16 +80,6 @@ Click a diagram to open it over the page, then zoom and drag.
 
     </div>
 
-=== "Deployment"
-
-    **Shows:** the files the hosting serves, and what the browser keeps. No server, no database, no network calls after the page loads.
-
-    <div class="wide" markdown>
-
-    [![Deployment: the hosting serves static files (index.html, app.css, seven JavaScript files) to the visitor's browser, where everything runs; localStorage keeps only the language, test runs and a trip log; no server, no database, no network calls after load](../../images/uph-transit-eng-deployment.svg){ .flow loading=lazy }](../../images/uph-transit-eng-deployment.svg "Open full size")
-
-    </div>
-
 === "Engine parts"
 
     **Shows:** the parts inside the engine. Every call goes through one front door to seven API handlers, which change the state, read the rule tables and ask a simulated gateway and bank.
@@ -112,21 +102,11 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "State kept"
 
-    **Shows:** what the simulator really keeps, in memory: no database. It builds on the payment hub's data model in the next tab.
+    **Shows:** what the simulator really keeps, in memory: no database.
 
     <div class="wide" markdown>
 
     [![Data model of the simulator's in-memory state (no database): card, transaction, debt, payment attempt, state change, trip, journal entry and First Ride Risk claim, plus the three keys kept in this browser's localStorage](../../images/uph-transit-eng-state-model.svg){ .flow loading=lazy }](../../images/uph-transit-eng-state-model.svg "Open full size")
-
-    </div>
-
-=== "Data kept"
-
-    **Shows:** the business data the payment hub keeps and how it links. A logical model from the API fields, not a database design.
-
-    <div class="wide" markdown>
-
-    [![Logical data model: card, merchant, transaction, aggregation cycle, trip, debt, payment attempt and First Ride Risk claim](../../images/uph-transit-er-model.svg){ .flow loading=lazy }](../../images/uph-transit-er-model.svg "Open full size")
 
     </div>
 
