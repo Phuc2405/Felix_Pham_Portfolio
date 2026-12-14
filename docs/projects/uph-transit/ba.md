@@ -53,7 +53,7 @@ I worked out which party does what and where, which processes the business needs
 | Process | Why the business needs it | Who takes part |
 |---|---|---|
 | Flat fare (KFT) | Buses charge the same fare for every ride, known at the tap | Cardholder, terminal, hub, gateway |
-| Distance fare (MTT) | Trains and ferries charge by distance, known only at the end of the trip or day | Cardholder, terminal, hub, gateway |
+| Distance fare (MTT) | Trains and ferries charge by distance, known only at the end of the trip or day | Cardholder, terminal, fare system, hub, gateway |
 | Automatic Debt Recovery | The bank can decline after the rider has already travelled | Hub, gateway, terminal network |
 | Cardholder pays a debt | A blocked rider needs a way to pay and ride again | Cardholder, terminal or app, hub, gateway |
 | First Ride Risk | Some declines can still be collected, up to one ride | Fare system, hub, gateway |
