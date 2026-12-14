@@ -190,6 +190,6 @@ The full pack also has the business case (pain points, objectives, scope), the p
 
 The diagrams come as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/UPH-Transit-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../qa/">Quality assurance</a><a href="../engineering/">System development</a></div>

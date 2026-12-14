@@ -202,4 +202,4 @@ The pack also has each use case written out, the business rules with examples, a
 
 The diagrams come as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/Haven-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Haven-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>

@@ -144,6 +144,6 @@ How the tests are designed, how they trace back, and the state model they walk. 
 
 The test case pack has the requirements and rules, the RTM, all 50 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list. The diagrams come as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn" href="../../../downloads/Processville-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Processville-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../security/">Security</a><a href="../seo/">SEO</a></div>

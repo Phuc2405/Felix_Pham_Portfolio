@@ -363,6 +363,6 @@ The body is the service and the ward. It never carries an address or a phone num
 
 The pack also has the use cases, the booking states, the checks and every business rule with the function that enforces it, in one table each. The diagrams come as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn" href="../../../downloads/Home-Service-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../engineering/">System development</a><a href="../qa/">Quality assurance</a></div>

@@ -158,6 +158,6 @@ On the simulation I later wrote test cases for the first four (GAP-01 to GAP-10)
 
 The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, the eight FRR-eligible codes and the gap list. The diagrams come as PNG pictures anyone can open.
 
-<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn" href="../../../downloads/UPH-Transit-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+<div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
 <div class="others"><span class="label">Other views of this project</span><a href="../ba/">Business analysis</a><a href="../engineering/">System development</a></div>
