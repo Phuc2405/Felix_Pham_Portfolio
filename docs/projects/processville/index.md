@@ -10,8 +10,6 @@ tags:
 
 <div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Retail banking operations, for learners</span></div>
 
-<div class="links-row"><a class="btn btn--solid" href="https://processville.vercel.app">Open the live app</a></div>
-
 <p class="lede">A simulated bank in the browser, in Vietnamese and English. Customers queue, staff work their desks, payments travel from desk to desk, and every finished transaction is posted to the ledger.</p>
 
 <div class="summary3">
@@ -41,3 +39,5 @@ tags:
   <a class="card" href="security/"><span class="card__title">Security</span><span class="card__text">What can a stranger reach, now that no data is held?</span><span class="card__more">Read more</span></a>
   <a class="card" href="seo/"><span class="card__title">SEO</span><span class="card__text">Can someone searching for how a bank works find it?</span><span class="card__more">Read more</span></a>
 </div>
+
+<div class="links-row"><a class="btn btn--solid" href="https://processville.vercel.app">Open the live app</a></div>

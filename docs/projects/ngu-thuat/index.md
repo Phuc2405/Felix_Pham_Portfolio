@@ -14,8 +14,6 @@ tags:
 
 <p class="lede">A web app for the Eastern classical arts, in Vietnamese and English: a lunar calendar, Zi Wei (Tử Vi) birth charts, Six Lines hexagrams, and a picture-first course in the Mountain art. Every calculation runs in the browser and follows the classic books.</p>
 
-<div class="links-row"><a class="btn btn--solid" href="https://ngu-thuat.vercel.app">Open the app</a></div>
-
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## Overview
@@ -152,3 +150,5 @@ Each page goes from a one-minute answer down to the tables behind it.
   <a class="card" href="testing/"><span class="card__title">Quality assurance</span><span class="card__text">34 test cases traced to requirements, 8 defects found and fixed.</span><span class="card__more">Read more</span></a>
   <a class="card" href="security/"><span class="card__title">Security and privacy</span><span class="card__text">Locked the data down and added what the privacy law asks for.</span><span class="card__more">Read more</span></a>
 </div>
+
+<div class="links-row"><a class="btn btn--solid" href="https://ngu-thuat.vercel.app">Open the app</a></div>

@@ -10,8 +10,6 @@ tags:
 
 <div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Home services in Vietnam, a two-sided marketplace</span></div>
 
-<div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
-
 <p class="lede">A marketplace for home services in Vietnam: customers book a repair or cleaning job, providers accept it and do it. My job was to set the money model, write the rules every booking must follow, and build the app on them.</p>
 
 <div class="summary3">
@@ -39,3 +37,5 @@ tags:
   <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How is the app built so the rules hold, and so it feels local?</span><span class="card__more">Read more</span></a>
   <a class="card" href="qa/"><span class="card__title">Quality assurance</span><span class="card__text">How do you know every business rule is covered by a test?</span><span class="card__more">Read more</span></a>
 </div>
+
+<div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
