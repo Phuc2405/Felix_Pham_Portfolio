@@ -8,14 +8,14 @@ tags:
 
 # UPH Transit Payments
 
-<div class="pmeta"><span><b>When</b> 2024–2025</span><span><b>Domain</b> Card payments through a payment gateway</span></div>
+<div class="pmeta"><span><b>When</b> 2024–2025</span><span><b>Domain</b> Fintech</span></div>
 
 <p class="lede">Ho Chi Minh City wanted passengers to tap any contactless bank card at the gate instead of buying a transit card first. My job was to turn card-scheme rulebooks and four separate parties into requirements a team could build and test.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Pre-bought cards only, takings reconciled by hand, and when a card was declined after the ride, the fare was simply lost.</div>
   <div><span class="label">What I did</span>Mapped who is responsible for what, modelled the journeys, and wrote seven requirements and one payment API. Then traced every requirement to tests.</div>
-  <div><span class="label">Outcome</span>40 test cases and a written list of what was still untested. Later, a working simulation built from these pages.</div>
+  <div><span class="label">Outcome</span>Every flow described from the tap to settlement, 40 test cases traced to the requirements, and a simulation that shows the flows step by step.</div>
 </div>
 
 <div class="aside" markdown>

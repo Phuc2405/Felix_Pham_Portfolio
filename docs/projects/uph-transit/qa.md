@@ -15,9 +15,7 @@ tags:
 
 ## In short
 
-A transit tap is not pass or fail. The rider is through the gate before the bank answers, so a transaction moves through states, and every later action depends on the state it is in. I drew those states as two state diagrams, read the requirements off them, and wrote one test case per branch.
-
-In all: 40 test cases traced to 7 requirements, plus a written list of what the suite still does not cover and the test to add for each gap.
+The rider is through the gate before the bank answers, so a tap is not pass or fail: it moves through states. I drew those states as two state diagrams and wrote one test case per branch: 40 test cases traced to 7 requirements, and 5 gaps named with the test to add for each.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the state diagrams</div></div>

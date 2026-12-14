@@ -15,9 +15,7 @@ tags:
 
 ## In short
 
-The city wanted passengers to tap any contactless bank card at the gate. Behind that tap sit several parties: the terminal at the gate, the fare system, a payment hub, the acquiring bank with its payment gateway, and the cardholder's bank. Each works under card-scheme rules for certification, data and liability.
-
-I worked out which party does what and where, which processes the business needs, and turned them into seven requirements and seven API operations that the engineering and test teams could build and test against. They cover the payment hub: taking the payment and passing it to the gateway in the right format. Working out the fare stays with the fare system; clearing and settlement stay with the gateway and the bank.
+Behind one tap at the gate sit six parties, each working under card-scheme rules. I worked out who does what, mapped the six processes the business needs, and turned them into seven requirements and seven API operations for the payment hub, which the build and test teams worked from.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in three places: the station, the operator, the card payment side</div></div>
