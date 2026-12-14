@@ -94,7 +94,7 @@ A **business rule** is one sentence the system must always obey, with the functi
 
 ### The process flows
 
-One diagram per process: what is checked, in which order, and how it ends. Pick a process. Click a diagram to open it over the page, then zoom and drag.
+One diagram per process, drawn in BPMN 2.0: who does what, in which order, and how it ends. Pick a process. Read each one left to right: a band is one party, a diamond is one check, and each circle is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
 
 === "One booking"
 
@@ -102,7 +102,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![One booking from search to review: who does each step, customer, provider and server](../../images/housing-service-booking-process.svg){ .flow loading=lazy }](../../images/housing-service-booking-process.svg "Open full size")
+    [![One booking, in BPMN: the customer searches and sends a request, the system checks, prices and saves it, the provider accepts or declines, the address and phones are released, the provider travels, works and completes, and the customer may write a review](../../images/housing-service-booking-process.svg){ .flow loading=lazy }](../../images/housing-service-booking-process.svg "Open full size")
 
     </div>
 
@@ -112,17 +112,17 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Checks when a booking request is sent: own service, notice, slot clash, then saved as Requested or refused with a named error](../../images/housing-service-booking-create-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-create-checks.svg "Open full size")
+    [![Sending a booking request, in BPMN: the app checks the form, the server asks six questions in order (own service, at least one hour ahead, within 90 days, service still offered, address given, no clash with an accepted job), each with its own refusal, then fixes the price, saves the booking as Requested and tells the provider](../../images/housing-service-booking-create-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-create-checks.svg "Open full size")
 
     </div>
 
 === "Free slots"
 
-    **Which times are offered.** **When:** the customer picks a day. **Ends:** each 30-minute slot is shown or hidden.
+    **Which times are offered.** **When:** the customer picks a day. **Ends:** each 30-minute slot is offered or hidden.
 
     <div class="wide" markdown>
 
-    [![Free slots: half-hour starts inside working hours, at least one hour ahead, skipping accepted jobs](../../images/housing-service-booking-slots.svg){ .flow loading=lazy }](../../images/housing-service-booking-slots.svg "Open full size")
+    [![Free slots, in BPMN: each 30-minute slot of the working hours is offered only if it ends within the hours, starts at least one hour from now and does not clash with an accepted job](../../images/housing-service-booking-slots.svg){ .flow loading=lazy }](../../images/housing-service-booking-slots.svg "Open full size")
 
     </div>
 
@@ -132,7 +132,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Quote: the higher of the package price and the hourly rate times the duration, rounded to 1,000 đ](../../images/housing-service-booking-quote.svg){ .flow loading=lazy }](../../images/housing-service-booking-quote.svg "Open full size")
+    [![Price, in BPMN: the hourly amount is the rate times the minutes, rounded to 1,000 đ; the price is the higher of that and the package price; five worked examples](../../images/housing-service-booking-quote.svg){ .flow loading=lazy }](../../images/housing-service-booking-quote.svg "Open full size")
 
     </div>
 
@@ -142,7 +142,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Checks when a customer edits a requested booking: time, address and note](../../images/housing-service-booking-edit-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-edit-checks.svg "Open full size")
+    [![Editing a booking, in BPMN: six checks in order (a party to the booking, the customer, still Requested, version still matches, new time allowed, new address complete), each with its own refusal, then saved and the provider told](../../images/housing-service-booking-edit-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-edit-checks.svg "Open full size")
 
     </div>
 
@@ -152,7 +152,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![The five checks on a state change: not found, forbidden, conflict, invalid move, validation](../../images/housing-service-booking-transition-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-transition-checks.svg "Open full size")
+    [![A status change, in BPMN: six checks in order (a party to the booking, version still matches, legal step, right person, cancel reason given, no clash with another job), each with its own refusal, then the new state is saved and the other side told](../../images/housing-service-booking-transition-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-transition-checks.svg "Open full size")
 
     </div>
 
@@ -162,7 +162,17 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Wallet on Accept and on Complete: usable money must cover the fee; the fee is taken once on completion](../../images/housing-service-wallet-accept-checks.svg){ .flow loading=lazy }](../../images/housing-service-wallet-accept-checks.svg "Open full size")
+    [![The wallet on Accept and on Complete, in BPMN: the server locks the wallet, works out the fee and the usable money; too little refuses the accept; otherwise the fee is held, the job is done for cash, and the fee is taken once on completion or released on cancel](../../images/housing-service-wallet-accept-checks.svg){ .flow loading=lazy }](../../images/housing-service-wallet-accept-checks.svg "Open full size")
+
+    </div>
+
+=== "Top-up"
+
+    **Topping up the wallet.** **When:** a provider asks to top up. **Ends:** the bank's notice credits the wallet once, or nothing is credited.
+
+    <div class="wide" markdown>
+
+    [![Wallet top-up, in BPMN: the server makes a one-off transfer code, the provider transfers the money in their own banking app, the bank reports the money in, the server checks the notice and the code, then credits the wallet once or leaves it for staff](../../images/housing-service-wallet-topup.svg){ .flow loading=lazy }](../../images/housing-service-wallet-topup.svg "Open full size")
 
     </div>
 
@@ -172,7 +182,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Provider search: role, distance, service radius, skills and filters, then sorting](../../images/housing-service-provider-search.svg){ .flow loading=lazy }](../../images/housing-service-provider-search.svg "Open full size")
+    [![Provider search, in BPMN: each provider passes five questions (provider role, within 20 km, customer inside their area, a chosen skill, the filters) or is left out; the rest are sorted and up to 30 shown](../../images/housing-service-provider-search.svg){ .flow loading=lazy }](../../images/housing-service-provider-search.svg "Open full size")
 
     </div>
 
@@ -182,7 +192,7 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Release of personal details: the public part, the customer&#x27;s own address, or full details while the job is live](../../images/housing-service-pii-release.svg){ .flow loading=lazy }](../../images/housing-service-pii-release.svg "Open full size")
+    [![Release of personal details, in BPMN: someone outside the booking sees nothing; while the booking is under way both sides see the street address and both phones; otherwise the customer sees only their own address and the provider only the ward and province](../../images/housing-service-pii-release.svg){ .flow loading=lazy }](../../images/housing-service-pii-release.svg "Open full size")
 
     </div>
 
@@ -192,7 +202,17 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 
     <div class="wide" markdown>
 
-    [![Review checks: only the customer of a completed booking, once, 1 to 5 stars](../../images/housing-service-review-checks.svg){ .flow loading=lazy }](../../images/housing-service-review-checks.svg "Open full size")
+    [![Writing a review, in BPMN: four checks in order (the booking&#x27;s customer, completed, 1 to 5 stars, not reviewed before), each with its own refusal, then the review is saved and the provider&#x27;s score recalculated](../../images/housing-service-review-checks.svg){ .flow loading=lazy }](../../images/housing-service-review-checks.svg "Open full size")
+
+    </div>
+
+=== "Chat"
+
+    **One chat message.** **When:** a message is sent. **Ends:** the other person sees it live, with one unread notification per chat.
+
+    <div class="wide" markdown>
+
+    [![One chat message, in BPMN: the server checks the sender is in the chat, saves the message, adds a notification only if none is unread for that chat, pushes it live; the other side opens the chat and it is marked read](../../images/housing-service-chat.svg){ .flow loading=lazy }](../../images/housing-service-chat.svg "Open full size")
 
     </div>
 
@@ -205,41 +225,6 @@ One diagram per process: what is checked, in which order, and how it ends. Pick 
 [![Use cases: the customer and the provider, both signed-in users, and the cases each starts, from finding a provider to topping up the wallet](../../images/housing-service-use-cases.svg){ .flow loading=lazy }](../../images/housing-service-use-cases.svg "Open full size")
 
 </div>
-
-### The sequences
-
-In what order the parts call each other, for three requests.
-
-=== "Create a booking"
-
-    **When:** the customer sends a request. **Ends:** the booking is saved and the provider is told, or refused.
-
-    <div class="wide" markdown>
-
-    [![Sequence: create a booking, from the app through the rules layer to the database function, the trigger and the provider's notification](../../images/housing-service-seq-create-booking.svg){ .flow loading=lazy }](../../images/housing-service-seq-create-booking.svg "Open full size")
-
-    </div>
-
-=== "Chat"
-
-    **When:** a message is sent. **Ends:** the other person sees it live, with one unread notification per chat.
-
-    <div class="wide" markdown>
-
-    [![Sequence: chat, a message saved, the live update to the other person and the merged notification](../../images/housing-service-seq-chat.svg){ .flow loading=lazy }](../../images/housing-service-seq-chat.svg "Open full size")
-
-    </div>
-
-=== "Wallet top-up"
-
-    **When:** a provider asks to top up. **Ends:** the bank's message credits the wallet once, or the code expires.
-
-    <div class="wide" markdown>
-
-    [![Sequence: wallet top-up, a one-off code, the bank transfer, the payment notice and the single credit](../../images/housing-service-seq-wallet-topup.svg){ .flow loading=lazy }](../../images/housing-service-seq-wallet-topup.svg "Open full size")
-
-    </div>
-
 
 <details class="fold" markdown>
 <summary>Business rules: lifecycle and booking <span class="fold__n">BR-01 to 11</span></summary>

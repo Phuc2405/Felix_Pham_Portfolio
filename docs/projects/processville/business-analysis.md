@@ -76,7 +76,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 
     **When:** a learner clicks a process on the map. **Ends:** the process runs and its postings show; switching process starts again at the overview.
 
-    [![Process flow: overview, who takes part, step by step, value and risk, optional expert detail, then watch it run](../../images/processville-flowchart.svg){ .flow loading=lazy }](../../images/processville-flowchart.svg "Open full size")
+    [![Learning a process, in BPMN: the app shows the overview, the learner picks a role, the app walks the steps one by one, shows value and risk, adds expert detail in expert mode, then the learner picks a case and the app runs it and shows the postings](../../images/processville-flowchart.svg){ .flow loading=lazy }](../../images/processville-flowchart.svg "Open full size")
 
 === "Story map"
 

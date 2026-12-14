@@ -80,12 +80,6 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 
     [![Data on the device: learning keys, game keys, interface keys, and old keys removed on start](../../images/processville-local-data.svg){ .flow loading=lazy }](../../images/processville-local-data.svg "Open full size")
 
-=== "Data flow"
-
-    **Shows:** where data goes when a learner plays, opens the app or sends feedback. Only page-view totals leave the device.
-
-    [![Data flow: progress and records go to browser storage, old keys are cleared, feedback goes through the user's email app, Vercel counts page views only](../../images/processville-data-flow.svg){ .flow loading=lazy }](../../images/processville-data-flow.svg "Open full size")
-
 <details class="fold" markdown>
 <summary>Where each requirement lives <span class="fold__n">8 rows</span></summary>
 
