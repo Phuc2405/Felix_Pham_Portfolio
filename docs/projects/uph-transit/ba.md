@@ -121,7 +121,7 @@ One diagram per process, drawn in BPMN 2.0: who does what, and when. Pick a proc
 
     <div class="wide" markdown>
 
-    [![Automatic recovery in BPMN: up to four tries on days 1, 4, 9 and 14, ending in debt paid or recovery stopped](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
+    [![Automatic recovery in BPMN: up to four tries on days 1, 4, 9 and 14, ending in debt paid, a debt that goes to First Ride Risk, or a card blocked until the rider pays](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
 
     </div>
 
