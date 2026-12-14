@@ -75,15 +75,15 @@ I worked out which party does what and where, which processes the business needs
 
 ### APIs, from the requirements
 
-One operation per requirement. The fare system calls each one through the payment hub; the hub runs automatic Debt Recovery itself.
+One operation per requirement. The terminal or the fare system calls each one on the payment hub; the hub runs automatic Debt Recovery itself.
 
 | API | What it does | Who calls it, and when |
 |---|---|---|
-| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. The request carries the chip data read at the tap, which passes through the hub to the gateway and is never stored. | Fare system, when a rider taps in |
+| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. The request carries the chip data read at the tap, which passes through the hub to the gateway and is never stored. | Terminal for a flat fare, fare system for a distance fare, when a rider taps in |
 | Final Tap | Charges the total of a travel cycle as one payment. | Fare system, when the cycle closes: tap out, fare cap or end of the travel period |
-| Debt Recovery | Collects a fare the bank declined after the rider had already travelled. | Payment hub on days 1, 4, 9 and 14; fare system whenever the cardholder pays |
+| Debt Recovery | Collects a fare the bank declined after the rider had already travelled. | Payment hub on days 1, 4, 9 and 14; terminal or app whenever the cardholder pays |
 | First Ride Risk | Asks the card's bank to pay the operator for one ride when recovery has failed. | Fare system, at the end of the travel period |
-| Transaction Inquiry | Looks up the caller's own journeys and payments. | Fare system or operator staff, for a statement or a dispute |
+| Transaction Inquiry | Looks up the caller's own journeys and payments. | Terminal or app, to show a rider what the card owes; fare system or operator staff, for a statement or a dispute |
 | Void | Cancels an approved hold before any money moves. | Fare system, when a cycle ends with nothing to charge |
 | Refund | Gives back money already charged, in full or in part. | Fare system, after an overcharge, a double charge or a settled dispute |
 
@@ -93,7 +93,7 @@ One operation per requirement. The fare system calls each one through the paymen
 
 ### The six process flows
 
-One diagram per process: who does what, and when. Pick a process. Read each one top to bottom; a tinted band is one case, and the sentence at its top says when it happens. Click a diagram to open it over the page, then zoom and drag.
+One diagram per process, drawn in BPMN 2.0: who does what, and when. Pick a process. Read each one left to right: a band is one party, a diamond is a decision, and each circle on the right is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
 
 === "Flat fare"
 
@@ -101,7 +101,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Flat fare: tap, deny-list check, then the bank approves or declines](../../images/uph-transit-flow-flat-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-flat-fare.svg "Open full size")
+    [![Flat fare in BPMN: tap, deny-list check, then the bank approves or declines, each with its own end](../../images/uph-transit-flow-flat-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-flat-fare.svg "Open full size")
 
     </div>
 
@@ -111,7 +111,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Distance fare: First Tap verifies the card, fares add up, Final Tap charges the total](../../images/uph-transit-flow-distance-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-distance-fare.svg "Open full size")
+    [![Distance fare in BPMN: First Tap verifies the card, the fare system adds up the fares, Final Tap charges the total or leaves a debt](../../images/uph-transit-flow-distance-fare.svg){ .flow loading=lazy }](../../images/uph-transit-flow-distance-fare.svg "Open full size")
 
     </div>
 
@@ -121,7 +121,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Automatic recovery: up to four tries on days 1, 4, 9 and 14](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
+    [![Automatic recovery in BPMN: up to four tries on days 1, 4, 9 and 14, ending in debt paid or recovery stopped](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
 
     </div>
 
@@ -131,7 +131,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Cardholder pays: cash, same card or online, then the card is unblocked or stays blocked](../../images/uph-transit-flow-cardholder-pays.svg){ .flow loading=lazy }](../../images/uph-transit-flow-cardholder-pays.svg "Open full size")
+    [![Cardholder pays in BPMN: the amount is looked up, then cash, same card or online, and the card is unblocked or stays blocked](../../images/uph-transit-flow-cardholder-pays.svg){ .flow loading=lazy }](../../images/uph-transit-flow-cardholder-pays.svg "Open full size")
 
     </div>
 
@@ -141,7 +141,7 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![First Ride Risk: the operator is paid up to one ride at the end of the travel period](../../images/uph-transit-flow-first-ride-risk.svg){ .flow loading=lazy }](../../images/uph-transit-flow-first-ride-risk.svg "Open full size")
+    [![First Ride Risk in BPMN: the fare system asks, the hub checks eligibility and captures at most one ride](../../images/uph-transit-flow-first-ride-risk.svg){ .flow loading=lazy }](../../images/uph-transit-flow-first-ride-risk.svg "Open full size")
 
     </div>
 
@@ -151,17 +151,17 @@ One diagram per process: who does what, and when. Pick a process. Read each one 
 
     <div class="wide" markdown>
 
-    [![Clearing and settlement: the gateway's daily capture file, the bank's clearing file, deposit and settlement report, then the operator reconciles](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
+    [![Clearing and settlement in BPMN: the gateway's daily capture file, the bank's clearing file, deposit and settlement report, then the operator reconciles](../../images/uph-transit-flow-settlement.svg){ .flow loading=lazy }](../../images/uph-transit-flow-settlement.svg "Open full size")
 
     </div>
 
 ### Who uses the payment hub, and for what
 
-**Shows:** the rider, the operator and the clock start the six processes; the fare system calls the seven API operations; the payment gateway and the cardholder's bank answer. A dashed arrow means the process always runs that operation. Click the diagram to open it over the page, then zoom and drag.
+**Shows:** the rider, the operator and the clock start the six processes; the terminal and the fare system call the seven API operations; the payment gateway and the cardholder's bank answer. A dashed arrow means the process always runs that operation. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 
-[![Use cases: rider, operator and clock start the six processes, the fare system calls the seven API operations, the payment gateway and the cardholder's bank answer](../../images/uph-transit-use-case.svg){ .flow loading=lazy }](../../images/uph-transit-use-case.svg "Open full size")
+[![Use cases: rider, operator and clock start the six processes, the terminal and the fare system call the seven API operations, the payment gateway and the cardholder's bank answer](../../images/uph-transit-use-case.svg){ .flow loading=lazy }](../../images/uph-transit-use-case.svg "Open full size")
 
 </div>
 
