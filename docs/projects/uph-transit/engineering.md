@@ -106,7 +106,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
     <div class="wide" markdown>
 
-    [![Sequence of one Tap in: page to engine, deny-list check, First Tap, mock gateway and bank answer with the card's code, state updated, result and trace back to the page, status saved to localStorage, gate open or closed](../../images/uph-transit-eng-sequence-tap.svg){ .flow loading=lazy }](../../images/uph-transit-eng-sequence-tap.svg "Open full size")
+    [![Sequence of one Tap in: page to engine, deny-list check, First Tap, the fare authorized with its chip data, mock gateway and bank answer with the card's code, state updated, result and trace back to the page, status saved to localStorage, gate open or closed](../../images/uph-transit-eng-sequence-tap.svg){ .flow loading=lazy }](../../images/uph-transit-eng-sequence-tap.svg "Open full size")
 
     </div>
 
