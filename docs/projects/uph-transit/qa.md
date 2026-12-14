@@ -92,23 +92,13 @@ How the tests are designed, how they trace back, and the two state models they w
 
     </div>
 
-=== "Test levels"
-
-    **Shows:** the three levels the test cases run at, who owns each, what each covers, and where the same case is automated.
-
-    <div class="wide" markdown>
-
-    [![Test levels: manual test cases and browser tests owned by QA, unit checks owned by the developer, what each level covers and where the same case is automated](../../images/uph-transit-qa-test-levels.svg){ .flow loading=lazy }](../../images/uph-transit-qa-test-levels.svg "Open full size")
-
-    </div>
-
 === "Traceability"
 
-    **Shows:** each requirement, and the test cases, full rides and gap tests that cover it.
+    **Shows:** each requirement, and the test cases, whole rides and gap tests that cover it. The 40 test cases are in the pack below; the whole rides and gap tests were written later, for the simulation.
 
     <div class="wide" markdown>
 
-    [![Traceability: each requirement to its test cases, journeys and gap tests](../../images/uph-transit-qa-traceability.svg){ .flow loading=lazy }](../../images/uph-transit-qa-traceability.svg "Open full size")
+    [![Traceability: each requirement to its test cases, whole rides and gap tests](../../images/uph-transit-qa-traceability.svg){ .flow loading=lazy }](../../images/uph-transit-qa-traceability.svg "Open full size")
 
     </div>
 
