@@ -41,14 +41,6 @@ nav:
           - Business analysis: projects/uph-transit/ba.md
           - Quality assurance: projects/uph-transit/qa.md
           - System development: projects/uph-transit/engineering.md
-      - Ngũ Thuật:
-          - projects/ngu-thuat/index.md
-          - Product: projects/ngu-thuat/product.md
-          - Business analysis: projects/ngu-thuat/business-analysis.md
-          - UX design: projects/ngu-thuat/ux.md
-          - System development: projects/ngu-thuat/engineering.md
-          - Quality assurance: projects/ngu-thuat/testing.md
-          - Security and privacy: projects/ngu-thuat/security.md
       - Processville:
           - projects/processville/index.md
           - Product: projects/processville/product.md
@@ -57,6 +49,14 @@ nav:
           - Quality assurance: projects/processville/testing.md
           - Security: projects/processville/security.md
           - SEO: projects/processville/seo.md
+      - Ngũ Thuật:
+          - projects/ngu-thuat/index.md
+          - Product: projects/ngu-thuat/product.md
+          - Business analysis: projects/ngu-thuat/business-analysis.md
+          - UX design: projects/ngu-thuat/ux.md
+          - System development: projects/ngu-thuat/engineering.md
+          - Quality assurance: projects/ngu-thuat/testing.md
+          - Security and privacy: projects/ngu-thuat/security.md
       - Home-service marketplace:
           - projects/housing-service/index.md
           - Product: projects/housing-service/product.md

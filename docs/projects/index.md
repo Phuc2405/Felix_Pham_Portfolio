@@ -30,18 +30,18 @@ One case study from work, the products I build on my own, and one requirements s
 
 <div class="cards cards--projects">
 
-  <a class="card" href="ngu-thuat/">
-    <span class="label">Live</span>
-    <span class="card__title">Ngũ Thuật</span>
-    <span class="card__text">Lunar calendar, Zi Wei charts, hexagrams and a picture-first course in the classics, all worked out in the browser.</span>
-    <span class="card__roles">Product · Business analysis · UX design · System development · Quality assurance · Security</span>
-  </a>
-
   <a class="card" href="processville/">
     <span class="label">Live</span>
     <span class="card__title">Processville</span>
     <span class="card__text">A web app for learning how a retail bank works: follow a payment desk by desk, explore one process, or sit at a desk and play.</span>
     <span class="card__roles">Product · Business analysis · System development · Quality assurance · Security · SEO</span>
+  </a>
+
+  <a class="card" href="ngu-thuat/">
+    <span class="label">Live</span>
+    <span class="card__title">Ngũ Thuật</span>
+    <span class="card__text">Lunar calendar, Zi Wei charts, hexagrams and a picture-first course in the classics, all worked out in the browser.</span>
+    <span class="card__roles">Product · Business analysis · UX design · System development · Quality assurance · Security</span>
   </a>
 
   <a class="card" href="housing-service/">
