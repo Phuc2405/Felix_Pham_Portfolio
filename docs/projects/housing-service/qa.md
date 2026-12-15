@@ -21,7 +21,6 @@ I took the 31 business rules from the business analysis, chose a technique for e
 
 <div class="facts">
   <div class="fact"><div class="fact__num">31</div><div class="fact__label">business rules, each reached by at least one test case</div></div>
-  <div class="fact"><div class="fact__num">5</div><div class="fact__label">test design techniques, picked by what the rule looks like</div></div>
   <div class="fact"><div class="fact__num">93</div><div class="fact__label">test cases, traced in the RTM</div></div>
   <div class="fact"><div class="fact__num">10</div><div class="fact__label">modules, from the booking lifecycle to wallet top-ups</div></div>
 </div>
@@ -40,15 +39,18 @@ I took the 31 business rules from the business analysis, chose a technique for e
 
 Every refusal gets its own test, not only the happy path: the wrong person, a skipped step, a stale screen, a tampered price. Where a rule is enforced on the server, a test calls the server directly, as a tampered app could.
 
-### The techniques, in plain words
+<details class="fold" id="the-techniques-in-plain-words" markdown>
+<summary>The techniques, in plain words <span class="fold__n">5 techniques</span></summary>
 
 | Technique | What it means | Where I used it here |
 |---|---|---|
-| Equivalence partitioning (EP) | Split the inputs into groups the system treats the same way; one value stands for its whole group | Which job states hold a slot and which do not; a customer booking their own service |
-| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | A cancel reason of 3 characters and of 2; a start 59 minutes away; a wallet exactly at the fee and 1,000 đ short |
-| Decision table | List every combination of conditions and the outcome each one must give | Who may press which button; package price against hourly price; balance against fees already held |
-| State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | The booking and the wallet top-up. Example: a requested booking cannot jump to in progress |
-| Error guessing | Try the mistakes experience says happen: two clicks at once, an old screen, a forged request | Two accepts at the same moment; a stale screen; a second review on the same booking |
+| Equivalence partitioning (EP) | One value stands for a group the system treats the same way | Which job states hold a slot and which do not |
+| Boundary value analysis (BVA) | Test at each limit and just past it | A wallet exactly at the fee, and 1,000 đ short |
+| Decision table | Every combination of conditions, with its outcome | Who may press which button |
+| State transition | Test each allowed move, and the moves that must be refused | A requested booking cannot jump to in progress |
+| Error guessing | Try the mistakes experience says happen | Two accepts at the same moment; a stale screen |
+
+</details>
 
 ### One worked example: accepting with too little in the wallet
 
@@ -62,7 +64,8 @@ A provider pays the app's fee from a prepaid wallet, so a job must not be accept
 | Test conditions | Usable money equals the fee · 1,000 đ short · held fees reduce usable money · two accepts at once |
 | Test cases | `TC-072` to `TC-075`, one per condition |
 
-One of the four, written out:
+<details class="fold" markdown>
+<summary>One of the four, written out <span class="fold__n">TC-073</span></summary>
 
 <div class="aside" markdown>
 **TC-073 · Accept with usable money 1,000 đ short**
@@ -71,6 +74,8 @@ One of the four, written out:
 
 1. As P1, accept B1. *Expected:* Accept is refused. The message names the fee (30,000) and the usable money (29,000) and points to the Wallet tab. B1 stays requested.
 </div>
+
+</details>
 
 The other 92 follow the same shape. They are all in the download below.
 

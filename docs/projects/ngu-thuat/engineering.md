@@ -41,7 +41,8 @@ The same rules run in a private desktop build and in the public web app, and a r
 | Background work | OCR, transcription, indexing | None |
 | AI | A model on my own machine writes lesson summaries ahead of time. A chat panel exists for my own study | None. No assistant and no call to an AI service, so nothing to pay per visit |
 
-### Where the rules live
+<details class="fold" id="where-the-rules-live" markdown>
+<summary>Where the rules live <span class="fold__n">4 rules</span></summary>
 
 | Rule | Place | How it is kept honest |
 |---|---|---|
@@ -49,6 +50,8 @@ The same rules run in a private desktop build and in the public web app, and a r
 | Casting and reading a hexagram | Two modules and a rule file | 300 hexagrams compared between builds |
 | Quotes on lesson cards | Lesson data files | A script must find 100% of them in the book |
 | Only one indexing process | The server plus a lock file | Code review finding CR-06 |
+
+</details>
 
 ### The saving path
 

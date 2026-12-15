@@ -42,7 +42,8 @@ A second round stopped relying on my eyes: every main screen is measured by a sc
   <div class="chain--end"><span class="chain__n">Now</span><strong>Runs after every change</strong>A layout fault is caught by a test, not by a visitor.</div>
 </div>
 
-### What counts as blocking
+<details class="fold" id="what-counts-as-blocking" markdown>
+<summary>What counts as blocking <span class="fold__n">4 faults, 6 widths</span></summary>
 
 | Blocks use, fails the run | Noted for a decision |
 |---|---|
@@ -52,6 +53,8 @@ A second round stopped relying on my eyes: every main screen is measured by a sc
 | A phone with no way to open the menu | |
 
 Widths measured: 360, 390 and 430 px for phones, 768 for a tablet, 1280 and 1920 for desktops.
+
+</details>
 
 <div class="aside" markdown>
 **Limits I wrote into the report.** Round 1 was my own review, not a test with users, and it could not go narrower than 500 px. Round 2 fixed the width problem. A run on real phones in real hands is still to do.

@@ -39,7 +39,8 @@ A script reads the site the way a crawler does: the raw page before any script r
   <div class="chain--end"><span class="chain__n">4</span><strong>Sharing</strong>What a search result and a link preview would show.</div>
 </div>
 
-### The words I use
+<details class="fold" id="the-words-i-use" markdown>
+<summary>The words I use <span class="fold__n">4 terms</span></summary>
 
 | Term | Meaning |
 |---|---|
@@ -47,6 +48,8 @@ A script reads the site the way a crawler does: the raw page before any script r
 | Language pair | Each page names its twin in the other language, so each searcher gets their own |
 | Cluster | Keywords with one intent, served by one target page |
 | Seed keyword | A keyword I expect people to use, with no measured volume yet |
+
+</details>
 
 <div class="aside" markdown>
 **A rule I keep.** No search volume appears anywhere in the workbook, because none was measured. A keyword is marked as a seed and the note says where a real number would come from.

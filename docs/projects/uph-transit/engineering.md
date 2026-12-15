@@ -21,7 +21,6 @@ After the engagement I turned the case study into a browser simulation: pick one
 
 <div class="facts">
   <div class="fact"><div class="fact__num">25</div><div class="fact__label">scenarios to play, each with the bank code you choose</div></div>
-  <div class="fact"><div class="fact__num">7</div><div class="fact__label">API operations, behind one table of allowed state moves</div></div>
   <div class="fact"><div class="fact__num">2</div><div class="fact__label">languages, English and Vietnamese, from one text file</div></div>
   <div class="fact"><div class="fact__num">34</div><div class="fact__label">wrong API calls to try, each with the error it must return</div></div>
 </div>
@@ -49,7 +48,8 @@ After the engagement I turned the case study into a browser simulation: pick one
 | Full rides that cover it | JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
 
-### The gateway's transit rules, in plain words
+<details class="fold" markdown>
+<summary>The gateway's transit rules, in plain words <span class="fold__n">4 rules</span></summary>
 
 The case study follows the transit rules that payment gateways publish for the card schemes. Four of them shape the engine.
 
@@ -59,6 +59,8 @@ The case study follows the transit rules that payment gateways publish for the c
 | Aggregated fare | The fare is worked out at the end of a travel period, usually one day. The first tap only checks the card; one charge closes the period | Distance fare (MTT) |
 | Debt recovery | A declined fare is tried again. The operator can start it, the rider can pay, or the rider can tap the blocked card | Automatic tries on days 1, 4, 9 and 14; the rider pays at the gate, online or in cash |
 | First ride risk | The scheme lets the operator be paid for a first declined ride, up to a limit. The card's bank carries the loss | First Ride Risk, capped at one ride |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -148,21 +150,6 @@ A contactless tap is a chip transaction. The terminal reads a set of EMV fields 
 | The terminal and its checks | Verification results, status, capabilities, terminal type, cardholder check result, device serial, form factor | `95`, `9B`, `9F33`, `9F35`, `9F34`, `9F1E`, `9F6E` |
 
 With it goes the terminal data: unattended, contactless chip, no PIN pad, and one terminal id per device.
-
-</details>
-
-<details class="fold" markdown>
-<summary>Where each requirement lives <span class="fold__n">7 rows</span></summary>
-
-| Requirement | In the engine | Tests |
-|---|---|---|
-| `REQ-TRN-01` First Tap | `firstTap` | TC-001 to 005, one full ride |
-| `REQ-TRN-02` Final Tap | `finalTap`, `captureFare` | TC-006 to 014, three full rides |
-| `REQ-TRN-03` Debt Recovery | `debtRecovery`, the end-of-day schedule | TC-015 to 020, seven full rides |
-| `REQ-TRN-04` First Ride Risk | `frr`, with the Share Liability Limit | TC-021 to 027, two full rides |
-| `REQ-TRN-05` Transaction Inquiry | `inquiry` | TC-028 to 030 |
-| `REQ-TRN-06` Void | `voidTxn` | TC-031 to 035, one full ride |
-| `REQ-TRN-07` Refund | `refund`, full or partial | TC-036 to 040, two gap cases |
 
 </details>
 

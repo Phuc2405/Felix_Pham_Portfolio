@@ -53,7 +53,8 @@ Read left to right: the goal, the five things that must be true for it, and each
 
 ## The detail
 
-### Every change, traced up to the goal
+<details class="fold" id="every-change-traced-up-to-the-goal" markdown>
+<summary>Every change, traced up to the goal <span class="fold__n">12 changes</span></summary>
 
 One row per action, in the order of the tree above. Nothing is taken away: what used to crowd the screen stays out of sight until you act, with a click, the menu or a switch, and only then shows its information. Each example is a cut from the live app, with the change ringed; click it to see it full size.
 
@@ -71,6 +72,8 @@ One row per action, in the order of the tree above. Nothing is taken away: what 
 | Vietnamese or English | One switch in the top bar changes every screen | [![The language switch in the top bar, ringed](../../images/processville-product/10-language.jpg){ .ex loading=lazy }](../../images/processville-product/10-language.jpg "Open full size") |
 | No sign-up needed | Every feature works straight away, and progress saves on the device (see Decisions for why) | [![The Banking Academy card, its saved progress line ringed](../../images/processville-product/11-no-sign-up.jpg){ .ex loading=lazy }](../../images/processville-product/11-no-sign-up.jpg "Open full size") |
 | Search stays in the top bar | Finds desks, terms and ledger accounts, also with Ctrl K. The audit suggested hiding it; I kept it | [![The search box in the top bar, ringed](../../images/processville-product/12-search.jpg){ .ex loading=lazy }](../../images/processville-product/12-search.jpg "Open full size") |
+
+</details>
 
 <details class="fold" markdown>
 <summary>Decisions <span class="fold__n">3 rows</span></summary>

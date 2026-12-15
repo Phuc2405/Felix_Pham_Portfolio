@@ -39,7 +39,8 @@ The one risk left sits outside the app: the old database project holds the old u
 
 Target: OWASP ASVS 5.0 level 1, since the app no longer holds personal data.
 
-### The words I use
+<details class="fold" id="the-words-i-use" markdown>
+<summary>The words I use <span class="fold__n">4 terms</span></summary>
 
 | Term | Meaning |
 |---|---|
@@ -47,6 +48,8 @@ Target: OWASP ASVS 5.0 level 1, since the app no longer holds personal data.
 | Entry point | Anything a stranger can send input to: a page, a URL parameter, stored data, a script |
 | Finding | Something wrong or missing, with a severity, a fix and an owner |
 | Accepted risk | A finding the owner decided to live with, with the reason written down |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

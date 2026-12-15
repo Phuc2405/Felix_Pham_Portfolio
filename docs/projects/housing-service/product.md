@@ -53,7 +53,8 @@ Both rows are assumptions. Nobody has been interviewed yet, and the document say
 
 Why this and not online payment first: it matches the habit of paying cash, the app never holds a customer's money, and the fee is worked out on the price the system fixed instead of an amount a provider reports.
 
-### Three labels on every claim
+<details class="fold" id="three-labels-on-every-claim" markdown>
+<summary>Three labels on every claim <span class="fold__n">3 labels</span></summary>
 
 | Label | Meaning | May be said in public |
 |---|---|---|
@@ -62,6 +63,8 @@ Why this and not online payment first: it matches the habit of paying cash, the 
 | Assumed | Not checked yet | No |
 
 Anything not built is written as "coming" or left out. It is never described as if it runs.
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

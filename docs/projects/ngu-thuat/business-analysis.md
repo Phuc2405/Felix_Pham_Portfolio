@@ -50,7 +50,8 @@ There was no requirements document. The inputs, in order of weight, were what th
   <div class="chain--end"><span class="chain__n">TC-L1-01</span><strong>Passed</strong>The step opens with the summary and its source line.</div>
 </div>
 
-### What the requirements cover
+<details class="fold" id="what-the-requirements-cover" markdown>
+<summary>What the requirements cover <span class="fold__n">7 groups</span></summary>
 
 | Area | Group | IDs | Count |
 |---|---|---|---|
@@ -63,6 +64,8 @@ There was no requirements document. The inputs, in order of weight, were what th
 | Phone and desktop | Legal | REQ-LG1 to LG3 | 3 |
 
 Out of scope for this round: the Four Pillars tool, publishing the code, and the Medicine and Physiognomy arts.
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

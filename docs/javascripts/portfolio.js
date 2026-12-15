@@ -607,8 +607,57 @@
     leaveTimer = setTimeout(settle, 1200);
   });
 
+  // The name in the header goes to the first page (the theme only links the logo, which is hidden).
+  function linkName() {
+    var name = document.querySelector('.md-header__title .md-header__topic .md-ellipsis');
+    var logo = document.querySelector('.md-header a.md-logo');
+    if (!name || !logo) return;
+    var a = name.querySelector('a.md-header__home');
+    if (!a) {
+      a = document.createElement('a');
+      a.className = 'md-header__home';
+      a.textContent = name.textContent.trim();
+      name.textContent = '';
+      name.appendChild(a);
+    }
+    a.href = logo.href;
+  }
+
+  // The lines of "Table of contents" come in one after another, with the page (order read by the stylesheet).
+  function orderToc() {
+    var lines = document.querySelectorAll('.md-sidebar--secondary .md-nav--secondary .md-nav__list .md-nav__link');
+    for (var i = 0; i < lines.length; i++) lines[i].style.setProperty('--i', i);
+  }
+
+  // Phone: a table wider than the screen reads as one block per row, each cell under its column's name
+  // The names
+  // come from the header row; the layout itself is in portfolio.css, under 600 px.
+  function labelTables() {
+    var tables = document.querySelectorAll('.md-content table');
+    for (var t = 0; t < tables.length; t++) {
+      var table = tables[t], heads = table.querySelectorAll('thead th');
+      if (!heads.length || table.querySelector('img.ex')) continue;   // a table of pictures keeps its columns
+      var names = [];
+      for (var h = 0; h < heads.length; h++) names.push(heads[h].textContent.replace(/\s+/g, ' ').trim());
+      var matrix = table.classList.contains('matrix');
+      if (!matrix) table.setAttribute('data-stack', '');
+      var rows = table.querySelectorAll('tbody tr');
+      for (var r = 0; r < rows.length; r++) {
+        var cells = rows[r].children;
+        if (cells.length !== names.length) continue;                 // a group row or a merged cell
+        for (var c = 0; c < cells.length; c++) {
+          if (matrix) { var a = cells[c].querySelector('a'); if (a && cells[c].classList.contains('matrix__tick')) a.setAttribute('data-p', names[c]); continue; }
+          cells[c].setAttribute('data-label', names[c]);
+          if (!cells[c].textContent.trim() && !cells[c].querySelector('img, svg')) cells[c].setAttribute('data-empty', '');
+        }
+      }
+    }
+  }
   function arrive() {
     settle();
+    linkName();
+    orderToc();
+    labelTables();
     closeZoom();
     wrapFolds();
     openFoldForHash();

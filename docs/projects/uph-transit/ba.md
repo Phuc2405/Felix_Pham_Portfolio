@@ -21,7 +21,6 @@ Behind one tap at the gate sit six parties, each working under card-scheme rules
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in three places: the station, the operator, the card payment side</div></div>
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">processes the business needs, from the tap to settlement</div></div>
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each traced to a process</div></div>
-  <div class="fact"><div class="fact__num">7</div><div class="fact__label">API operations the fare system calls</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -29,24 +28,28 @@ Behind one tap at the gate sit six parties, each working under card-scheme rules
 ## How I analysed it
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Who does what, where</strong>Each party's job, and what it may not do.</div>
+  <div><span class="chain__n">1</span><strong>Who does what, where</strong>Each party's job, and where it sits.</div>
   <div><span class="chain__n">2</span><strong>Processes needed</strong>Every situation the business has to handle.</div>
   <div><span class="chain__n">3</span><strong>Requirements</strong>One per capability, traced to its process.</div>
   <div class="chain--end"><span class="chain__n">4</span><strong>APIs</strong>The operations the fare system calls.</div>
 </div>
 
-### Who does what, and where
+<details class="fold" markdown>
+<summary>Who does what, and where <span class="fold__n">6 parties</span></summary>
 
-| Where | Party | What it does | What it may not do |
-|---|---|---|---|
-| Station | Cardholder | Taps in and out; pays a debt if a fare was declined | |
-| Station | Terminal at the gate | Reads the card, checks the deny list, opens or holds the gate | Decide the fare |
-| Operator | Fare system | Works out the fare, keeps journeys, runs the end-of-day batch | Talk to the bank directly |
-| Operator | Payment hub | One payment entry point for every terminal vendor; keeps the deny list; runs recovery | Store full card numbers: a masked number and a hash only |
-| Card payments | Acquiring bank and payment gateway | Sends requests to the card's bank; issues the token for later attempts; settles the money | |
-| Card payments | Cardholder's bank | Approves or declines; its code decides Soft or Hard | |
+| Where | Party | What it does |
+|---|---|---|
+| Station | Cardholder | Taps in and out; pays a debt if a fare was declined |
+| Station | Terminal at the gate | Reads the card, checks the deny list, opens or holds the gate |
+| Operator | Fare system | Works out the fare, keeps journeys, runs the end-of-day batch |
+| Operator | Payment hub | One payment entry point for every terminal vendor; keeps the deny list; runs recovery |
+| Card payments | Acquiring bank and payment gateway | Sends requests to the card's bank; issues the token for later attempts; settles the money |
+| Card payments | Cardholder's bank | Approves or declines; its code decides Soft or Hard |
 
-### The processes the business needs
+</details>
+
+<details class="fold" markdown>
+<summary>The processes the business needs <span class="fold__n">6 processes</span></summary>
 
 | Process | Why the business needs it | Who takes part |
 |---|---|---|
@@ -57,9 +60,12 @@ Behind one tap at the gate sit six parties, each working under card-scheme rules
 | First Ride Risk | Some declines can still be collected, up to one ride | Fare system, hub, gateway |
 | Clearing and settlement | Approved fares must turn into money in the operator's account | Payment gateway, acquiring bank, card schemes, operator, fare system |
 
-**Each process is drawn step by step** in [The six process flows](#the-six-process-flows) below, all six on view at once. The [use case diagram](#who-uses-the-payment-hub-and-for-what) shows who starts each one.
+Each process is drawn in [The six process flows](#the-six-process-flows) below. The [use case diagram](#who-uses-the-payment-hub-and-for-what) shows who starts each one.
 
-### Requirements, from the processes
+</details>
+
+<details class="fold" markdown>
+<summary>Requirements, from the processes <span class="fold__n">7 requirements</span></summary>
 
 | REQ-ID | Requirement | From process |
 |---|---|---|
@@ -71,13 +77,16 @@ Behind one tap at the gate sit six parties, each working under card-scheme rules
 | `REQ-TRN-06` | Void | Distance fare, when nothing is charged |
 | `REQ-TRN-07` | Refund | Disputes and fare corrections |
 
-### APIs, from the requirements
+</details>
 
-One operation per requirement. The terminal or the fare system calls each one on the payment hub; the hub runs automatic Debt Recovery itself.
+<details class="fold" markdown>
+<summary>APIs, from the requirements <span class="fold__n">7 operations</span></summary>
+
+One operation per requirement.
 
 | API | What it does | Who calls it, and when |
 |---|---|---|
-| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare opens a travel cycle and keeps a token for the charge later. The request carries the chip data read at the tap, which passes through the hub to the gateway and is never stored. | Terminal for a flat fare, fare system for a distance fare, when a rider taps in |
+| First Tap | Asks the card's bank to approve the card. A flat fare is charged at once; a distance fare keeps a token to charge later. | Terminal for a flat fare, fare system for a distance fare, when a rider taps in |
 | Final Tap | Charges the total of a travel cycle as one payment. | Fare system, when the cycle closes: tap out, fare cap or end of the travel period |
 | Debt Recovery | Collects a fare the bank declined after the rider had already travelled. | Payment hub on days 1, 4, 9 and 14; terminal or app whenever the cardholder pays |
 | First Ride Risk | Asks the card's bank to pay the operator for one ride when recovery has failed. | Fare system, at the end of the travel period |
@@ -85,13 +94,15 @@ One operation per requirement. The terminal or the fare system calls each one on
 | Void | Cancels an approved hold before any money moves. | Fare system, when a cycle ends with nothing to charge |
 | Refund | Gives back money already charged, in full or in part. | Fare system, after an overcharge, a double charge or a settled dispute |
 
+</details>
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
 
 ### The six process flows
 
-One diagram per process, drawn in BPMN 2.0: who does what, and when. Pick a process. Read each one left to right: a band is one party, a diamond is a decision, and each circle on the right is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
+One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decision, each end circle is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
 
 === "Flat fare"
 
@@ -153,9 +164,10 @@ One diagram per process, drawn in BPMN 2.0: who does what, and when. Pick a proc
 
     </div>
 
-### Who uses the payment hub, and for what
+<details class="fold" id="who-uses-the-payment-hub-and-for-what" markdown>
+<summary>Who uses the payment hub, and for what <span class="fold__n">use case diagram</span></summary>
 
-**Shows:** the rider, the operator and the clock start the six processes; the terminal and the fare system call the seven API operations; the payment gateway and the cardholder's bank answer. A dashed arrow means the process always runs that operation. Click the diagram to open it over the page, then zoom and drag.
+**Shows:** the rider, the operator and the clock start the six processes; the terminal and the fare system call the seven API operations; the payment gateway and the cardholder's bank answer.
 
 <div class="wide" markdown>
 
@@ -163,7 +175,9 @@ One diagram per process, drawn in BPMN 2.0: who does what, and when. Pick a proc
 
 </div>
 
-The states a trip and a debt can be in are drawn on the [QA page](qa.md), where each move carries the tests that walk it. The data the hub keeps and where card data goes are on the [system development page](engineering.md).
+</details>
+
+Trip and debt states are on the [QA page](qa.md). The data the hub keeps and where card data goes are on the [system development page](engineering.md).
 
 <details class="fold" markdown>
 <summary>Requirements and APIs in full <span class="fold__n">7 rows</span></summary>

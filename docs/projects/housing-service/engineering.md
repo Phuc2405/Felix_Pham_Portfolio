@@ -51,7 +51,8 @@ Screens depend on the rules, adapters depend on the rules, and the rules depend 
 | Database function | Locks the provider's row, so two accepts at once are queued. Checks the party, the version, the move, the time clash and the wallet again |
 | After the change | A trigger writes the notification; the customer's open app updates live |
 
-### Made for Vietnam
+<details class="fold" id="made-for-vietnam" markdown>
+<summary>Made for Vietnam <span class="fold__n">5 rows</span></summary>
 
 | Need | What I did |
 |---|---|
@@ -60,6 +61,8 @@ Screens depend on the rules, adapters depend on the rules, and the rules depend 
 | Money | Whole đồng as integers. No decimals to round wrongly |
 | Time | One time zone for the whole country, so a slot means the same thing to both sides |
 | Names | Public listings show a shortened name |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 
