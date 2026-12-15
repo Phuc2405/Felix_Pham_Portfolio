@@ -19,9 +19,7 @@ The app already had thousands of unit tests. I designed the cases they miss: wha
 
 <div class="facts">
   <div class="fact"><div class="fact__num">28</div><div class="fact__label">live requirements, each traced to its test cases</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
   <div class="fact"><div class="fact__num">50</div><div class="fact__label">test cases, each naming the technique it comes from</div></div>
-  <div class="fact"><div class="fact__num">7</div><div class="fact__label">gaps found while writing them, each settled</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -36,14 +34,17 @@ The app already had thousands of unit tests. I designed the cases they miss: wha
   <div class="chain--end"><span class="chain__n">5</span><strong>Test cases</strong>Precondition, steps, expected result.</div>
 </div>
 
-### The techniques, in plain words
+<details class="fold" id="the-techniques-in-plain-words" markdown>
+<summary>The techniques, in plain words <span class="fold__n">4 techniques</span></summary>
 
 | Technique | What it means | Where I used it here |
 |---|---|---|
-| Equivalence partitioning (EP) | Split the inputs into groups the app treats the same way; one value stands for its whole group | Feedback images: JPG or PNG accepted, anything else refused. Screens: one phone, one tablet, one laptop width |
-| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more. The bank's last entry: 16:44, 16:45, 16:46; closing: 17:00, 17:14, 17:15 |
-| Decision table | List every combination of conditions and the outcome each one must give | A file that breaks two rules at once: which reason the user sees. A record: which board, better or worse, normal play or practice |
-| State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | A customer from arrival to posted or gone; a rejected payment must never be posted |
+| Equivalence partitioning (EP) | One value stands for a group the app treats the same way | Feedback images: JPG or PNG accepted, anything else refused |
+| Boundary value analysis (BVA) | Test at each limit and just past it | Feedback: 5,000 characters, then 5,001; exactly 5 MB, then one byte more |
+| Decision table | Every combination of conditions, with its outcome | A file that breaks two rules at once: which reason the user sees |
+| State transition | Test each allowed move, and the moves that must be refused | A rejected payment must never be posted |
+
+</details>
 
 ### One worked example: feedback limits
 
@@ -57,7 +58,8 @@ Feedback opens the user's own email app, and the dialog first checks what the us
 | Test conditions | An empty message is not sent · a GIF is refused · over 5 MB is refused · a 4th image is not added · a file that breaks two rules gives the type reason |
 | Test cases | `TC-PRV-10` for the limits; `TC-PRV-07` for a valid message opening the email app |
 
-One written out:
+<details class="fold" markdown>
+<summary>One test case, written out <span class="fold__n">TC-PRV-10</span></summary>
 
 <div class="aside" markdown>
 **TC-PRV-10 · Feedback form: message and screenshot limits**
@@ -71,6 +73,8 @@ One written out:
 5. Drop anim.gif, then big.gif. *Expected:* both refused: "only JPG or PNG images". big.gif gets the type reason, not the size one: type is checked first.
 6. Choose a.jpg and b.png, then paste d.png. *Expected:* the first two are added; d.png is refused: "At most 3 images: d.png was not added".
 </div>
+
+</details>
 
 The other cases follow the same shape. They are all in the download below.
 

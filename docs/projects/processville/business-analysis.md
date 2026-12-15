@@ -35,7 +35,8 @@ Each chapter follows one real banking process, and the rules the bank obeys are 
   <div class="chain--end"><span class="chain__n">4</span><strong>Rules, stories, use cases</strong>Rules with examples; stories with Given, When, Then; use cases with their alternatives.</div>
 </div>
 
-### What the requirements cover
+<details class="fold" id="what-the-requirements-cover" markdown>
+<summary>What the requirements cover <span class="fold__n">4 areas</span></summary>
 
 | Area | What it is for | Count |
 |---|---|---|
@@ -46,13 +47,18 @@ Each chapter follows one real banking process, and the rules the bank obeys are 
 
 Out of scope: whether each lesson is correct banking, which is checked separately, and making money from it.
 
-### The words I use
+</details>
+
+<details class="fold" id="the-words-i-use" markdown>
+<summary>The words I use <span class="fold__n">3 terms</span></summary>
 
 | Term | Meaning |
 |---|---|
 | Business rule | A rule the bank obeys whatever the screen, such as "a rejected payment posts nothing" |
 | Double entry | Each transaction posts at least one debit and one credit of equal total |
 | Seed | The starting number that makes a simulated day replay exactly |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

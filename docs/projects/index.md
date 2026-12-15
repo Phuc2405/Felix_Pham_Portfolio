@@ -7,19 +7,26 @@ hide:
 
 # Projects
 
-One case study from work, the products I build on my own, and one requirements study. Open a project to see what is inside it and what each role did. Or see the same pages <a href="../tags/">by role</a>, such as <a href="../tags/#business_analysis">Business analysis</a> or <a href="../tags/#quality_assurance">Quality assurance</a>.
+Two case studies, one of them from work, and the products I build on my own. Open a project to see what is inside it and what each role did. Or see the same pages <a href="../tags/">by role</a>, such as <a href="../tags/#business_analysis">Business analysis</a> or <a href="../tags/#quality_assurance">Quality assurance</a>.
 
-## Work case study
+## Case studies
 
-<p class="group-note">From my job as IT Business Analyst and Tester, 2024 to 2025. Written at a methodology level to respect my non-disclosure agreement.</p>
+<p class="group-note">UPH Transit Payments is from my job as IT Business Analyst and Tester, 2024 to 2025, written at a methodology level to respect my non-disclosure agreement. Haven is a fictional product, used to practise the full requirements method; an app built from it runs on my machine and is not released.</p>
 
-<div class="cards cards--projects cards--wide">
+<div class="cards cards--projects">
 
   <a class="card" href="uph-transit/">
     <span class="label">Work case study</span>
     <span class="card__title">UPH Transit Payments</span>
     <span class="card__text">Tap-on, tap-off bank card payments for city transit, and how to recover a fare when the card is declined after the ride.</span>
     <span class="card__roles">Business analysis · Quality assurance · System development</span>
+  </a>
+
+  <a class="card" href="haven/">
+    <span class="label">BA case study</span>
+    <span class="card__title">Haven</span>
+    <span class="card__text">Requirements for a judgment-free emotional check-in companion, including how it hands a person in crisis to real help.</span>
+    <span class="card__roles">Business analysis</span>
   </a>
 
 </div>
@@ -49,21 +56,6 @@ One case study from work, the products I build on my own, and one requirements s
     <span class="card__title">Home-service marketplace</span>
     <span class="card__text">Customers book a repair or cleaning job, providers accept it, and the app keeps the price and the money flow honest.</span>
     <span class="card__roles">Product · Business analysis · System development · Quality assurance</span>
-  </a>
-
-</div>
-
-## BA case study
-
-<p class="group-note">A fictional product, used to practise the full requirements method. An app built from it runs on my machine and is not released.</p>
-
-<div class="cards cards--projects cards--wide">
-
-  <a class="card" href="haven/">
-    <span class="label">BA case study</span>
-    <span class="card__title">Haven</span>
-    <span class="card__text">Requirements for a judgment-free emotional check-in companion, including how it hands a person in crisis to real help.</span>
-    <span class="card__roles">Business analysis</span>
   </a>
 
 </div>

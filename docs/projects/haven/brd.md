@@ -38,7 +38,8 @@ I framed the problem, drew a hard line around what Haven must never do, and wrot
   <div class="chain--end"><span class="chain__n">5</span><strong>Crisis rules</strong>When normal chat stops.</div>
 </div>
 
-### The problem, and what Haven is not
+<details class="fold" id="the-problem-and-what-haven-is-not" markdown>
+<summary>The problem, and what Haven is not <span class="fold__n">3 pain points</span></summary>
 
 | Pain point | What it means |
 |---|---|
@@ -48,7 +49,10 @@ I framed the problem, drew a hard line around what Haven must never do, and wrot
 
 **Haven is not** a licensed therapist. It gives no diagnosis and no medical advice, and it is no substitute for professional care. It listens, reflects and, when needed, points to real help. This one line drives most of the scope and the non-functional requirements.
 
-### Who it is for
+</details>
+
+<details class="fold" id="who-it-is-for" markdown>
+<summary>Who it is for <span class="fold__n">3 personas</span></summary>
 
 | Persona | Who | What they need |
 |---|---|---|
@@ -56,7 +60,10 @@ I framed the problem, drew a hard line around what Haven must never do, and wrot
 | The Stigma-Avoidant | Raised to see feelings as weakness; hides them | Anonymity, or they stay away |
 | The Late-Night Overthinker | Feelings peak at 11 pm to 3 am, when all is closed | Help now, with no booking |
 
-### What is in scope, and what stays out
+</details>
+
+<details class="fold" id="what-is-in-scope-and-what-stays-out" markdown>
+<summary>What is in scope, and what stays out <span class="fold__n">5 rows</span></summary>
 
 | In scope | Out of scope |
 |---|---|
@@ -66,7 +73,10 @@ I framed the problem, drew a hard line around what Haven must never do, and wrot
 | Crisis detection that shows real help lines | Human moderation: no crisis team stands behind it |
 | Disclaimers always in view, including a "portfolio demo" notice | Social or multi-user features: private and one-to-one on purpose |
 
-### Requirements, in plain words
+</details>
+
+<details class="fold" id="requirements-in-plain-words" markdown>
+<summary>Requirements, in plain words <span class="fold__n">4 groups</span></summary>
 
 A **functional requirement** says what Haven shall do. A **non-functional requirement** says how well: privacy, safety, speed, access. A **business rule** is a rule the system must follow whatever the user writes.
 
@@ -77,7 +87,10 @@ A **functional requirement** says what Haven shall do. A **non-functional requir
 | Trust and privacy | `REQ-CHAT-04`, `07`, `08` | Mood log on the device; disclaimer first and always; clear the history at any time |
 | How well | `NFR-01` to `07` | Privacy, safety, availability, speed, accessibility, data minimisation, auditability |
 
-### The crisis rules
+</details>
+
+<details class="fold" id="the-crisis-rules" markdown>
+<summary>The crisis rules <span class="fold__n">5 rules</span></summary>
 
 The highest-risk part of the product. Each rule is written so a test can prove it, instead of trusting the conversation engine to handle it.
 
@@ -88,6 +101,8 @@ The highest-risk part of the product. Each rule is written so a test can prove i
 | `BR-03` | Rather warn too often than miss: an unneeded warning is acceptable, a missed crisis is not |
 | `BR-04` | Whatever the user asks, Haven never diagnoses, gives medical advice or makes clinical claims |
 | `BR-05` | Help lines are real and current, checked at the source (for example Lifeline Australia 13 11 14), never made up by the system |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

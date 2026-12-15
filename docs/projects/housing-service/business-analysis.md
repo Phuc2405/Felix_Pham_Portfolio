@@ -31,24 +31,28 @@ I read the rules out of the code as it stands, wrote each one down with the func
 ## How I analysed it
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Who takes part</strong>Each party's job, and what it may not do.</div>
+  <div><span class="chain__n">1</span><strong>Who takes part</strong>Each party's job.</div>
   <div><span class="chain__n">2</span><strong>The booking's steps</strong>Each state, and who may move it on.</div>
   <div><span class="chain__n">3</span><strong>The checks</strong>Why a press is refused, in one order.</div>
   <div><span class="chain__n">4</span><strong>Business rules</strong>One line each, traced to the code.</div>
   <div class="chain--end"><span class="chain__n">5</span><strong>Open questions</strong>What the code does not decide yet.</div>
 </div>
 
-### Who takes part
+<details class="fold" id="who-takes-part" markdown>
+<summary>Who takes part <span class="fold__n">5 parties</span></summary>
 
-| Party | What it does | What it may not do |
-|---|---|---|
-| Customer | Searches, books a slot, follows the job, pays the provider in cash, reviews | See the app's fee, or book their own service |
-| Provider | Accepts or declines, moves the job along, tops up a wallet, replies to reviews | Change the price, or credit their own wallet |
-| The app | Shows only the buttons a booking allows, and estimates the price | Write a booking directly: every change goes through the server |
-| The server | Checks every change again, fixes the price, takes the fee, writes the notifications | Hold the customer's money |
-| The bank | Confirms a wallet top-up by its transfer code (not connected yet: a button stands in for it in the demo) | Credit the same transfer twice |
+| Party | What it does |
+|---|--- |
+| Customer | Searches, books a slot, follows the job, pays the provider in cash, reviews |
+| Provider | Accepts or declines, moves the job along, tops up a wallet, replies to reviews |
+| The app | Shows only the buttons a booking allows, and estimates the price |
+| The server | Checks every change again, fixes the price, takes the fee, writes the notifications |
+| The bank | Confirms a wallet top-up by its transfer code (not connected yet: a button stands in for it in the demo) |
 
-### The booking's steps
+</details>
+
+<details class="fold" id="the-bookings-steps" markdown>
+<summary>The booking's steps <span class="fold__n">6 states</span></summary>
 
 A booking moves forward one step at a time: no skipping and no going back. Completed and cancelled are final.
 
@@ -61,7 +65,10 @@ A booking moves forward one step at a time: no skipping and no going back. Compl
 | Completed | The fee leaves the wallet; the customer may review | Nobody |
 | Cancelled | Stopped before work began; no fee | Nobody |
 
-### The checks on every change
+</details>
+
+<details class="fold" id="the-checks-on-every-change" markdown>
+<summary>The checks on every change <span class="fold__n">5 checks</span></summary>
 
 Every change runs the same checks in the same order, and each refusal has a name the app can explain.
 
@@ -77,7 +84,10 @@ Accept adds two more: the time must not clash with another accepted job, and the
 
 **Each check is drawn step by step** in [the process flows](#the-process-flows) below.
 
-### Business rules and open questions
+</details>
+
+<details class="fold" id="business-rules-and-open-questions" markdown>
+<summary>Business rules and open questions <span class="fold__n">4 groups</span></summary>
 
 A **business rule** is one sentence the system must always obey, with the function in the code that enforces it. An **open question** is a case the code does not answer yet, written with why it matters and a proposal.
 
@@ -87,6 +97,8 @@ A **business rule** is one sentence the system must always obey, with the functi
 | Search, privacy, reviews | Who appears, what is public, who may review | BR-12 to 19 |
 | Editing, notifications, chat | What can change, who is told, who may message | BR-20 to 23 |
 | Money and the wallet | Cash, the fee, top-ups, the balance | BR-24 to 31 |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

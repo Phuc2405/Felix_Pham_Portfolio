@@ -64,7 +64,8 @@ There are two builds that share one set of calculation rules, and two gates that
   <div><span class="chain__n">5</span><strong>Public web app</strong>Promoted only after my sign-off.</div>
 </div>
 
-### How it got here
+<details class="fold" id="how-it-got-here" markdown>
+<summary>How it got here <span class="fold__n">6 dates</span></summary>
 
 <div class="timeline">
   <div class="tl-item"><div class="tl-date">30 Nov 2026</div><div><div class="tl-title">Three complaints from the first real user</div><p>Changing screens lagged, lessons only repeated the book, and the breathing voice sounded like a robot. Each became a requirement with a measure.</p></div></div>
@@ -74,6 +75,8 @@ There are two builds that share one set of calculation rules, and two gates that
   <div class="tl-item"><div class="tl-date">10 Dec 2026</div><div><div class="tl-title">Solar terms and moon days</div><p>New calendar card. Term dates matched a reference calendar on all 7,200 dates from 1900 to 2199.</p></div></div>
   <div class="tl-item"><div class="tl-date">11 Dec 2026</div><div><div class="tl-title">Decision: hold no personal data at all</div><p>The notebook moves into the visitor's own browser, with export to a file. In preview, waiting for my sign-off.</p></div></div>
 </div>
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

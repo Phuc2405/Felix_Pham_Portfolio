@@ -19,9 +19,7 @@ The rider is through the gate before the bank answers, so a tap is not pass or f
 
 <div class="facts">
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the state diagrams</div></div>
-  <div class="fact"><div class="fact__num">4</div><div class="fact__label">test design techniques, each picked for what the requirement looks like</div></div>
   <div class="fact"><div class="fact__num">40</div><div class="fact__label">test cases, one per branch, traced in the RTM</div></div>
-  <div class="fact"><div class="fact__num">5</div><div class="fact__label">gaps the suite does not cover yet, each with the test to add</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -36,16 +34,19 @@ The rider is through the gate before the bank answers, so a tap is not pass or f
   <div class="chain--end"><span class="chain__n">5</span><strong>Test cases</strong>Precondition, steps, expected message.</div>
 </div>
 
-Every failure path gets its own test, not only the happy one: missing fields, the wrong state, a caller from outside the network, a repeated request. Payment APIs fail in specific, auditable ways, so the RTM stays close to one branch, one test.
+Every failure path gets its own test, not only the happy one: missing fields, the wrong state, a caller from outside the network, a repeated request.
 
-### The techniques, in plain words
+<details class="fold" markdown>
+<summary>The techniques, in plain words <span class="fold__n">4 techniques</span></summary>
 
 | Technique | What it means | Where I used it here |
 |---|---|---|
-| Equivalence partitioning (EP) | Split the inputs into groups the system treats the same way; one value stands for its whole group | Decline codes: Soft or Hard. Callers: inside or outside the transit network |
-| Boundary value analysis (BVA) | Test at each limit and just past it, where mistakes hide | Soft declines: the last allowed retry, and the one after it. Refunds: the full amount, and more than was captured |
-| Decision table | List every combination of conditions and the outcome each one must give | First Ride Risk: has recovery failed, is the code eligible, has it been done already |
-| State transition | Draw every state and the moves allowed between them; test each move, and try the moves that must be refused | A trip payment and a debt. Example: Final Tap on a voided trip must be refused |
+| Equivalence partitioning (EP) | One value stands for a group the system treats the same way | Decline codes: Soft or Hard |
+| Boundary value analysis (BVA) | Test at each limit and just past it | The last allowed Soft retry, and the one after it |
+| Decision table | Every combination of conditions, with its outcome | First Ride Risk: recovery failed, code eligible, already done |
+| State transition | Test each allowed move, and the moves that must be refused | Final Tap on a voided trip must be refused |
+
+</details>
 
 ### One worked example: First Ride Risk
 
@@ -53,13 +54,14 @@ When automatic Debt Recovery fails, some decline codes let the operator still co
 
 | Step | What it looks like |
 |---|---|
-| Requirement | `REQ-TRN-04` Grant FRR only after a failed Debt Recovery with an eligible reason code, and reject invalid, duplicate or ineligible requests |
-| Analysis | Three facts decide the answer: has Debt Recovery failed, is its code one of the eight eligible, has FRR already been done. The request itself can also be incomplete, for an unknown transaction, or from a caller outside the network |
-| Technique | A decision table for the three facts; state transition for "already done" and "already recovered"; EP for the caller |
-| Test conditions | Success · missing field · FRR already done · code not eligible · Debt Recovery already succeeded · unknown transaction · caller outside the network |
+| Requirement | `REQ-TRN-04` Grant FRR only after a failed Debt Recovery with an eligible code; refuse every other request |
+| Analysis | Three facts decide: has Debt Recovery failed, is its code one of the eight eligible, has FRR been done already. The request can also be incomplete, unknown, or from outside the network |
+| Technique | Decision table for the three facts; state transition for "already done" and "already recovered"; EP for the caller |
+| Test conditions | Success · missing field · already done · code not eligible · already recovered · unknown transaction · outside caller |
 | Test cases | `TC-021` to `TC-027`, one per condition |
 
-One of the seven, written out:
+<details class="fold" markdown>
+<summary>One of the seven, written out <span class="fold__n">TC-024</span></summary>
 
 <div class="aside" markdown>
 **TC-024 · FRR Failed: previous Debt Recovery's code not on the FRR-eligible list**
@@ -72,13 +74,15 @@ One of the seven, written out:
 
 The other 39 follow the same shape. They are all in the download below.
 
+</details>
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
 
 ### The test diagrams
 
-How the tests are designed, how they trace back, and the two state models they walk. Click a diagram to open it over the page, then zoom and drag.
+Click a diagram to open it over the page, then zoom and drag.
 
 === "Test design"
 

@@ -37,7 +37,8 @@ Any day can be replayed exactly from its seed, every finished payment posts bala
   <div class="chain--end"><span class="chain__n">4</span><strong>Device</strong>Progress and records saved in the browser. Nothing else leaves it.</div>
 </div>
 
-### The stack
+<details class="fold" id="the-stack" markdown>
+<summary>The stack <span class="fold__n">6 layers</span></summary>
 
 | Layer | Choice | Why |
 |---|---|---|
@@ -47,6 +48,8 @@ Any day can be replayed exactly from its seed, every finished payment posts bala
 | Data | The browser's own storage | Nothing personal leaves the device |
 | Hosting | Vercel, static files only | Strict security headers; instant rollback |
 | Tests | Vitest, fast-check, Playwright | Rules checked with thousands of generated cases, not a handful |
+
+</details>
 
 ### One worked example: an account that must really be gone
 
@@ -77,22 +80,6 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
     **Shows:** every key the app keeps in the browser, and the old account keys it removes on every start.
 
     [![Data on the device: learning keys, game keys, interface keys, and old keys removed on start](../../images/processville-local-data.svg){ .flow loading=lazy }](../../images/processville-local-data.svg "Open full size")
-
-<details class="fold" markdown>
-<summary>Where each requirement lives <span class="fold__n">8 rows</span></summary>
-
-| Requirement | In the code | Test cases |
-|---|---|---|
-| `REQ-SIM2` Balanced double entry | The ledger in the simulation engine | TC-SIM-01, 03 |
-| `REQ-SIM3` A day replays from its seed | The engine's clock and arrivals | Developer's unit tests |
-| `REQ-GM3` Your records | The game's records module | TC-PRV-06 |
-| `REQ-ACC2` Old account keys removed | The app's start-up | TC-PRV-05, 11 |
-| `REQ-FB1` Feedback by email | The feedback dialog and its mail builder, with the limits | TC-PRV-07, 10 |
-| `REQ-SEC1` Own site only | The hosting config's security headers | TC-PRV-01, 02 |
-| `REQ-PERF1` First-load budget | A size test on the build, and a 3D budget test | Developer's unit tests |
-| `REQ-PERF2` Under load | A stress test of 100,000 transactions | TC-SIM-03 |
-
-</details>
 
 <details class="fold" markdown>
 <summary>Design and safety choices <span class="fold__n">6 rows</span></summary>

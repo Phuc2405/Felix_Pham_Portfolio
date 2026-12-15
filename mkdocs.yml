@@ -41,6 +41,9 @@ nav:
           - Business analysis: projects/uph-transit/ba.md
           - Quality assurance: projects/uph-transit/qa.md
           - System development: projects/uph-transit/engineering.md
+      - Haven:
+          - projects/haven/index.md
+          - Business analysis: projects/haven/brd.md
       - Processville:
           - projects/processville/index.md
           - Product: projects/processville/product.md
@@ -63,9 +66,6 @@ nav:
           - Business analysis: projects/housing-service/business-analysis.md
           - System development: projects/housing-service/engineering.md
           - Quality assurance: projects/housing-service/qa.md
-      - Haven:
-          - projects/haven/index.md
-          - Business analysis: projects/haven/brd.md
       - Astrology trend radar: projects/astrology-trends/index.md
 
 not_in_nav: |

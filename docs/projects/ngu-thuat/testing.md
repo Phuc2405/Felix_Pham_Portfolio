@@ -50,7 +50,8 @@ A second round added privacy flows on the web app (TC-R2-01 to 14) after the leg
   <div class="chain--end"><span class="chain__n">5</span><strong>Defect or pass</strong>A defect goes to the role that owns the fix.</div>
 </div>
 
-### Where it ran
+<details class="fold" id="where-it-ran" markdown>
+<summary>Where it ran <span class="fold__n">5 environments</span></summary>
 
 | Environment | Screen | Suites | Result |
 |---|---|---|---|
@@ -61,6 +62,8 @@ A second round added privacy flows on the web app (TC-R2-01 to 14) after the leg
 | Safari on iOS, Chrome on Android | Real phones | Web app: sign in, chart, hexagram, rotate | <span class="st st--wait">Not run</span> |
 
 No real personal data was used in any run.
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

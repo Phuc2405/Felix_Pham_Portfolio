@@ -52,7 +52,8 @@ My first version started from a list of topics made in advance. It only saw what
   <div><span class="label">A topic</span><p>A cell in an expert's grid. For example: one star in one palace of a Zi Wei chart. Precise, but invisible to anyone who does not already know the grid.</p></div>
 </div>
 
-### Terms used on this page
+<details class="fold" id="terms-used-on-this-page" markdown>
+<summary>Terms used on this page <span class="fold__n">4 terms</span></summary>
 
 | Term | What it means |
 |---|---|
@@ -60,6 +61,8 @@ My first version started from a list of topics made in advance. It only saw what
 | Views per day | Views divided by the days since upload, so new and old videos can be compared |
 | Lift | How much more often titles with a word land in the top fifth by views per day |
 | Gap | A topic that draws viewers while few videos cover it |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 

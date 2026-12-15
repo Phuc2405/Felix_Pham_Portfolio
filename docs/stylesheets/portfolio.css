@@ -95,6 +95,10 @@
 /* The header always shows the site name; the page's own title is not repeated beside the tabs. */
 .md-header__title .md-header__topic:first-child { opacity: 1 !important; transform: none !important; pointer-events: auto !important; transition: none; }
 .md-header__title .md-header__topic + .md-header__topic { display: none; }
+/* The name is the way back to the first page. */
+.md-header__title a.md-header__home { color: inherit; text-decoration: none; cursor: pointer; transition: color 0.18s var(--ease); }
+.md-header__title a.md-header__home:hover { color: var(--accent); }
+.md-header__title a.md-header__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 /* Wide screens: the three tabs sit in the header row, next to the name, not on a row of their own. */
 @media screen and (min-width: 76.25em) {
   .md-header .md-tabs { position: absolute; top: 0; left: 0; right: 0; height: 2.4rem; background: transparent; border-bottom: 0; overflow: visible; pointer-events: none; }
@@ -679,9 +683,21 @@
 .md-content { transition: opacity 0.16s ease, transform 0.16s ease; }
 .is-leaving .md-content { opacity: 0; transform: translateY(6px); }
 
+/* "Table of contents" changes with the page: its lines leave with the old page and come in one after
+   another with the new one; the title stays where it is (owner 2026-12-15) */
+@keyframes toc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.md-sidebar--secondary .md-nav--secondary > .md-nav__list { transition: opacity 0.16s ease, transform 0.16s ease; }
+.is-leaving .md-sidebar--secondary .md-nav--secondary > .md-nav__list { opacity: 0; transform: translateY(6px); }
+.md-sidebar--secondary .md-nav--secondary .md-nav__list .md-nav__link {
+  animation: toc-in 0.42s var(--ease) both;
+  animation-delay: calc(0.08s + min(var(--i, 0), 16) * 0.028s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .md-content__inner > *, .cards > *, .sheet__body > * { animation: none; }
+  .md-sidebar--secondary .md-nav--secondary .md-nav__list .md-nav__link { animation: none; }
   .md-content, .md-typeset .card, .md-typeset .btn, .sheet-veil { transition: none; }
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__list { transition: none; }
   .md-typeset a.card::before, .md-typeset .card--open::before { transition: none; }
 }
 
@@ -698,3 +714,45 @@
 .md-typeset table:has(img.ex) th:nth-child(3) { width: 45%; }
 /* phone: the table keeps a readable width and scrolls sideways */
 @media (max-width: 44.9375em) { .md-typeset table:has(img.ex) { width: 40rem; max-width: none; } }
+
+/* ---------- Phone: nothing to scroll sideways (owner 2026-12-15) ---------- */
+@media (max-width: 600px) {
+  /* a table is one block per row; each cell sits under its column's name (portfolio.js sets data-label) */
+  .md-typeset .md-typeset__scrollwrap:has(table[data-stack]) { overflow: visible; margin-left: 0; margin-right: 0; }
+  .md-typeset .md-typeset__table:has(table[data-stack]) { display: block; padding: 0; }
+  .md-typeset table[data-stack]:not([class]) { display: block; width: 100%; background: none; border: 0; border-radius: 0; font-size: 0.74rem; }
+  .md-typeset table[data-stack]:not([class]) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .md-typeset table[data-stack]:not([class]) tbody { display: block; }
+  .md-typeset table[data-stack]:not([class]) tr { display: block; margin: 0 0 0.5rem; padding: 0.55rem 0.8rem 0.6rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .md-typeset .fold__body table[data-stack]:not([class]) tr { background: var(--paper); }
+  .md-typeset table[data-stack]:not([class]) td,
+  .md-typeset .fold__body table[data-stack]:not([class]) td,
+  .md-typeset .fold__body table[data-stack]:not([class]) td:first-child { display: block; min-width: 0; width: auto; padding: 0.2rem 0; border: 0; line-height: 1.5; }
+  .md-typeset table[data-stack]:not([class]) td[data-empty] { display: none; }
+  .md-typeset table[data-stack]:not([class]) td[data-label]::before { content: attr(data-label); display: block; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .md-typeset table[data-stack]:not([class]) td:first-child { font-size: 0.8rem; font-weight: 600; }
+
+  /* skills: one block per skill, the projects that show it as links under it, in place of seven tick columns */
+  .matrix-wrap { overflow: visible; }
+  .md-typeset table.matrix { display: block; min-width: 0; }
+  .md-typeset .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .md-typeset .matrix tbody { display: block; }
+  .md-typeset .matrix tr { display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .md-typeset .matrix tr.matrix__group { padding: 1rem 0 0.3rem; border-bottom: 0; }
+  .md-typeset .matrix tr.matrix__group td { padding: 0; }
+  .md-typeset .matrix tr.matrix__group span { position: static; }
+  .md-typeset .matrix td,
+  .md-typeset .matrix td:first-child,
+  .md-typeset .matrix td:nth-child(2) { display: block; position: static; width: auto; min-width: 0; padding: 0; border: 0; background: none; }
+  .md-typeset .matrix td:first-child, .md-typeset .matrix td:nth-child(2) { flex: 1 1 100%; }
+  .md-typeset .matrix td:nth-child(2) { font-size: 0.74rem; margin-bottom: 0.2rem; }
+  .md-typeset .matrix td.matrix__tick:empty { display: none; }
+  .md-typeset .matrix td.matrix__tick a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.2rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 1rem; font-size: 0.7rem; font-weight: 600; }
+  .md-typeset .matrix td.matrix__tick a[data-p]::after { content: attr(data-p); color: var(--ink); font-weight: 500; }
+
+  /* the step chain runs down the page: full-width steps, the joining line under each */
+  .chain { flex-direction: column; gap: 0; }
+  .chain > div { flex: 0 0 auto; margin: 0 0 0.8rem; }
+  .chain > div::after { left: 1.3rem; top: 100%; width: 1px; height: 0.8rem; }
+  .chain > div:last-child { margin-bottom: 0; }
+}
