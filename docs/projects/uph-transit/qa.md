@@ -15,7 +15,7 @@ tags:
 
 ## In short
 
-The rider is through the gate before the bank answers, so a tap is not pass or fail: it moves through states. I drew those states as two state diagrams and wrote one test case per branch: 40 test cases traced to 7 requirements, and 5 gaps named with the test to add for each.
+The rider is through the gate before the bank answers, so a tap is not pass or fail: it moves through states. I drew those states as two state diagrams and wrote one test case per branch: 40 test cases traced to 7 requirements.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the state diagrams</div></div>
@@ -82,7 +82,7 @@ The other 39 follow the same shape. They are all in the download below.
 
 ### The test diagrams
 
-Click a diagram to open it over the page, then zoom and drag.
+TC numbers are the 40 test cases in the pack below. Click a diagram to open it over the page, then zoom and drag.
 
 === "Test design"
 
@@ -96,17 +96,17 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Traceability"
 
-    **Shows:** each requirement, and the test cases, whole rides and gap tests that cover it. The 40 test cases are in the pack below; the whole rides and gap tests were written later, for the simulation.
+    **Shows:** each requirement, and the test cases that cover it.
 
     <div class="wide" markdown>
 
-    [![Traceability: each requirement to its test cases, whole rides and gap tests](../../images/uph-transit-qa-traceability.svg){ .flow loading=lazy }](../../images/uph-transit-qa-traceability.svg "Open full size")
+    [![Traceability: each requirement to its test cases](../../images/uph-transit-qa-traceability.svg){ .flow loading=lazy }](../../images/uph-transit-qa-traceability.svg "Open full size")
 
     </div>
 
 === "Trip states"
 
-    **Shows:** every state a trip payment can be in. Each move carries the test cases that walk it; dashed rose moves must be refused, and are tested too.
+    **Shows:** every state a trip payment can be in. A move that has a test case carries its number; dashed rose moves must be refused, and have their own test cases.
 
     <div class="wide" markdown>
 
@@ -116,7 +116,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Debt states"
 
-    **Shows:** what happens to a declined fare, and when the card is on the deny list, with the test cases on each move and the refused moves. A successful First Ride Risk does not lift the block: the card stays on the deny list until the rider pays, and the rider can pay at any time.
+    **Shows:** what happens to a declined fare, and when the card is on the deny list, with the test cases and the refused moves. A successful First Ride Risk does not lift the block: the card stays on the deny list until the rider pays, and the rider can pay at any time.
 
     <div class="wide" markdown>
 
@@ -141,24 +141,9 @@ A caller outside the network always gets the generic "Transaction not found", so
 
 </details>
 
-<details class="fold" markdown>
-<summary>What the suite does not cover yet <span class="fold__n">5 gaps</span></summary>
-
-| Gap | Risk if untested | Test to add |
-|---|---|---|
-| Fare amount: zero, negative, over the aggregation cap | A bad fare reaches the bank, or a fare bug goes unseen | Negative cases for each |
-| The same request sent twice | A client retry charges the rider twice | Replay a request; only one transaction exists |
-| Partial refund, or a refund above the captured amount | Over-refund in a fare dispute | Partial refund is accepted; too large is refused |
-| Deny list after FRR, and paying after a failed recovery | A card unblocked without payment, or a rider who wants to pay locked out | Gate refuses the card after FRR; paying lifts the block |
-| A tap request without its chip data (EMV) | A tap that cannot be proved to come from the real card reaches the bank | First Tap, and a debt paid by tapping, are refused before the bank is asked |
-
-On the simulation I later wrote test cases for the first four (GAP-01 to GAP-10), one for a Hard decline at the first tap (GAP-11), and two for a tap without its chip data (GAP-12, GAP-13).
-
-</details>
-
 ## Download
 
-The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, the eight FRR-eligible codes and the gap list. The diagrams come as PNG pictures anyone can open.
+The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, and the eight FRR-eligible codes. The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

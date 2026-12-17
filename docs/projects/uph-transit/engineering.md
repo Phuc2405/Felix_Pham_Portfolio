@@ -45,7 +45,7 @@ After the engagement I turned the case study into a browser simulation: pick one
 | Gap in the case study | Dead end for whom? If the rider wants to pay, can they? The case study did not say |
 | Rule built in | Dead end for automatic collection only. The rider can always pay by cash, card or online, and paying lifts the block |
 | In the transition table | Three new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
-| Full rides that cover it | JRN-15 to 17. In JRN-15 the bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
+| Tried on the simulation | The bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
 
 <details class="fold" markdown>
