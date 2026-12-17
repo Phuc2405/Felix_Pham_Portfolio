@@ -15,130 +15,87 @@ tags:
 
 ## In short
 
-Less than I had. A walk-through as a first-time user counted 73 items in the side menu and nine names only an insider would understand.
-
-I cut each learning screen to one main action and one order: summary, then the book, then try it yourself. No quizzes on reading screens. Nothing was deleted: things were renamed, grouped, or moved one click away.
+The goal: the app is simple and clear to read and learn from, even for someone new to these arts. I broke that goal into five things that must be true, walked the app as a newcomer, and changed it under each one by renaming, grouping and folding rather than cutting.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">73</div><div class="fact__label">items visible in the side menu before the audit</div></div>
-  <div class="fact"><div class="fact__num">9 of 14</div><div class="fact__label">menu names a newcomer could not guess the meaning of</div></div>
-  <div class="fact"><div class="fact__num">16</div><div class="fact__label">opportunities scored with RICE, 8 of them shipped</div></div>
-  <div class="fact"><div class="fact__num">0</div><div class="fact__label">features removed</div></div>
+  <div class="fact"><div class="fact__num">1</div><div class="fact__label">goal: an app that is simple and clear to read and learn from</div></div>
+  <div class="fact"><div class="fact__num">5</div><div class="fact__label">things that must be true for it, none overlapping</div></div>
+  <div class="fact"><div class="fact__num">17</div><div class="fact__label">things done under them, all live in the app</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
 
-## How I went about it
+## From the goal down
 
-<div class="cols2">
-  <div><span class="label">Who it is for</span><p>Someone teaching themselves the Mountain art and the I Ching from books, new to the vocabulary.</p><p><strong>The job, in their words:</strong> when I open a lesson, I want to look at one picture and understand what the idea is, where it sits in the body and how to do it, so I can keep going without reading a page of text.</p></div>
-  <div><span class="label">What counts as success</span><p><strong>North Star:</strong> lesson steps finished per week, target 10 or more.</p><p>It is not measured yet. Until it is, I track things I can count on the screen: how far down the main button sits, and how many controls are visible at once.</p></div>
+Read left to right: the goal, the five things that must be true for it, and each thing I did for them, one per box. Click the diagram to open it over the page, then zoom and drag.
+
+<div class="wide" markdown>
+
+[![From the goal down: the app is simple and clear to read and learn from. Know where to start: three plain buttons on Home, lessons numbered in study order, a guide button. See less at once: story first and commentary after, long lists become a drop-down, terms explain themselves. Read it with ease: text size, Vietnamese or English, lessons read aloud, four colour themes. Know where it comes from: every reason is shown, good days for one task, suited and avoid, the book is named. Keep it to yourself: no sign-up, a notebook on the device, print or save as PDF](../../images/ngu-thuat-product-goal-tree.svg){ .flow loading=lazy }](../../images/ngu-thuat-product-goal-tree.svg "Open full size")
+
 </div>
 
-The method had four steps.
+### How I went about it
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Walk it as a newcomer</strong>Open the app with no knowledge of the terms and try to start learning.</div>
-  <div><span class="chain__n">2</span><strong>Count</strong>A headless browser at 1400 by 900 counts every visible item and names.</div>
-  <div><span class="chain__n">3</span><strong>Classify</strong>Core, supporting, advanced, rare, or a duplicate of something else.</div>
-  <div><span class="chain__n">4</span><strong>Rank</strong>Reach times impact times confidence, divided by effort.</div>
-</div>
-
-Three things stood out.
-
-- **Names.** Nine of fourteen menu entries used poetic Sino-Vietnamese names. Their meaning was only in a small line of text that got cut off.
-- **Tools mixed with lessons.** Four menu entries were for whoever maintains the app, such as the model evaluation page.
-- **The chat panel of the study build.** Always open, it took about a quarter of the width at 1400 px, so the picture and the lesson had to stack.
-
-The audit was done on my private study build, which carries extra tools. The public app ships without the chat panel and the maintenance pages: it has no assistant and makes no AI call.
-
-<div class="aside" markdown>
-**What this is not.** The walk-through was done by me, following Don Norman's principles. No outside user has tested it yet. Trying it with three to five newcomers is on the backlog, and the audit says so on its first page.
+  <div><span class="chain__n">1</span><strong>Set the goal</strong>Who it is for, someone teaching themselves from the books, and the one job they come to do.</div>
+  <div><span class="chain__n">2</span><strong>Break it down</strong>The things that must be true for the goal, each separate from the others.</div>
+  <div><span class="chain__n">3</span><strong>Walk it fresh</strong>Open the app as if the terms were new; a browser script counts every item and name on screen.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Change the app</strong>Rename, group, fold or move one click away. Nothing is cut for clutter.</div>
 </div>
 
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
 
-<details class="fold" markdown>
-<summary>Audit findings and what I proposed <span class="fold__n">6 rows</span></summary>
+<details class="fold" id="every-change-traced-up-to-the-goal" markdown>
+<summary>Every change, traced up to the goal <span class="fold__n">17 changes</span></summary>
 
-Reach is the estimated number of times a newcomer opens the app in a week (10). Impact is 1 to 3, confidence 0 to 1, effort in days.
+One row per action, in the order of the tree above. Each example is a cut from the live app, with the change ringed; click it to see it full size.
 
-| # | What I saw | Kind | Proposal | RICE |
-|---|---|---|---|---|
-| P2 | Maintenance pages sit among the lessons | Advanced, rare | Group them under a folded "Tools" heading at the bottom of the menu | 40 |
-| P4 | Home opens with a large greeting; the way in is below it | Core | Put the way in first for a newcomer and shorten the greeting | 36 |
-| P1 | Names a newcomer cannot read | Core, wrong label | A plain-names mode on by default; the old name stays in the tooltip and can be switched back | 27 |
-| P3 | Study build: the chat panel takes space while learning | Supporting | Collapse it on learning screens; one button brings it back | 25.6 |
-| P5 | Menu tree open by default, two rows with the same name | Looks duplicated | Fold the tree; add the subject to the repeated name | 12 |
-| P6 | An old guided tour runs beside the new way in | Duplicate | The help button opens the new way in; the old tour moves to Tools | 8 |
-
-Order of work: P2, P4, P1, P3, P5, P6. After each one, count again.
-
-</details>
-
-<details class="fold" markdown>
-<summary>Backlog <span class="fold__n">16 rows</span></summary>
-
-| ID | Problem | Idea | Priority | Status |
-|---|---|---|---|---|
-| OPP-01 | Lesson screens carry too much text; the main action is pushed down | Large picture, one play button, a short step card; long text one click away | Must | Done |
-| OPP-02 | Breathing practice has no sound and does not say where the breath goes | Recorded Vietnamese voice, a soft bell, a small figure showing the path | Must | Done |
-| OPP-03 | The study path is hard to picture | A map of stages at the top and a large "next lesson" | Must | Done |
-| OPP-04 | Internal words on screen | Labels that follow the user's question; one-line explanations | Should | Done |
-| OPP-05 | Not clear which screen to start with | List screens in study order with a thumbnail and "start here" | Should | Done |
-| OPP-06 | Poetic names a newcomer cannot read | Plain-names mode by default | Must | Ready |
-| OPP-07 | Maintenance pages among lessons | Folded Tools group | Must | Ready |
-| OPP-08 | Study build: the chat panel takes a quarter of the width | Collapsed by default on learning screens | Should | Ready |
-| OPP-09 | Greeting above the way in | Way in first for a newcomer | Must | Ready |
-| OPP-10 | Open tree, repeated row name | Folded tree, clearer name | Could | Ready |
-| OPP-11 | Two tours | One way in; old tour under Tools | Could | Ready |
-| OPP-12 | Phone layout faults were only found when I happened to see them | A measuring suite at six widths after every round of changes | Must | Done |
-| OPP-13 | The web app saved birth dates with no notice, consent or delete button | Privacy notice, consent box, delete account | Must | Done |
-| OPP-14 | Nobody has tried it on a real phone | Three to five people try the web app on their own phone | Should | Idea |
-| OPP-15 | Cannot be installed on a phone; needs a connection | Installable web app that works offline | Could | Idea |
-| OPP-16 | Fonts loaded from a third party: slow on mobile data, shares the visitor's address | Serve fonts from the site | Should | Done |
+| What I did | How it works | Example |
+|---|---|---|
+| Three plain buttons on Home | Learn the Mountain art, draw a Zi Wei chart, cast a hexagram. Today's date and moon sit below | [![The home screen: three buttons, ringed](../../images/ngu-thuat-product/01-three-buttons.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/01-three-buttons.jpg "Open full size") |
+| Lessons numbered in study order | Four stages, from reading the classics to advanced rites; the first lesson says "Start here" | [![The four stages and the first lesson, marked Start here, ringed](../../images/ngu-thuat-product/02-study-order.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/02-study-order.jpg "Open full size") |
+| Guide button on every screen | The question mark starts a short tour | [![The guide button in the top bar, ringed](../../images/ngu-thuat-product/03-guide.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/03-guide.jpg "Open full size") |
+| Story first, commentary after | A lesson opens with a short story; the explanation follows, and a summary closes the set | [![The end of a story and the commentary under it, ringed](../../images/ngu-thuat-product/04-story-first.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/04-story-first.jpg "Open full size") |
+| Long lists become a drop-down | Stage, screen and lesson are picked from drop-downs instead of rows of buttons | [![The stage, screen and lesson drop-downs, ringed](../../images/ngu-thuat-product/05-drop-downs.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/05-drop-downs.jpg "Open full size") |
+| Terms explain themselves | Pointing at an underlined word shows what it means | [![An underlined word with its explanation open, ringed](../../images/ngu-thuat-product/06-terms.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/06-terms.jpg "Open full size") |
+| Text size A− and A+ | On every screen, remembered on the device | [![The text size buttons in the top bar, ringed](../../images/ngu-thuat-product/07-text-size.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/07-text-size.jpg "Open full size") |
+| Vietnamese or English | One switch in the top bar | [![The language switch in the top bar, ringed](../../images/ngu-thuat-product/08-language.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/08-language.jpg "Open full size") |
+| Lessons read aloud | A button beside the lesson | [![The Read aloud button beside the lesson, ringed](../../images/ngu-thuat-product/09-read-aloud.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/09-read-aloud.jpg "Open full size") |
+| Four colour themes | Vermilion and mist are light; night and stars are dark | [![The theme menu with its four themes, ringed](../../images/ngu-thuat-product/10-themes.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/10-themes.jpg "Open full size") |
+| Every reason is shown | A good or poor day lists each reason and its points | [![A day with its reasons and points, ringed](../../images/ngu-thuat-product/11-every-reason.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/11-every-reason.jpg "Open full size") |
+| Good days for one task | Pick one of 23 tasks, such as moving house or opening a business, and the 30 days are graded for it by the book | [![The task list set to moving house above the graded days, ringed](../../images/ngu-thuat-product/12-one-task.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/12-one-task.jpg "Open full size") |
+| Suited and avoid | Each day lists what the book says it suits and what to avoid; folk-almanac notes stay on a separate line | [![The Suited and Avoid lines of one day, ringed](../../images/ngu-thuat-product/13-suited-avoid.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/13-suited-avoid.jpg "Open full size") |
+| The book is named | The rules under the good-days card name the book and volume | [![The note that names the book and its volumes, ringed](../../images/ngu-thuat-product/14-book-named.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/14-book-named.jpg "Open full size") |
+| No sign-up, nothing sent | Every result is worked out in the browser | [![The line saying the birth date and task are not saved and not sent, ringed](../../images/ngu-thuat-product/15-not-saved.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/15-not-saved.jpg "Open full size") |
+| My notebook on the device | Export it to a file, import it on another device | [![The Export and Import buttons of My notebook, ringed](../../images/ngu-thuat-product/16-notebook.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/16-notebook.jpg "Open full size") |
+| Print or save as PDF | Only the chart or hexagram, without menus | [![The Print button above a chart, ringed](../../images/ngu-thuat-product/17-print.jpg){ .ex loading=lazy }](../../images/ngu-thuat-product/17-print.jpg "Open full size") |
 
 </details>
 
 <details class="fold" markdown>
-<summary>Measures <span class="fold__n">5 rows</span></summary>
+<summary>Readable on a phone <span class="fold__n">3 choices</span></summary>
 
-| ID | Type | Measure | Baseline | Target | Now |
-|---|---|---|---|---|---|
-| M-01 | North Star | Lesson steps finished per week | not measured | 10 or more | <span class="st st--wait">no data yet</span> |
-| M-02 | Input | Main button position and controls on the first screen | Orbit lesson: button at 2,132 px, 16 controls. Glossary: 37 controls. Study path: 521 controls | Button above 1,100 px; controls down 40% | <span class="st st--ok">1,052 px, 11 controls; 16; 108</span> |
-| M-03 | Guardrail | Quotes with a source | 100% | 100% | <span class="st st--ok">100%</span> |
-| M-04 | Guardrail | Time to open a screen | 1.7 s | under 0.3 s | <span class="st st--ok">under 0.15 s</span> |
-| M-05 | Guardrail | Blocking layout faults, phone and desktop | 7 | 0 | <span class="st st--ok">0</span> |
+| Choice | Why |
+|---|---|
+| The chart keeps its square; on a phone the pattern names move below it | The shape carries meaning, and names inside it were too small to press |
+| A lesson picture sits above the text instead of beside it | One column to read, with large text |
+| A script opens the main screens at six widths, 360 to 1920 px | A button that is cut or too small is caught before a visitor meets it |
 
 </details>
 
 <details class="fold" markdown>
-<summary>Decision log <span class="fold__n">4 rows</span></summary>
+<summary>Decisions <span class="fold__n">4 rows</span></summary>
 
-| Date | Decision | Instead of | Why |
-|---|---|---|---|
-| 30 Nov 2026 | Remove nothing in this round: rename, group, hide behind one click, change the default | Deleting screens | The user wanted it simpler, not smaller |
-| 30 Nov 2026 | More than three options become a drop-down; the book's text is folded; controls sit right under the picture | Rows of buttons | Feedback: confusing, too much text, options should be a drop-down |
-| 7 Dec 2026 | Phones use the web app; the desktop build stays on the desktop | Opening the desktop build to the home network | The desktop build answers only to its own machine, which is what keeps it safe |
-| 11 Dec 2026 | Hold no personal data: the notebook lives in the browser | Filing for a cross-border data transfer | A study tool does not need accounts enough to justify the filing |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Roadmap <span class="fold__n">now and next</span></summary>
-
-| Horizon | Theme | Item | Measure |
-|---|---|---|---|
-| Now | Less text, picture first | One shared layout for picture lessons | 60 words or fewer visible at once |
-| Now | Guided breathing | Voice and a breath path in the breathing timer | Minutes practised per day |
-| Now | See the way | Stage map on the study path | Time to reach the next lesson |
-| Now | Phone | Privacy notice and account deletion | Done |
-| Next | Easy start | Screens listed in study order | — |
-| Next | Phone | Real people on real phones; installable app | — |
+| Date | Decision | Why |
+|---|---|---|
+| 30 Nov 2026 | Remove nothing for clutter: rename, group, fold, change the default | The user wanted it simpler, not smaller |
+| 30 Nov 2026 | No quizzes on lesson screens | The user's words: "No need. Just learning, no asking" |
+| 30 Nov 2026 | More than three options become a drop-down | Rows of buttons were confusing |
+| 11 Dec 2026 | No accounts: the notebook lives in the browser | Keeping birth dates on a server abroad is a cross-border transfer under Luật 91/2025/QH15 |
 
 </details>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../ux/">UX design</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance</a><a href="../security/">Security and privacy</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../business-analysis/">Business analysis</a><a href="../engineering/">System development</a><a href="../testing/">Quality assurance</a><a href="../security/">Security and privacy</a></div>

@@ -15,7 +15,7 @@ tags:
 
 ## In short
 
-Behind one tap at the gate sit six parties, each working under card-scheme rules. I worked out who does what, mapped the six processes the business needs, and turned them into seven requirements and seven API operations for the payment hub, which the build and test teams worked from.
+Behind one tap at the gate sit six parties, each working under card-scheme rules. I worked out who does what, mapped the six processes the business needs, and turned them into seven requirements and one payment API for the hub, which the build and test teams worked from.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in three places: the station, the operator, the card payment side</div></div>

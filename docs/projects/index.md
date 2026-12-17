@@ -73,4 +73,11 @@ Two case studies, one of them from work, and the products I build on my own. Ope
     <span class="card__roles">Product · Data</span>
   </a>
 
+  <a class="card" href="study-assistant/">
+    <span class="label">Coming soon</span>
+    <span class="card__title">Study Assistant</span>
+    <span class="card__text">Turns lectures and books into summaries, answers and review questions that point back to the minute or page they come from.</span>
+    <span class="card__roles">System development · AI</span>
+  </a>
+
 </div>

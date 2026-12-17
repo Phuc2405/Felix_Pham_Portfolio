@@ -56,7 +56,6 @@ nav:
           - projects/ngu-thuat/index.md
           - Product: projects/ngu-thuat/product.md
           - Business analysis: projects/ngu-thuat/business-analysis.md
-          - UX design: projects/ngu-thuat/ux.md
           - System development: projects/ngu-thuat/engineering.md
           - Quality assurance: projects/ngu-thuat/testing.md
           - Security and privacy: projects/ngu-thuat/security.md
@@ -67,6 +66,7 @@ nav:
           - System development: projects/housing-service/engineering.md
           - Quality assurance: projects/housing-service/qa.md
       - Astrology trend radar: projects/astrology-trends/index.md
+      - Study Assistant: projects/study-assistant/index.md
 
 not_in_nav: |
   tags.md
