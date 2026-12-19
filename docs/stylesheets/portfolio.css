@@ -268,7 +268,6 @@
 .skills { border-top: 1px solid var(--line-strong); margin: 1rem 0 2rem; }
 .skill { display: grid; grid-template-columns: 13rem 1fr; gap: 0.4rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .skill__name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; }
-.skill__level { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
 .md-typeset .skill__body p { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--ink-soft); }
 .skill__seen { font-size: 0.74rem; }
 .skill__seen .label { display: inline; margin-right: 0.5rem; }
