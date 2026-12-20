@@ -9,13 +9,13 @@ tags:
 
 # Quality assurance
 
-<p class="lede">How do you know the seven requirements are really covered?</p>
+<p class="lede">How do you know the 7 requirements are really covered?</p>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
 
-The rider is through the gate before the bank answers, so a tap is not pass or fail: it moves through states. I drew those states as two state diagrams and wrote one test case per branch: 40 test cases traced to 7 requirements.
+The rider is through the gate before the bank answers, so a tap is not pass or fail: it moves through states. I drew those states as 2 state diagrams and wrote one test case per branch: 40 test cases traced to 7 requirements.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each read off a branch of the state diagrams</div></div>
@@ -55,18 +55,18 @@ When automatic Debt Recovery fails, some decline codes let the operator still co
 | Step | What it looks like |
 |---|---|
 | Requirement | `REQ-TRN-04` Grant FRR only after a failed Debt Recovery with an eligible code; refuse every other request |
-| Analysis | Three facts decide: has Debt Recovery failed, is its code one of the eight eligible, has FRR been done already. The request can also be incomplete, unknown, or from outside the network |
-| Technique | Decision table for the three facts; state transition for "already done" and "already recovered"; EP for the caller |
+| Analysis | 3 facts decide: has Debt Recovery failed, is its code one of the 8 eligible, has FRR been done already. The request can also be incomplete, unknown, or from outside the network |
+| Technique | Decision table for the 3 facts; state transition for "already done" and "already recovered"; EP for the caller |
 | Test conditions | Success · missing field · already done · code not eligible · already recovered · unknown transaction · outside caller |
 | Test cases | `TC-021` to `TC-027`, one per condition |
 
 <details class="fold" markdown>
-<summary>One of the seven, written out <span class="fold__n">TC-024</span></summary>
+<summary>One of the 7, written out <span class="fold__n">TC-024</span></summary>
 
 <div class="aside" markdown>
 **TC-024 · FRR Failed: previous Debt Recovery's code not on the FRR-eligible list**
 
-**Precondition.** The caller belongs to the transit network. The Debt Recovery attempt failed with a code that is not one of the eight eligible codes.
+**Precondition.** The caller belongs to the transit network. The Debt Recovery attempt failed with a code that is not one of the 8 eligible codes.
 
 1. Submit an FRR request for that transaction. *Expected:* the system checks the Debt Recovery failure code against the eligible list.
 2. Observe the response. *Expected:* "Transaction not eligible for First Ride Risk".
@@ -132,7 +132,7 @@ TC numbers are the 40 test cases in the pack below. Click a diagram to open it o
 | `REQ-TRN-01` First Tap | Success · missing field · Soft decline within and past the retry limit · card still owes a Hard-declined fare | `TC-001` to `TC-005` |
 | `REQ-TRN-02` Final Tap | Success · missing field · already captured · voided · Soft within and past the limit · card owes a fare · unknown transaction · caller outside the network | `TC-006` to `TC-014` |
 | `REQ-TRN-03` Debt Recovery | Success · missing field · already recovered · nothing to recover · unknown transaction · caller outside the network | `TC-015` to `TC-020` |
-| `REQ-TRN-04` First Ride Risk | The seven branches above | `TC-021` to `TC-027` |
+| `REQ-TRN-04` First Ride Risk | The 7 branches above | `TC-021` to `TC-027` |
 | `REQ-TRN-05` Transaction Inquiry | Success · unknown transaction · caller outside the network | `TC-028` to `TC-030` |
 | `REQ-TRN-06` Void | Success · already voided · already captured · unknown transaction · caller outside the network | `TC-031` to `TC-035` |
 | `REQ-TRN-07` Refund | Success · already refunded · never captured · unknown transaction · caller outside the network | `TC-036` to `TC-040` |
@@ -143,7 +143,7 @@ A caller outside the network always gets the generic "Transaction not found", so
 
 ## Download
 
-The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, and the eight FRR-eligible codes. The diagrams come as PNG pictures anyone can open.
+The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, and the 8 FRR-eligible codes. The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

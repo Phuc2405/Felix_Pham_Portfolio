@@ -17,7 +17,7 @@ tags:
 
 ## In short
 
-After the engagement I turned the case study into a browser simulation: pick one of 25 scenarios, choose the bank's answer, and watch each message move between the six parties. It is built straight from the [business analysis](ba.md) and the state diagrams on the [QA page](qa.md), with test cards only: no real card, bank or gateway.
+After the engagement I turned the case study into a browser simulation: pick one of 25 scenarios, choose the bank's answer, and watch each message move between the 6 parties. It is built straight from the [business analysis](ba.md) and the state diagrams on the [QA page](qa.md), with test cards only: no real card, bank or gateway.
 
 <div class="facts">
   <div class="fact"><div class="fact__num">25</div><div class="fact__label">scenarios to play, each with the bank code you choose</div></div>
@@ -30,7 +30,7 @@ After the engagement I turned the case study into a browser simulation: pick one
 ## How it is built
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Requirement</strong>REQ-TRN-01 to 07 and the two flow diagrams.</div>
+  <div><span class="chain__n">1</span><strong>Requirement</strong>REQ-TRN-01 to 07 and the 2 flow diagrams.</div>
   <div><span class="chain__n">2</span><strong>Transition table</strong>Every legal move between states. Anything else throws an error.</div>
   <div><span class="chain__n">3</span><strong>Engine</strong>All the rules in one file: codes, Soft and Hard, fares, limits, the simulated parties.</div>
   <div><span class="chain__n">4</span><strong>Scene</strong>Draws the engine's trace. It holds no rule of its own.</div>
@@ -44,14 +44,14 @@ After the engagement I turned the case study into a browser simulation: pick one
 | Requirement | `REQ-TRN-03` Debt Recovery, and the case study's rule that a code outside the FRR list is a dead end |
 | Gap in the case study | Dead end for whom? If the rider wants to pay, can they? The case study did not say |
 | Rule built in | Dead end for automatic collection only. The rider can always pay by cash, card or online, and paying lifts the block |
-| In the transition table | Three new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
+| In the transition table | 3 new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
 | Tried on the simulation | The bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
 
 <details class="fold" markdown>
 <summary>The gateway's transit rules, in plain words <span class="fold__n">4 rules</span></summary>
 
-The case study follows the transit rules that payment gateways publish for the card schemes. Four of them shape the engine.
+The case study follows the transit rules that payment gateways publish for the card schemes. 4 of them shape the engine.
 
 | Rule | What it means | In the simulation |
 |---|---|---|
@@ -82,11 +82,11 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Engine parts"
 
-    **Shows:** the parts inside the engine. Every call goes through one front door to seven API handlers, which change the state, read the rule tables and ask a simulated gateway and bank.
+    **Shows:** the parts inside the engine. Every call goes through one front door to 7 API handlers, which change the state, read the rule tables and ask a simulated gateway and bank.
 
     <div class="wide" markdown>
 
-    [![Component diagram of engine.js: app.js, scenarios.js and testcases.js call the public API; gate device and back office go through the API front door to seven API handlers, which write the in-memory state, read the rules tables and ask a mock gateway and bank](../../images/uph-transit-eng-components.svg){ .flow loading=lazy }](../../images/uph-transit-eng-components.svg "Open full size")
+    [![Component diagram of engine.js: app.js, scenarios.js and testcases.js call the public API; gate device and back office go through the API front door to 7 API handlers, which write the in-memory state, read the rules tables and ask a mock gateway and bank](../../images/uph-transit-eng-components.svg){ .flow loading=lazy }](../../images/uph-transit-eng-components.svg "Open full size")
 
     </div>
 
@@ -106,7 +106,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
     <div class="wide" markdown>
 
-    [![Data model of the simulator's in-memory state (no database): card, transaction, debt, payment attempt, state change, trip, journal entry and First Ride Risk claim, plus the three keys kept in this browser's localStorage](../../images/uph-transit-eng-state-model.svg){ .flow loading=lazy }](../../images/uph-transit-eng-state-model.svg "Open full size")
+    [![Data model of the simulator's in-memory state (no database): card, transaction, debt, payment attempt, state change, trip, journal entry and First Ride Risk claim, plus the 3 keys kept in this browser's localStorage](../../images/uph-transit-eng-state-model.svg){ .flow loading=lazy }](../../images/uph-transit-eng-state-model.svg "Open full size")
 
     </div>
 
@@ -161,7 +161,7 @@ With it goes the terminal data: unattended, contactless chip, no PIN pad, and on
 | Rules in one file, behind a transition table | An illegal move fails loudly instead of quietly corrupting a transaction |
 | The drawing reads a trace and decides nothing | What you see is exactly what the engine did |
 | One test list for the page and the command line | Visitors run the same checks I run |
-| No card-number field: pick one of five test cards | Nobody can type a real card into it |
+| No card-number field: pick one of 5 test cards | Nobody can type a real card into it |
 | The browser is told to block every outside request | Nothing a visitor does can leave the page |
 | A test fails if a real scheme, gateway or bank name appears | The simulation stays generic, as the agreement requires |
 
@@ -170,7 +170,7 @@ With it goes the terminal data: unattended, contactless chip, no PIN pad, and on
 <details class="fold" markdown>
 <summary>Assumptions, and what a simulation cannot prove <span class="fold__n">assumptions, limits</span></summary>
 
-**Assumed where the case study is silent**, among others: three Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
+**Assumed where the case study is silent**, among others: 3 Soft declines before one counts as Hard; automatic retries on days 1, 4, 9 and 14; First Ride Risk covers at most one ride and the operator absorbs the rest; a tap in without a tap out is charged the highest single fare.
 
 **Cannot prove.** How a real bank answers: here the answer is whatever code you choose. Real timing: one click is one day. Card security: a tap here carries stand-in chip data with no real cryptogram, and there is no 3-D Secure challenge; those steps are labelled as simulated. Clearing and settlement, which run outside the hub: no real files, fees or chargebacks.
 

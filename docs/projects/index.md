@@ -7,70 +7,26 @@ hide:
 
 # Projects
 
-Two case studies, one of them from work, and the products I build on my own. Open a project to see what is inside it and what each role did. Or see the same pages <a href="../tags/">by role</a>, such as <a href="../tags/#business_analysis">Business analysis</a> or <a href="../tags/#quality_assurance">Quality assurance</a>.
-
-## Case studies
-
-<p class="group-note">UPH Transit Payments is from my job as IT Business Analyst and Tester, 2024 to 2025, written at a methodology level to respect my non-disclosure agreement. Haven is a fictional product, used to practise the full requirements method; an app built from it runs on my machine and is not released.</p>
-
-<div class="cards cards--projects">
-
-  <a class="card" href="uph-transit/">
-    <span class="label">Work case study</span>
-    <span class="card__title">UPH Transit Payments</span>
-    <span class="card__text">Tap-on, tap-off bank card payments for city transit, and how to recover a fare when the card is declined after the ride.</span>
-    <span class="card__roles">Business analysis · Quality assurance · System development</span>
-  </a>
-
-  <a class="card" href="haven/">
-    <span class="label">BA case study</span>
-    <span class="card__title">Haven</span>
-    <span class="card__text">Requirements for a judgment-free emotional check-in companion, including how it hands a person in crisis to real help.</span>
-    <span class="card__roles">Business analysis</span>
-  </a>
-
+<section class="strip" aria-labelledby="case-studies">
+<div class="strip__head"><h2 id="case-studies">Case studies</h2><p>Based on what I learned working on past projects. <span class="strip__note">Note: written from public information, such as published API specifications.</span></p></div>
+<div class="strip__track">
+<a class="card card--cover" href="uph-transit/"><img src="../images/projects/cover-uph-transit.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">UPH Transit Payments</span><span class="card__text">How money moves in a transit payment, from the tap at the gate to settlement.</span></a>
+<a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private place to say how you feel, with clear rules for when to point to real help.</span></a>
 </div>
+</section>
 
-## Live products and demos
-
-<p class="group-note">Built on my own with the role-based workflow. Each one can be opened and used.</p>
-
-<div class="cards cards--projects">
-
-  <a class="card" href="processville/">
-    <span class="label">Live</span>
-    <span class="card__title">Processville</span>
-    <span class="card__text">A web app for learning how a retail bank works: follow a payment desk by desk, explore one process, or sit at a desk and play.</span>
-    <span class="card__roles">Product · Business analysis · System development · Quality assurance · Security · SEO</span>
-  </a>
-
-  <a class="card" href="ngu-thuat/">
-    <span class="label">Live</span>
-    <span class="card__title">Ngũ Thuật</span>
-    <span class="card__text">Lunar calendar, Zi Wei charts, hexagrams and a picture-first course in the classics, all worked out in the browser.</span>
-    <span class="card__roles">Product · Business analysis · UX design · System development · Quality assurance · Security</span>
-  </a>
-
-  <a class="card" href="housing-service/">
-    <span class="label">Live demo</span>
-    <span class="card__title">Home-service marketplace</span>
-    <span class="card__text">Customers book a repair or cleaning job, providers accept it, and the app keeps the price and the money flow honest.</span>
-    <span class="card__roles">Product · Business analysis · System development · Quality assurance</span>
-  </a>
-
+<section class="strip" aria-labelledby="live-products">
+<div class="strip__head"><h2 id="live-products">Live products and demos</h2><p>Built on my own. Each one can be opened and used.</p></div>
+<div class="strip__track">
+<a class="card card--cover" href="processville/"><img src="../images/projects/cover-processville.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Processville</span><span class="card__text">How a retail bank works, followed desk by desk.</span></a>
+<a class="card card--cover" href="ngu-thuat/"><img src="../images/projects/cover-ngu-thuat.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ngũ Thuật</span><span class="card__text">Lunar calendar, Zi Wei charts and hexagrams, worked out from the classic books.</span></a>
+<a class="card card--cover" href="housing-service/"><img src="../images/projects/cover-housing-service.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Home-service marketplace</span><span class="card__text">Booking a repair or cleaning job, from the request to the payment.</span></a>
 </div>
+</section>
 
-## Coming soon
-
-<p class="group-note">Working on my own machine, not yet released.</p>
-
-<div class="cards cards--projects">
-
-  <a class="card" href="astrology-trends/">
-    <span class="label">Coming soon</span>
-    <span class="card__title">Astrology trend radar</span>
-    <span class="card__text">Ranks what a content niche talks about on YouTube and TikTok, and finds the topics nobody covers yet.</span>
-    <span class="card__roles">Product · Data</span>
-  </a>
-
+<section class="strip" aria-labelledby="coming-soon">
+<div class="strip__head"><h2 id="coming-soon">Coming soon</h2><p>Working on my own machine, not yet released.</p></div>
+<div class="strip__track">
+<a class="card card--cover" href="astrology-trends/"><img src="../images/projects/cover-astrology-trends.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Astrology trend radar</span><span class="card__text">What a content niche watches, and what nobody covers yet.</span></a>
 </div>
+</section>

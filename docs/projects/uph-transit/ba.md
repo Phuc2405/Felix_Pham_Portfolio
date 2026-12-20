@@ -15,10 +15,10 @@ tags:
 
 ## In short
 
-Behind one tap at the gate sit six parties, each working under card-scheme rules. I worked out who does what, mapped the six processes the business needs, and turned them into seven requirements and one payment API for the hub, which the build and test teams worked from.
+Behind one tap at the gate sit 6 parties, each working under card-scheme rules. I worked out who does what, mapped the 6 processes the business needs, and turned them into 7 requirements and 7 API operations for the payment hub, one for each requirement, which the build and test teams worked from.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in three places: the station, the operator, the card payment side</div></div>
+  <div class="fact"><div class="fact__num">6</div><div class="fact__label">parties, in 3 places: the station, the operator, the card payment side</div></div>
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">processes the business needs, from the tap to settlement</div></div>
   <div class="fact"><div class="fact__num">7</div><div class="fact__label">requirements, each traced to a process</div></div>
 </div>
@@ -60,7 +60,7 @@ Behind one tap at the gate sit six parties, each working under card-scheme rules
 | First Ride Risk | Some declines can still be collected, up to one ride | Fare system, hub, gateway |
 | Clearing and settlement | Approved fares must turn into money in the operator's account | Payment gateway, acquiring bank, card schemes, operator, fare system |
 
-Each process is drawn in [The six process flows](#the-six-process-flows) below. The [use case diagram](#who-uses-the-payment-hub-and-for-what) shows who starts each one.
+Each process is drawn in [The 6 process flows](#the-6-process-flows) below. The [use case diagram](#who-uses-the-payment-hub-and-for-what) shows who starts each one.
 
 </details>
 
@@ -100,7 +100,7 @@ One operation per requirement.
 
 ## The detail
 
-### The six process flows
+### The 6 process flows
 
 One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decision, each end circle is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
 
@@ -130,7 +130,7 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
     <div class="wide" markdown>
 
-    [![Automatic recovery in BPMN: up to four tries on days 1, 4, 9 and 14, ending in debt paid, a debt that goes to First Ride Risk, or a card blocked until the rider pays](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
+    [![Automatic recovery in BPMN: up to 4 tries on days 1, 4, 9 and 14, ending in debt paid, a debt that goes to First Ride Risk, or a card blocked until the rider pays](../../images/uph-transit-flow-auto-recovery.svg){ .flow loading=lazy }](../../images/uph-transit-flow-auto-recovery.svg "Open full size")
 
     </div>
 
@@ -146,7 +146,7 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "First Ride Risk"
 
-    **When:** at the end of the travel period, for a failed recovery with one of eight eligible codes. **Ends:** the operator is paid up to one ride; the card stays blocked until the rider pays.
+    **When:** at the end of the travel period, for a failed recovery with one of 8 eligible codes. **Ends:** the operator is paid up to one ride; the card stays blocked until the rider pays.
 
     <div class="wide" markdown>
 
@@ -167,11 +167,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 <details class="fold" id="who-uses-the-payment-hub-and-for-what" markdown>
 <summary>Who uses the payment hub, and for what <span class="fold__n">use case diagram</span></summary>
 
-**Shows:** the rider, the operator and the clock start the six processes; the terminal and the fare system call the seven API operations; the payment gateway and the cardholder's bank answer.
+**Shows:** the rider, the operator and the clock start the 6 processes; the terminal and the fare system call the 7 API operations; the payment gateway and the cardholder's bank answer.
 
 <div class="wide" markdown>
 
-[![Use cases: rider, operator and clock start the six processes, the terminal and the fare system call the seven API operations, the payment gateway and the cardholder's bank answer](../../images/uph-transit-use-case.svg){ .flow loading=lazy }](../../images/uph-transit-use-case.svg "Open full size")
+[![Use cases: rider, operator and clock start the 6 processes, the terminal and the fare system call the 7 API operations, the payment gateway and the cardholder's bank answer](../../images/uph-transit-use-case.svg){ .flow loading=lazy }](../../images/uph-transit-use-case.svg "Open full size")
 
 </div>
 
@@ -184,10 +184,10 @@ Trip and debt states are on the [QA page](qa.md). The data the hub keeps and whe
 
 | REQ-ID | Rules the requirement adds | API outcomes and what each means |
 |---|---|---|
-| `REQ-TRN-01` First Tap | Keep the token. Classify every decline: Soft allows up to three tries, Hard stops at once. Refuse a request with a missing field without calling the bank | <ol class="outcomes"><li><b>Transaction Authorized</b>: approved; the token is kept</li><li><b>First tap failed</b>: Soft decline; the tap may be tried again</li><li><b>First tap failed. Debt recovery required</b>: Soft tries used up; the card is deny-listed and a debt opens</li><li><b>Transaction Declined. Debt Recovery required</b>: Hard decline; no retry, deny list and debt at once</li></ol> |
+| `REQ-TRN-01` First Tap | Keep the token. Classify every decline: Soft allows up to 3 tries, Hard stops at once. Refuse a request with a missing field without calling the bank | <ol class="outcomes"><li><b>Transaction Authorized</b>: approved; the token is kept</li><li><b>First tap failed</b>: Soft decline; the tap may be tried again</li><li><b>First tap failed. Debt recovery required</b>: Soft tries used up; the card is deny-listed and a debt opens</li><li><b>Transaction Declined. Debt Recovery required</b>: Hard decline; no retry, deny list and debt at once</li></ol> |
 | `REQ-TRN-02` Final Tap | Same Soft / Hard rules as First Tap. Capture each cycle once; refuse a duplicate, a late or an invalid request | <ol class="outcomes"><li><b>Transaction Captured</b>: the total is charged and the cycle closes</li><li><b>Final tap failed</b>: Soft decline; tried again later</li><li><b>Final tap failed. Debt recovery required</b>: Soft tries used up; deny list and debt</li><li><b>Transaction Declined. Debt Recovery required</b>: Hard decline; deny list and debt</li><li><b>Already captured or voided</b>: a repeat request; nothing is charged twice</li></ol> |
-| `REQ-TRN-03` Debt Recovery | At most four automatic tries in 14 days; a code the bank will never approve stops them early. The cardholder can pay at any time, even after automatic tries have stopped | <ol class="outcomes"><li><b>Debt Recovery Successful</b>: the debt is paid and the card leaves the deny list</li><li><b>Invalid card for Debt Recovery</b>: the card owes nothing; nothing is charged</li><li><b>Already conducted Debt Recovery</b>: the debt was settled before; nothing is charged twice</li></ol> |
-| `REQ-TRN-04` First Ride Risk | Only after a failed recovery with one of eight eligible codes, and capped at one ride. The card stays on the deny list until the rider pays | <ol class="outcomes"><li><b>Processed successfully</b>: the operator is paid for one ride at most</li><li><b>Not eligible</b>: recovery has not failed yet, or the code is not one of the eight</li><li><b>Already conducted</b>: this debt has had its one ride; nothing is paid twice</li></ol> |
+| `REQ-TRN-03` Debt Recovery | At most 4 automatic tries in 14 days; a code the bank will never approve stops them early. The cardholder can pay at any time, even after automatic tries have stopped | <ol class="outcomes"><li><b>Debt Recovery Successful</b>: the debt is paid and the card leaves the deny list</li><li><b>Invalid card for Debt Recovery</b>: the card owes nothing; nothing is charged</li><li><b>Already conducted Debt Recovery</b>: the debt was settled before; nothing is charged twice</li></ol> |
+| `REQ-TRN-04` First Ride Risk | Only after a failed recovery with one of 8 eligible codes, and capped at one ride. The card stays on the deny list until the rider pays | <ol class="outcomes"><li><b>Processed successfully</b>: the operator is paid for one ride at most</li><li><b>Not eligible</b>: recovery has not failed yet, or the code is not one of the 8</li><li><b>Already conducted</b>: this debt has had its one ride; nothing is paid twice</li></ol> |
 | `REQ-TRN-05` Transaction Inquiry | Search by card hash, transaction or date range. Only the caller's own transactions | <ol class="outcomes"><li><b>Journey list</b>: each journey with its fare and status</li><li><b>Debt status</b>: what the card still owes, if anything</li><li><b>Deny-list status</b>: whether the gate will accept the card</li><li><b>Not found</b>: unknown, or another merchant's transaction</li></ol> |
 | `REQ-TRN-06` Void | Only an approved hold that was never captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction voided successfully</b>: the hold is released; no money moved</li><li><b>Transaction already voided</b>: a repeat request; nothing changes</li><li><b>Transaction not eligible to void</b>: already captured or declined; a captured fare needs a Refund</li></ol> |
 | `REQ-TRN-07` Refund | Only a captured fare, never more than was captured, and only the caller's own | <ol class="outcomes"><li><b>Transaction refunded successfully</b>: money goes back to the card, in full or in part</li><li><b>Transaction already refunded</b>: nothing is paid back twice</li><li><b>Transaction not eligible to refund</b>: nothing was captured; an uncaptured hold needs a Void</li></ol> |
@@ -198,7 +198,7 @@ Every field of every operation is in the download. The [QA page](qa.md) traces e
 
 ## Download
 
-The full pack also has the business case (pain points, objectives, scope), the parties, all six processes as one row per message, the requirements, and every API operation with its fields and outcomes.
+The full pack also has the business case (pain points, objectives, scope), the parties, all 6 processes as one row per message, the requirements, and every API operation with its fields and outcomes.
 
 The diagrams come as PNG pictures anyone can open.
 

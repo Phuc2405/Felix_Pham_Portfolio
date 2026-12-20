@@ -639,14 +639,13 @@
       if (!heads.length || table.querySelector('img.ex')) continue;   // a table of pictures keeps its columns
       var names = [];
       for (var h = 0; h < heads.length; h++) names.push(heads[h].textContent.replace(/\s+/g, ' ').trim());
-      var matrix = table.classList.contains('matrix');
-      if (!matrix) table.setAttribute('data-stack', '');
+      if (table.classList.contains('matrix')) continue;
+      table.setAttribute('data-stack', '');
       var rows = table.querySelectorAll('tbody tr');
       for (var r = 0; r < rows.length; r++) {
         var cells = rows[r].children;
         if (cells.length !== names.length) continue;                 // a group row or a merged cell
         for (var c = 0; c < cells.length; c++) {
-          if (matrix) { var a = cells[c].querySelector('a'); if (a && cells[c].classList.contains('matrix__tick')) a.setAttribute('data-p', names[c]); continue; }
           cells[c].setAttribute('data-label', names[c]);
           if (!cells[c].textContent.trim() && !cells[c].querySelector('img, svg')) cells[c].setAttribute('data-empty', '');
         }
@@ -660,6 +659,7 @@
     labelTables();
     closeZoom();
     wrapFolds();
+    setUpStrips();
     openFoldForHash();
     var here = cleanUrl(location.href), came = prevUrl;
     prevUrl = here;
@@ -816,6 +816,47 @@
     if (d && !d.open) { d.open = true; target.scrollIntoView(); }
   }
   window.addEventListener('hashchange', openFoldForHash);
+
+  // A link to a place on the same page scrolls there, so the reader sees where it went.
+  // The target is measured on every frame: a fold that opens or a picture that loads on the way moves it.
+  var glide = 0;
+  function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = 0; } }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+    window.addEventListener(t, stopGlide, { passive: true });      // the reader takes over
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.md-content a[href*="#"]') : null;
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduce.matches) return;
+    if (a.pathname !== location.pathname || a.host !== location.host || a.hash.length < 2) return;
+    var target;
+    try { target = document.getElementById(decodeURIComponent(a.hash.slice(1))); } catch (err) { return; }
+    if (!target || target.matches('input')) return;                // tab labels keep their own behaviour
+    e.preventDefault();
+    e.stopPropagation();
+    stopGlide();
+    var fold = target.closest('details.fold');
+    if (fold) fold.open = true;
+    var from = window.scrollY, start = 0;
+    function goal() {
+      var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      var max = root.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(max, target.getBoundingClientRect().top + window.scrollY - margin));
+    }
+    var time = Math.min(1400, 600 + Math.abs(goal() - from) * 0.25);
+    function step(now) {
+      if (!start) start = now;
+      var p = Math.min(1, (now - start) / time);
+      var eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, from + (goal() - from) * eased);
+      if (p < 1) { glide = requestAnimationFrame(step); return; }
+      glide = 0;
+      // The address follows without a hashchange: Material answers that by loading the page again, which shuts open folds.
+      if (location.hash !== a.hash) history.replaceState(history.state, '', a.hash);
+      var mark = fold === target ? target.querySelector('summary') : target;
+      mark.animate([{ backgroundColor: 'rgba(230, 163, 46, 0.28)' }, { backgroundColor: 'rgba(230, 163, 46, 0)' }], { duration: 1400, easing: 'ease-out' });
+    }
+    glide = requestAnimationFrame(step);
+  }, true);
 
   document.addEventListener('click', function (e) {
     var summary = e.target.closest ? e.target.closest('details.fold > summary') : null;
@@ -1071,6 +1112,81 @@
   window.addEventListener('popstate', closeZoom);
 
   /* ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------
+     Strips: a framed row of cards that slides sideways. Touch, the wheel
+     and the scrollbar are the browser's own; this adds dragging with the
+     mouse, two arrows, and the place where the reader left the row.
+     ------------------------------------------------------------------ */
+  var stripAt = {}, dragged = false;
+  function setUpStrips() {
+    document.querySelectorAll('.strip:not([data-ready])').forEach(function (strip, at) {
+      strip.setAttribute('data-ready', '');
+      var track = strip.querySelector('.strip__track'), key = location.pathname + '#' + at, drag = null;
+      var nav = document.createElement('div');
+      nav.className = 'strip__nav';
+      nav.innerHTML = '<button type="button" aria-label="Previous projects">\u2190</button><button type="button" aria-label="Next projects">\u2192</button>';
+      (strip.querySelector('.strip__head') || strip).appendChild(nav);
+      var prev = nav.firstChild, next = nav.lastChild;
+      function state() {
+        if (!track.isConnected) return;
+        var room = track.scrollWidth - track.clientWidth;
+        nav.hidden = room < 4;
+        strip.classList.toggle('can-drag', room >= 4);
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft > room - 4;
+        stripAt[key] = track.scrollLeft;
+      }
+      function stepWidth() {
+        var c = track.children;
+        return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth;
+      }
+      function slide(to) { track.scrollTo({ left: to, behavior: reduce.matches ? 'auto' : 'smooth' }); }
+      function by(dir) {
+        var w = stepWidth(), n = Math.max(1, Math.floor(track.clientWidth / w));
+        slide((Math.round(track.scrollLeft / w) + dir * n) * w);
+      }
+      prev.addEventListener('click', function () { by(-1); });
+      next.addEventListener('click', function () { by(1); });
+      track.addEventListener('scroll', state, { passive: true });
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      track.addEventListener('pointerdown', function (e) {
+        dragged = false;
+        if (e.pointerType !== 'mouse' || e.button !== 0 || track.scrollWidth - track.clientWidth < 4) return;
+        if (e.clientY > track.getBoundingClientRect().top + track.clientHeight) return;   // the scrollbar itself
+        drag = { x: e.clientX, left: track.scrollLeft, last: e.clientX, t: e.timeStamp, v: 0 };
+      });
+      function move(e) {
+        if (!track.isConnected) { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); return; }
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (!dragged && Math.abs(dx) < 6) return;                  // a small shake is still a click
+        dragged = true;
+        strip.classList.add('is-dragging');
+        track.scrollLeft = drag.left - dx;
+        var dt = e.timeStamp - drag.t;
+        if (dt > 0) { drag.v = 0.6 * drag.v + 0.4 * (drag.last - e.clientX) / dt; drag.last = e.clientX; drag.t = e.timeStamp; }
+      }
+      function up(e) {
+        if (!drag) return;
+        var v = e.timeStamp - drag.t > 80 ? 0 : drag.v, w = stepWidth();
+        drag = null;
+        if (!dragged) return;
+        strip.classList.remove('is-dragging');
+        slide(Math.round((track.scrollLeft + v * 260) / w) * w);   // glide on a little, then rest on a card
+        setTimeout(function () { dragged = false; }, 0);
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      window.addEventListener('resize', state);
+      if (stripAt[key]) { track.style.scrollSnapType = 'none'; track.scrollLeft = stripAt[key]; track.style.scrollSnapType = ''; }
+      state();
+    });
+  }
+  window.addEventListener('click', function (e) {                  // letting go after a drag does not open a card
+    if (dragged && e.target.closest && e.target.closest('.strip')) { e.preventDefault(); e.stopImmediatePropagation(); dragged = false; }
+  }, true);
+
   if (window.document$ && typeof window.document$.subscribe === 'function') {
     window.document$.subscribe(arrive);
   } else if (document.readyState === 'loading') {
