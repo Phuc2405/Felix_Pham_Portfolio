@@ -667,7 +667,7 @@
     });
     var bar = document.createElement('div');
     bar.className = 'finder';
-    bar.innerHTML = '<input type="search" class="finder__q" placeholder="Search projects" aria-label="Search projects">' +
+    bar.innerHTML = '<input type="search" class="finder__q" placeholder="Search project(s)" aria-label="Search project(s)">' +
       '<div class="finder__view" role="group" aria-label="View"><button type="button" data-view="cards">Cards</button><button type="button" data-view="table">Table</button></div>' +
       '<span class="finder__none" hidden>No project matches.</span>';
     strips[0].parentNode.insertBefore(bar, strips[0]);

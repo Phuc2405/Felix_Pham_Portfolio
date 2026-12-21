@@ -16,7 +16,7 @@ hide:
 </section>
 
 <section class="strip" aria-labelledby="self-projects">
-<div class="strip__head"><h2 id="self-projects">Self projects</h2><p>Built on my own.</p></div>
+<div class="strip__head"><h2 id="self-projects">Self projects</h2><p>Built on my own, based on public information and open data.</p></div>
 <div class="strip__track">
 <a class="card card--cover" href="processville/"><img src="../images/projects/cover-processville.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Processville</span><span class="card__text">How a retail bank works, followed desk by desk.</span></a>
 <a class="card card--cover" href="ngu-thuat/"><img src="../images/projects/cover-ngu-thuat.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ngũ Thuật</span><span class="card__text">Lunar calendar, Zi Wei charts and hexagrams, worked out from the classic books.</span></a>
