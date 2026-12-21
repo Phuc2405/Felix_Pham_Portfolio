@@ -22,6 +22,7 @@ hide:
 <a class="card card--cover" href="ngu-thuat/"><img src="../images/projects/cover-ngu-thuat.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ngũ Thuật</span><span class="card__text">Lunar calendar, Zi Wei charts and hexagrams, worked out from the classic books.</span></a>
 <a class="card card--cover" href="housing-service/"><img src="../images/projects/cover-housing-service.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Home-service marketplace</span><span class="card__text">Booking a repair or cleaning job, from the request to the payment.</span></a>
 <a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private place to say how you feel, with clear rules for when to point to real help.</span></a>
+<a class="card card--cover" href="seq-transit-live/"><img src="../images/projects/cover-seq-transit-live.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Live</span><span class="card__text">Where Brisbane's buses lose time, worked out from open data.</span></a>
 </div>
 </section>
 
