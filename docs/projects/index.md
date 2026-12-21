@@ -22,13 +22,8 @@ hide:
 <a class="card card--cover" href="ngu-thuat/"><img src="../images/projects/cover-ngu-thuat.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ngũ Thuật</span><span class="card__text">Lunar calendar, Zi Wei charts and hexagrams, worked out from the classic books.</span></a>
 <a class="card card--cover" href="housing-service/"><img src="../images/projects/cover-housing-service.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Home-service marketplace</span><span class="card__text">Booking a repair or cleaning job, from the request to the payment.</span></a>
 <a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private place to say how you feel, with clear rules for when to point to real help.</span></a>
+<a class="card card--cover" href="trend-scan/"><img src="../images/projects/cover-trend-scan.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Trend scan</span><span class="card__text">What video to make next, from what people watch and search.</span></a>
 <a class="card card--cover" href="seq-transit-live/"><img src="../images/projects/cover-seq-transit-live.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Live</span><span class="card__text">Where Brisbane's buses lose time, worked out from open data.</span></a>
 </div>
 </section>
 
-<section class="strip" aria-labelledby="coming-soon">
-<div class="strip__head"><h2 id="coming-soon">Coming soon</h2><p>Working on my own machine, not yet released.</p></div>
-<div class="strip__track">
-<a class="card card--cover" href="astrology-trends/"><img src="../images/projects/cover-astrology-trends.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Astrology trend radar</span><span class="card__text">What a content niche watches, and what nobody covers yet.</span></a>
-</div>
-</section>

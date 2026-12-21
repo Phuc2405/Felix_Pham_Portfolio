@@ -636,7 +636,7 @@
     var tables = document.querySelectorAll('.md-content table');
     for (var t = 0; t < tables.length; t++) {
       var table = tables[t], heads = table.querySelectorAll('thead th');
-      if (!heads.length || table.querySelector('img.ex')) continue;   // a table of pictures keeps its columns
+      if (!heads.length || (table.querySelector('img.ex') && !table.closest('.stackpics'))) continue;   // a table of pictures keeps its columns, unless it sits in .stackpics
       var names = [];
       for (var h = 0; h < heads.length; h++) names.push(heads[h].textContent.replace(/\s+/g, ' ').trim());
       if (table.classList.contains('matrix')) continue;
@@ -652,6 +652,68 @@
       }
     }
   }
+  // ---------- Projects page: a search box, and cards or a short table ----------
+  function fold(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
+  function setUpFinder() {
+    var strips = document.querySelectorAll('.md-content .strip');
+    if (!strips.length || document.querySelector('.finder')) return;
+    var items = [];
+    strips.forEach(function (strip) {
+      var group = (strip.querySelector('.strip__head h2') || {}).textContent || '';
+      strip.querySelectorAll('a.card').forEach(function (card) {
+        var t = card.querySelector('.card__title'), x = card.querySelector('.card__text');
+        items.push({ card: card, strip: strip, href: card.getAttribute('href'), title: t ? t.textContent : '', text: x ? x.textContent : '', group: group });
+      });
+    });
+    var bar = document.createElement('div');
+    bar.className = 'finder';
+    bar.innerHTML = '<input type="search" class="finder__q" placeholder="Search projects" aria-label="Search projects">' +
+      '<div class="finder__view" role="group" aria-label="View"><button type="button" data-view="cards">Cards</button><button type="button" data-view="table">Table</button></div>' +
+      '<span class="finder__none" hidden>No project matches.</span>';
+    strips[0].parentNode.insertBefore(bar, strips[0]);
+    var table = document.createElement('table'), body = document.createElement('tbody');
+    table.innerHTML = '<thead><tr><th>Project</th><th>What it is about</th><th>Group</th></tr></thead>';
+    table.setAttribute('data-stack', '');
+    items.forEach(function (it) {
+      var tr = document.createElement('tr'), a = document.createElement('a');
+      a.href = it.href; a.textContent = it.title;
+      var c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td');
+      c1.appendChild(a); c2.textContent = it.text; c3.textContent = it.group;
+      c1.setAttribute('data-label', 'Project'); c2.setAttribute('data-label', 'What it is about'); c3.setAttribute('data-label', 'Group');
+      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); body.appendChild(tr); it.row = tr;
+      it.key = fold(it.title + ' ' + it.text + ' ' + it.group);
+    });
+    table.appendChild(body);
+    var wrap = document.createElement('div');
+    wrap.className = 'finder__table';
+    wrap.appendChild(table);
+    strips[strips.length - 1].parentNode.insertBefore(wrap, strips[strips.length - 1].nextSibling);
+    var q = bar.querySelector('.finder__q'), none = bar.querySelector('.finder__none'), view;
+    function show(v) {
+      view = v === 'table' ? 'table' : 'cards';
+      try { localStorage.setItem('projectsView', view); } catch (e) {}
+      bar.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
+      wrap.hidden = view !== 'table';
+      filter();
+    }
+    function filter() {
+      var words = fold(q.value).split(/\s+/).filter(Boolean), hits = 0, seen = new Set();
+      items.forEach(function (it) {
+        var ok = words.every(function (w) { return it.key.indexOf(w) >= 0; });
+        it.card.style.display = ok ? '' : 'none';
+        it.row.style.display = ok ? '' : 'none';
+        if (ok) { hits++; seen.add(it.strip); }
+      });
+      strips.forEach(function (s) { s.hidden = view === 'table' || !seen.has(s); });
+      none.hidden = hits > 0;
+    }
+    q.addEventListener('input', filter);
+    bar.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-view')); }); });
+    var saved = 'cards';
+    try { saved = localStorage.getItem('projectsView') || 'cards'; } catch (e) {}
+    show(saved);
+  }
+
   function arrive() {
     settle();
     linkName();
@@ -660,6 +722,7 @@
     closeZoom();
     wrapFolds();
     setUpStrips();
+    setUpFinder();
     openFoldForHash();
     var here = cleanUrl(location.href), came = prevUrl;
     prevUrl = here;

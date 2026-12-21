@@ -66,7 +66,7 @@ nav:
       - Haven:
           - projects/haven/index.md
           - Business analysis: projects/haven/brd.md
-      - Astrology trend radar: projects/astrology-trends/index.md
+      - Trend scan: projects/trend-scan/index.md
       - SEQ Transit Live: projects/seq-transit-live/index.md
 
 not_in_nav: |

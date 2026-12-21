@@ -28,7 +28,7 @@ The goal: a newcomer learns one real banking process in a few minutes, without g
 
 ## From the goal down
 
-Read left to right: the goal, the five things that must be true for it, and each thing I did for them, one per box. Click the diagram to open it over the page, then zoom and drag.
+Read from the top down: the goal, the five things that must be true for it, and each thing I did for them, one per box. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 
