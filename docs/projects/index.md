@@ -11,7 +11,7 @@ hide:
 <div class="strip__head"><h2 id="case-studies">Case studies</h2><p>Based on what I learned working on past projects. <span class="strip__note">Note: written from public information, such as published API specifications.</span></p></div>
 <div class="strip__track">
 <a class="card card--cover" href="uph-transit/"><img src="../images/projects/cover-uph-transit.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">UPH Transit Payments</span><span class="card__text">How money moves in a transit payment, from the tap at the gate to settlement.</span></a>
-<a class="card card--cover" href="underwriting/"><img src="../images/projects/cover-underwriting.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Insurance underwriting</span><span class="card__text">How a case finds the right admin, doctor and issue staff, without a person sharing out the work.</span></a>
+<a class="card card--cover" href="insurance/"><img src="../images/projects/cover-insurance.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Insurance, end to end</span><span class="card__text">One policy, 3 teams: underwriting, policy services and claims, and how the work moves between people.</span></a>
 </div>
 </section>
 
@@ -26,4 +26,3 @@ hide:
 <a class="card card--cover" href="seq-transit-live/"><img src="../images/projects/cover-seq-transit-live.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Live</span><span class="card__text">Where Brisbane's buses lose time, worked out from open data.</span></a>
 </div>
 </section>
-

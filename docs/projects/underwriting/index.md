@@ -3,9 +3,11 @@ title: Insurance underwriting
 hide:
   - toc
 tags:
-  - Insurance underwriting
+  - Insurance
   - Business analysis
 ---
+
+<p class="crumb"><a href="../insurance/">Insurance, end to end</a></p>
 
 # Insurance underwriting
 
@@ -121,3 +123,5 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 The order of the month-end flow and of the sharing rule is my own outline.
 
 </details>
+
+<div class="links-row"><a class="btn" href="../insurance/">Back: the whole chain</a><a class="btn btn--solid" href="../policy-services/">Next: Policy services</a></div>

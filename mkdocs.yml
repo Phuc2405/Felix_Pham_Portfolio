@@ -41,7 +41,11 @@ nav:
           - Business analysis: projects/uph-transit/ba.md
           - Quality assurance: projects/uph-transit/qa.md
           - System development: projects/uph-transit/engineering.md
-      - Insurance underwriting: projects/underwriting/index.md
+      - Insurance, end to end:
+          - projects/insurance/index.md
+          - Underwriting: projects/underwriting/index.md
+          - Policy services: projects/policy-services/index.md
+          - Claims: projects/claims/index.md
       - Processville:
           - projects/processville/index.md
           - Product: projects/processville/product.md
