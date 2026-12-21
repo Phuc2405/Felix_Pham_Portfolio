@@ -23,6 +23,6 @@ hide:
 <a class="card card--cover" href="housing-service/"><img src="../images/projects/cover-housing-service.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Home-service marketplace</span><span class="card__text">Booking a repair or cleaning job, from the request to the payment.</span></a>
 <a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private place to say how you feel, with clear rules for when to point to real help.</span></a>
 <a class="card card--cover" href="trend-scan/"><img src="../images/projects/cover-trend-scan.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Trend scan</span><span class="card__text">What video to make next, from what people watch and search.</span></a>
-<a class="card card--cover" href="seq-transit-live/"><img src="../images/projects/cover-seq-transit-live.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Live</span><span class="card__text">Where Brisbane's buses lose time, worked out from open data.</span></a>
+<a class="card card--cover" href="seq-transit-delays/"><img src="../images/projects/cover-seq-transit-delays.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Delays</span><span class="card__text">Where Brisbane's buses are delayed, worked out from open data.</span></a>
 </div>
 </section>

@@ -71,7 +71,7 @@ nav:
           - projects/haven/index.md
           - Business analysis: projects/haven/brd.md
       - Trend scan: projects/trend-scan/index.md
-      - SEQ Transit Live: projects/seq-transit-live/index.md
+      - SEQ Transit Delays: projects/seq-transit-delays/index.md
 
 not_in_nav: |
   tags.md
