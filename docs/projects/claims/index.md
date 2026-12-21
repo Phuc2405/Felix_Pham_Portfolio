@@ -17,7 +17,7 @@ tags:
 
 <div class="summary3">
   <div><span class="label">The problem</span>Claims are not equal. A small clinic bill and a long hospital stay should not wait in the same queue, and missing papers stop both.</div>
-  <div><span class="label">The idea</span>Simple claims go straight to payment, with a check on some of them. The others go to the right assessor, with an alert and a clock.</div>
+  <div><span class="label">The idea</span>Simple claims go straight to payment, with a check on some of them. The others go to the right assessor. Every task handed to a person, admin, QC or assessor, comes with an alert and a clock.</div>
   <div><span class="label">Where it sits</span>The last part: <a href="../underwriting/">underwriting</a> accepted the customer, <a href="../policy-services/">policy services</a> kept the policy up to date, and now they need it.</div>
 </div>
 
@@ -37,7 +37,7 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
     <div class="wide" markdown>
 
-    [![The claim flow in BPMN: the system matches the claim to the policy, simple claims go to payment with a QC check on some, the others go to an assessor who may ask for papers, then approves or declines](../../images/insurance-claim-flow.svg){ .flow loading=lazy }](../../images/insurance-claim-flow.svg "Open full size")
+    [![The claim flow in BPMN: the system matches the claim to the policy, simple claims go to payment with a QC check on some, the others go to an assessor who may ask for papers, and once the papers are in the claim goes back to the assessor with a new clock, then the assessor approves or declines; each task sent to an admin, QC or an assessor comes with an alert and a clock; on a decline the admin writes and sends the letter from the assessor's reasons](../../images/insurance-claim-flow.svg){ .flow loading=lazy }](../../images/insurance-claim-flow.svg "Open full size")
 
     </div>
 
@@ -58,9 +58,9 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
 | Role | What they do | What they may decide |
 |---|---|---|
-| Claim admin | Corrects details that do not match, asks for missing papers | None: the assessor decides |
+| Claim admin | Corrects details that do not match, asks for missing papers, writes the decline letter from the assessor's reasons | None: the assessor decides |
 | QC | Checks some of the simple claims before payment | Let it be paid, or send it to an assessor |
-| Assessor | Reads the claim against the policy | Approve or decline, up to the amount of their level |
+| Assessor | Reads the claim against the policy, gives the reasons for a decline | Approve or decline, up to the amount of their level |
 | Finance | Pays the customer | None: the claim is already approved |
 | System | Matches, sorts, shares out, alerts and counts the time | Only what the rules allow |
 

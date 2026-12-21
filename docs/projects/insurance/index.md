@@ -43,8 +43,8 @@ In BPMN 2.0: a band is one team, a diamond is a decision, each end circle is one
 |---|---|---|---|
 | When | Before the cover starts | While the policy is in force | After something happened |
 | The question | Should we insure this person? | May this policy change? | Does the policy pay for this? |
-| Who decides | A doctor, up to a signing limit | The system, a second person, or a doctor | An assessor, up to a level |
+| Who decides | A doctor, up to a signing limit | A policy admin, a second person, or a doctor | An assessor, up to a level |
 | What goes straight through | Small amount, nothing declared | Address, contact, how to pay | Simple claim that matches the policy |
 | What slows it down | The wrong level, missing papers | A request that is not from the owner | Missing papers, details that do not match |
 
-**The same in all 3:** the system picks the person, alerts them and starts the clock. Nobody shares out the work by hand.
+**How the work is shared out:** in claims, a system picks the assessor and starts the clock. In underwriting and policy services, a person passes the work on by mail; the underwriting and policy services pages propose a system for it.

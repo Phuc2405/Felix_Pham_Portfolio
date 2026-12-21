@@ -18,11 +18,16 @@ tags:
   <div><span class="label">Outcome</span>A live, free app with no sign-up. Every result is worked out in the browser, and what you save stays there.</div>
 </div>
 
-<figure class="shot"><img src="../../images/projects/ngu-thuat.jpg" alt="Ngũ Thuật home screen in English: today's lunar date, and three buttons to learn the Mountain art, draw a Zi Wei chart or cast a Six Lines hexagram" loading="lazy"></figure>
-
-<div class="cols2">
-  <div><span class="label">Look up</span><p><strong>Lunar calendar.</strong> Both calendars side by side, solar terms, new and full moons, and good days for a birth date or for one task, such as moving house, each with its reasons.</p><p><strong>Zi Wei chart and Six Lines hexagram.</strong> Drawn from a birth date, or from a toss of three coins.</p></div>
-  <div><span class="label">Learn and keep</span><p><strong>Learn the Mountain art.</strong> 48 picture screens in study order, most of them a short story, its commentary and a summary.</p><p><strong>My notebook.</strong> Saved charts and hexagrams, kept in your browser, with a file to move them.</p></div>
+<div class="modes">
+  <div class="modes__group"><span class="label">Look up</span>
+    <figure><a href="../../images/projects/ngu-thuat-calendar.jpg"><img src="../../images/projects/ngu-thuat-calendar.jpg" alt="Lunar calendar for 22 December 2026: the solar and lunar dates side by side, the solar term and the auspicious hours" loading="lazy"></a><figcaption><strong>Lunar calendar.</strong> Both calendars side by side, solar terms, new and full moons, and good days for a birth date or for one task, each with its reasons.</figcaption></figure>
+    <figure><a href="../../images/projects/ngu-thuat-ziwei.jpg"><img src="../../images/projects/ngu-thuat-ziwei.jpg" alt="A Zi Wei chart drawn for a made-up birth date: twelve palaces with their stars" loading="lazy"></a><figcaption><strong>Zi Wei chart.</strong> Drawn from a birth date, in the browser, with no name needed.</figcaption></figure>
+    <figure><a href="../../images/projects/ngu-thuat-hexagram.jpg"><img src="../../images/projects/ngu-thuat-hexagram.jpg" alt="A Six Lines hexagram after six tosses of three coins: each line marked yin or yang" loading="lazy"></a><figcaption><strong>Six Lines hexagram.</strong> Toss three coins six times, or enter your own toss.</figcaption></figure>
+  </div>
+  <div class="modes__group"><span class="label">Learn and keep</span>
+    <figure><a href="../../images/projects/ngu-thuat-lesson.jpg"><img src="../../images/projects/ngu-thuat-lesson.jpg" alt="Learn the Mountain art, Yinfu Jing lesson 1: the story of an old charcoal burner and his grandson, with an ink-wash picture of the grandson piling wood into the kiln" loading="lazy"></a><figcaption><strong>Learn the Mountain art.</strong> 48 picture screens in study order, most of them a short story, its commentary and a summary.</figcaption></figure>
+    <figure><a href="../../images/projects/ngu-thuat-notebook.jpg"><img src="../../images/projects/ngu-thuat-notebook.jpg" alt="My notebook with one saved chart and one saved hexagram, and buttons to export or import the notebook" loading="lazy"></a><figcaption><strong>My notebook.</strong> Saved charts and hexagrams, kept in your browser, with a file to move them.</figcaption></figure>
+  </div>
 </div>
 
 ## What each role did

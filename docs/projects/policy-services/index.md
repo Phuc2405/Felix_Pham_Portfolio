@@ -27,15 +27,29 @@ Based on what I learned working on past projects.
 *Note: the insurer here is made up. The flows are drawn from general knowledge and the public sources listed below.*
 </div>
 
-## The flow
+## The flows
 
-In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one way the request ends. Click the diagram to open it over the page, then zoom and drag.
+In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one way the request ends. Click a diagram to open it over the page, then zoom and drag.
 
-<div class="wide" markdown>
+=== "Before"
 
-[![A change to a policy in BPMN: the system checks the owner, simple changes go straight through, money out is checked by a second person and paid by finance, a new risk goes to a doctor](../../images/insurance-policy-services.svg){ .flow loading=lazy }](../../images/insurance-policy-services.svg "Open full size")
+    **Where it gets stuck:** the red box. A person passes each request on by mail, the policy admin has to find it, and nobody knows how long a request has waited. A new risk and a decline also travel by mail.
 
-</div>
+    <div class="wide" markdown>
+
+    [![Before, in BPMN: a person mails each request to the policy admins, who check the owner; simple changes are done at once, money out is checked by a colleague and paid by finance, a new risk is mailed to a doctor, and a decline is mailed back to the admin, who writes the letter](../../images/insurance-policy-services.svg){ .flow loading=lazy }](../../images/insurance-policy-services.svg "Open full size")
+
+    </div>
+
+=== "Proposed"
+
+    **What is new:** the system checks the owner and does a simple change by itself. Any other request goes first to a policy admin, who reads and sorts it. Then money out goes to a second person and a new risk to a doctor. Every hand-over comes with an alert and a clock, including the admin who writes a decline letter.
+
+    <div class="wide" markdown>
+
+    [![Proposed, in BPMN: the system checks the owner and updates simple changes itself; other requests go to a policy admin with an alert and a clock, who reads and sorts them; money out then goes to a second person and finance pays; a new risk goes to a doctor, also with an alert and a clock; on a decline the system sends it to an admin, who writes the letter](../../images/insurance-policy-services-after.svg){ .flow loading=lazy }](../../images/insurance-policy-services-after.svg "Open full size")
+
+    </div>
 
 ## The requests
 
@@ -49,12 +63,13 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 ## What to know
 
 <details class="fold" markdown>
-<summary>Who does what <span class="fold__n">4 roles</span></summary>
+<summary>Who does what <span class="fold__n">5 roles</span></summary>
 
 | Role | What they do | What they may decide |
 |---|---|---|
-| System | Checks the owner, sorts, shares out, alerts, counts the time | Simple changes, by rule |
-| Policy admin | Fixes unclear requests, works out amounts, checks a colleague's amount | Agree or not with the amount |
+| Person who shares out the work | Before: mails each new request to the policy admins | None: only passes it on |
+| System | Proposed: checks the owner, does simple changes, hands every other task to a person with an alert and a clock | Simple changes, by rule |
+| Policy admin | Checks the owner, sorts the request, fixes unclear ones, works out amounts, checks a colleague's amount, updates the policy, writes the decline letter | Simple changes; agree or not with the amount |
 | Doctor | Checks the risk again, as in underwriting | Approve or decline the change |
 | Finance | Pays the customer | None: the amount is already checked |
 

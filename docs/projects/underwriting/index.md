@@ -16,9 +16,9 @@ tags:
 <p class="lede">An insurance case goes from admin to a doctor to issue. How does it reach the right person at each step, without somebody sharing out the work by hand?</p>
 
 <div class="summary3">
-  <div><span class="label">The problem</span>At every step a person shared out the cases by mail. Admins and doctors had to look for their own work, with no alert, and nobody knew how long a case had waited.</div>
-  <div><span class="label">The idea</span>The system shares out every task by role and level, to admins, doctors and issue staff. It alerts the person and counts the time.</div>
-  <div><span class="label">My part</span>I coordinated the project: meetings, risks when the direction changed, ideas for the next meeting, milestones and deliverables.</div>
+  <div><span class="label">The problem</span>At every step a person mailed the case to the whole team, and somebody took it. A doctor who found a gap in the admin check had to mail the admin and wait. Nobody knew how long a case had waited.</div>
+  <div><span class="label">The proposal</span>A system that shares out every task by role and level, to admins, doctors and issue staff. It alerts the person and counts the time. I worked out how it would run.</div>
+  <div><span class="label">Where it sits</span>The first part: before the cover starts. After it, <a href="../policy-services/">policy services</a> looks after the policy and <a href="../claims/">claims</a> pays when something happens.</div>
 </div>
 
 <div class="aside" markdown>
@@ -33,27 +33,27 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
 === "Before"
 
-    **Where it gets stuck:** the red band. The case goes back there before every step, and waits for a person to pass it on.
+    **Where it gets stuck:** the red boxes. Before every step one person mails the case to the whole team, and somebody has to take it. A doctor who finds a gap in the admin check has to mail the admin, wait for the fix, then start again.
 
     <div class="wide" markdown>
 
-    [![Before, in BPMN: one person picks an admin, then a doctor, then issue staff, each time by mail; a case above the doctor's limit is handed back and shared out again](../../images/underwriting-flow-before.svg){ .flow loading=lazy }](../../images/underwriting-flow-before.svg "Open full size")
+    [![Before, in BPMN: one person mails each case to all admins and doctors, then tells the doctors and issue staff by mail; a doctor who finds a gap mails the admin and waits; a case above the doctor's limit is handed back; a decline needs the admin's letter; an unpaid case is reminded until the time limit, then closed](../../images/underwriting-flow-before.svg){ .flow loading=lazy }](../../images/underwriting-flow-before.svg "Open full size")
 
     </div>
 
-=== "After"
+=== "Proposed"
 
-    **What is new:** the same steps, but the system picks the person, alerts them and starts the clock. Simple cases skip the doctor.
+    **What I proposed:** the same steps, but the system puts the case in the right person's box, alerts them and starts the clock. A gap the doctor finds goes back through the system to an admin, with an alert and a new clock. Simple cases skip the doctor.
 
     <div class="wide" markdown>
 
-    [![After, in BPMN: the system gives the case to an admin, then a doctor, then issue staff, with an alert and a clock each time; simple cases go straight from admin to issue](../../images/underwriting-flow-after.svg){ .flow loading=lazy }](../../images/underwriting-flow-after.svg "Open full size")
+    [![Proposed, in BPMN: a system gives the case to an admin, then a doctor, then issue staff, with an alert and a clock each time; a gap the doctor finds goes back through the system to an admin, with an alert and a new clock; simple cases go straight from admin to issue; a decline needs the admin's letter; an unpaid case is reminded until the time limit, then closed](../../images/underwriting-flow-after.svg){ .flow loading=lazy }](../../images/underwriting-flow-after.svg "Open full size")
 
     </div>
 
 === "How a task is shared out"
 
-    **What it is:** the "pick, alert, start the clock" box of the After flow, opened up. Same rule for admins, doctors and issue staff.
+    **What it is:** the "pick, alert, start the clock" box of the Proposed flow, opened up. Same rule for admins, doctors and issue staff.
 
     <div class="wide" markdown>
 
@@ -71,12 +71,13 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
     </div>
 
-## What changes
+## What the proposal changes
 
-| | Before | After |
+| | Before | Proposed |
 |---|---|---|
 | Who shares out the work | A person, at every step | The system, by role and level |
-| How people find out | A mail, they have to look for it | An alert |
+| How people find out | A mail to the whole team, somebody takes the case | The case is in their box, with an alert |
+| Gap the doctor finds in the admin check | The doctor mails the admin and waits | Back to an admin, with an alert and a new clock |
 | Case above a doctor's limit | Handed back, then shared out again | Goes to the right level first |
 | Simple case | Waits for a doctor like any other | Goes straight to issue, QA reads a sample |
 | Time | Nobody measures it | A clock on every task |
@@ -88,11 +89,11 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
 | Role | What they do | What they may decide |
 |---|---|---|
-| Admin level 1 | Checks the papers | Send it back for a missing paper |
+| Admin level 1 | Checks the papers, writes the decline letter | Send it back for a missing paper |
 | Admin level 2 | Sorts out identity (eKYC) or address problems | Correct the details |
 | Doctor, level 1 to 3 | Reads the health answers: the doctor is the underwriter | Approve or decline, up to the signing limit of the level |
 | QA | Reads a sample of cases | Send a case to a doctor, not approve it |
-| Finance | Confirms the premium is paid in full | Hold the policy until it is |
+| Finance | Confirms the premium is paid in full, reminds the customer | Hold the policy until it is; close the case only at the time limit |
 | Issue staff | Issues the policy, prints and sends the health card | None: the case is already approved and paid |
 | Manager | Sets the limits, reads the month-end report | Change the limits and the size of the sample |
 

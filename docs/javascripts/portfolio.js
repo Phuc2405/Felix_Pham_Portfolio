@@ -714,6 +714,54 @@
     show(saved);
   }
 
+  // A table with filter buttons above it: <div class="tfilter" data-cols="Area,Priority"> before a table.
+  // One row of buttons per named column; a row shows when it matches every pick.
+  function setUpTableFilters() {
+    document.querySelectorAll('.md-content .tfilter[data-cols]').forEach(function (box) {
+      if (box.dataset.ready) return;
+      var next = box.nextElementSibling, table = next && (next.matches('table') ? next : next.querySelector('table'));
+      if (!table) return;
+      box.dataset.ready = '1';
+      var heads = [].map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      var rows = [].slice.call(table.querySelectorAll('tbody tr'));
+      var picks = {}, count = document.createElement('span');
+      count.className = 'tfilter__n';
+      function apply() {
+        var shown = 0;
+        rows.forEach(function (r) {
+          var ok = Object.keys(picks).every(function (c) { return picks[c] === null || r.children[c].textContent.trim() === picks[c]; });
+          r.hidden = !ok; if (ok) shown++;
+        });
+        count.textContent = shown === rows.length ? 'All ' + rows.length + ' shown' : shown + ' of ' + rows.length + ' shown';
+      }
+      box.dataset.cols.split(',').forEach(function (name) {
+        var c = heads.indexOf(name.trim()); if (c < 0) return;
+        picks[c] = null;
+        var seen = [];
+        rows.forEach(function (r) { var v = r.children[c].textContent.trim(); if (seen.indexOf(v) < 0) seen.push(v); });
+        var group = document.createElement('div');
+        group.className = 'tfilter__group';
+        group.setAttribute('role', 'group'); group.setAttribute('aria-label', name.trim());
+        var label = document.createElement('span'); label.className = 'tfilter__label'; label.textContent = name.trim();
+        group.appendChild(label);
+        [null].concat(seen).forEach(function (v) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = v === null ? 'All' : v;
+          b.setAttribute('aria-pressed', String(v === null));
+          b.addEventListener('click', function () {
+            picks[c] = v;
+            group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            apply();
+          });
+          group.appendChild(b);
+        });
+        box.appendChild(group);
+      });
+      box.appendChild(count);
+      apply();
+    });
+  }
+
   function arrive() {
     settle();
     linkName();
@@ -723,6 +771,7 @@
     wrapFolds();
     setUpStrips();
     setUpFinder();
+    setUpTableFilters();
     openFoldForHash();
     var here = cleanUrl(location.href), came = prevUrl;
     prevUrl = here;
