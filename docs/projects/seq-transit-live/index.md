@@ -20,17 +20,20 @@ tags:
   <div><span class="label">Outcome</span>A live page: the whole network on one screen, routes ranked by how often their trips end late, the road pieces that hold up the most buses, and a trip from A to B timed from what buses really did.</div>
 </div>
 
-<figure class="shot"><img src="../../images/projects/seq-transit-live.jpg" alt="The overview tab: 4 figures for the whole network, a bar chart of late trips for each hour of the day, and 3 short lists of routes and road pieces" loading="lazy"><figcaption>The overview: the whole network on one screen. A click on a route or a piece of road opens it in the next tab.</figcaption></figure>
-
 ## What the page answers
 
-| Tab | The question | How it answers |
-|---|---|---|
-| Overview | How are the buses running? | The share of trips that ended late, late trips hour by hour, and the 5 routes and 5 road pieces to look at first |
-| Routes and roads | Which route should be improved, and where on the road? | Routes ranked by their share of late trips. A map of road pieces, read by road (buses held up per hour) or by one route (what its typical bus loses on each piece) |
-| Your trip | How long should I allow from A to B? | Any 2 places: the walk, the bus and 1 change if needed, timed from real buses. One bus stop by stop, and a forecast for a bus that is late now |
-
-<figure class="shot"><img src="../../images/projects/seq-transit-live-roads.jpg" alt="The road view: a map of Brisbane with road pieces drawn in orange, darker where more buses are held up, beside a ranked list and a card for the picked piece" loading="lazy"><figcaption>Where on the road: each line is the road between 2 stops, darker where more buses are held up.</figcaption></figure>
+<div class="modes">
+  <div class="modes__group"><span class="label">Where the delays are</span>
+      <figure><a href="../../images/projects/seq-transit-live-overview.jpg"><img src="../../images/projects/seq-transit-live-overview.jpg" alt="The overview: 15% of trips ended late, a bar chart of late trips for each hour of the day with the worst hour at 38%, and 3 short lists of routes and road pieces" loading="lazy"></a><figcaption><strong>How are the buses running.</strong> The share of trips that ended late, late trips hour by hour, and the routes and road pieces to look at first.</figcaption></figure>
+      <figure><a href="../../images/projects/seq-transit-live-routes.jpg"><img src="../../images/projects/seq-transit-live-routes.jpg" alt="A ranked table of routes: route 204 on top with 37% of 43 trips late, each row with a 3-part bar and a sentence on what the lateness looks like" loading="lazy"></a><figcaption><strong>Which route to improve.</strong> Routes ranked by their share of late trips, with what the lateness looks like on each.</figcaption></figure>
+      <figure><a href="../../images/projects/seq-transit-live-roads.jpg"><img src="../../images/projects/seq-transit-live-roads.jpg" alt="A map of Brisbane with road pieces drawn in orange, darker where more buses are held up, beside the card of the picked piece: 10 buses held up per hour, 23% of those that pass" loading="lazy"></a><figcaption><strong>Where on the road.</strong> Each line is the road between 2 stops, darker where more buses are held up. A click opens the piece and its routes.</figcaption></figure>
+  </div>
+  <div class="modes__group"><span class="label">Your trip</span>
+      <figure><a href="../../images/projects/seq-transit-live-a-to-b.jpg"><img src="../../images/projects/seq-transit-live-a-to-b.jpg" alt="A trip from Upper Mt Gravatt to the City to arrive by 8:30 am: leave by 7:56 am on route 573, in time 100% of 11 journeys seen, with the walk and the ride as steps and other routes in a table" loading="lazy"></a><figcaption><strong>From A to B.</strong> Any 2 places and a time to arrive by: when to leave, and how often that departure was in time.</figcaption></figure>
+      <figure><a href="../../images/projects/seq-transit-live-catch.jpg"><img src="../../images/projects/seq-transit-live-catch.jpg" alt="A map of the city centre with every stop as a dot and a place marked you, beside the answer for route M2 at King George Square: next bus expected 5:16 am, a 3 minute walk, leave by 5:12 am, 96% on time at this stop" loading="lazy"></a><figcaption><strong>Catch a ride.</strong> Click a stop on the map: the walk from where you are, how often the route is on time there, and when to leave for the next one.</figcaption></figure>
+      <figure><a href="../../images/projects/seq-transit-live-stops.jpg"><img src="../../images/projects/seq-transit-live-stops.jpg" alt="Route M2 from RBWH station to UQ Lakes station: 1.5 minutes early at the end, a map of its stops and a step chart of minutes late at each stop, red for time lost and blue for time won back" loading="lazy"></a><figcaption><strong>Late or early at each stop.</strong> One route between 2 stops: minutes late at each stop, drawn as steps of time lost and time won back.</figcaption></figure>
+  </div>
+</div>
 
 ## How it works
 
