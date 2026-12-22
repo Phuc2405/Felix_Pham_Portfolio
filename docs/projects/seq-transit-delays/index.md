@@ -12,11 +12,11 @@ tags:
 
 <div class="pmeta"><span><b>When</b> Dec 2026</span><span><b>Domain</b> Public transport data, Brisbane</span><span><b>Data</b> Translink open data, CC BY 4.0</span></div>
 
-<p class="lede">A web page that answers one question from open data: where are Brisbane's buses delayed? Which route ends late most often, on which piece of road, and how early or late one bus is at each stop.</p>
+<p class="lede">A web page that answers one question from open data: where are Brisbane's buses delayed? Which route ends late most often, on which piece of road, and how early or late one bus is at each stop. The same page covers the trains, ferries and trams of South East Queensland, and 6 more bus areas.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Translink publishes where every bus is, a few times a minute. A live map shows only this moment: which route is late most often, and where on the road the time goes, stays unanswered.</div>
-  <div><span class="label">What I did</span>Built a scheduled job that reads the live feed about every 5 minutes and saves it, an analysis that turns what was saved into shares, rates and middle values, and a page with 3 tabs that reads the result.</div>
+  <div><span class="label">What I did</span>Built a job that reads the live feed about every 5 minutes, day and night, and saves it, an analysis that turns what was saved into shares, rates and middle values, and a page with 3 tabs that reads the result.</div>
   <div><span class="label">Outcome</span>A live page: the whole network on one screen, routes ranked by how often their trips end late, the road pieces that hold up the most buses, and a trip from A to B timed from what buses really did.</div>
 </div>
 
@@ -38,7 +38,7 @@ tags:
 ## How it works
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Collect</strong>A scheduled job reads the live feed about every 5 minutes and saves the next stops of every bus.</div>
+  <div><span class="chain__n">1</span><strong>Collect</strong>A job on GitHub reads the live feed about every 5 minutes and saves the next stops of every bus, train, ferry and tram. Each reading starts the next one.</div>
   <div><span class="chain__n">2</span><strong>Match</strong>Each record is matched to the timetable: this bus, this trip, this stop, this planned time.</div>
   <div><span class="chain__n">3</span><strong>Measure</strong>Lost time on a piece of road is the run time minus a good run on the same piece.</div>
   <div class="chain--end"><span class="chain__n">4</span><strong>Show</strong>After each reading the job publishes small result files and the page reads them. One server function adds the buses on the road now.</div>
@@ -50,8 +50,9 @@ tags:
 |---|---|
 | Shares, rates and middle values, never running totals | A total grows with every hour collected, and a busy route always looks worst. A share can be compared between routes and between days |
 | Lost time is counted against a good run on the same road | The timetable already has slow roads built into it. A good run, the fastest 15% of buses seen there, shows what the road can do |
+| Each finished day is kept as counts, not as a middle value | The middle values of 7 days cannot be put together into the middle value of a week. Counts can: how many trips of a route ended how many minutes late, hour by hour. So a week can be put next to the week before |
 | Every route on a road piece, and one route across its pieces | If most routes slow down at the same place, the road is the likely reason. If only one does, look at that route first |
-| A reading every 5 minutes, and what it loses, is said on the page | A free scheduled job cannot run more often, and it can start late. The feed drops a stop about a minute after the bus has passed it, so most stop times are the feed's last forecast, not a measured arrival. A bus or trip that disappears from the feed between 2 readings is left out. The page prints how much of its data is forecast |
+| A reading every 5 minutes, and what it loses, is said on the page | 5 minutes is the shortest interval GitHub offers for a scheduled job, and a run can start late. The feed drops a stop about a minute after the bus has passed it, so most stop times are the feed's last forecast, not a measured arrival. A bus or trip that disappears from the feed between 2 readings is left out. The page prints how much of its data is forecast |
 | Thin data is said out loud | A route is ranked from 20 trips and an hour of the day is drawn from 20 trips. Below that the page says "too few to say" |
 | No key, no account, nothing kept about visitors | One server function reads Translink and shares one answer for 20 seconds, so visitors never call Translink themselves. The page loads scripts and styles only from itself |
 
