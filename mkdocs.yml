@@ -77,10 +77,6 @@ nav:
           - projects/seq-transit-delays/index.md
           - Product: projects/seq-transit-delays/product.md
           - System development: projects/seq-transit-delays/engineering.md
-      - Deposit Book:
-          - projects/deposit-book/index.md
-          - Business analysis: projects/deposit-book/ba.md
-          - Quality assurance: projects/deposit-book/qa.md
 
 not_in_nav: |
   tags.md
