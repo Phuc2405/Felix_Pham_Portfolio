@@ -40,7 +40,7 @@ It is made for Vietnam: prices in whole đồng, and addresses in the new two-le
 
 | Step | What it looks like |
 |---|---|
-| Rule | BR-25 on the [business analysis page](business-analysis.md): accept only when the wallet covers the fee of this job |
+| Rule | BR-25 on the [business analysis page](business-analysis.md): accept a cash job only when the wallet covers its fee |
 | Screen | Draws only the buttons this person may press on this booking |
 | Rules layer | Works out the part of the person from the booking itself. An illegal move is refused before any network call |
 | Database function | Locks the row, so 2 accepts at once are queued, then checks the version, the move, the time clash and the wallet |
@@ -89,21 +89,21 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Wallet data"
 
-    **Shows:** the provider's wallet: top-up requests and wallet entries. The balance is the sum of the entries, never a stored number.
+    **Shows:** the provider's wallet: top-up requests, wallet entries and how each booking is paid. The balance is the sum of the entries, never a stored number.
 
     <div class="wide" markdown>
 
-    [![Data model: provider, wallet entry (top-up, fee, adjustment) and top-up request with its code and status](../../images/housing-service-er-wallet.svg){ .flow loading=lazy }](../../images/housing-service-er-wallet.svg "Open full size")
+    [![Data model: provider, wallet entry (top-up, pay, withdrawal, fee, adjustment), top-up request with its code and status, and booking with its way to pay and the state of the money](../../images/housing-service-er-wallet.svg){ .flow loading=lazy }](../../images/housing-service-er-wallet.svg "Open full size")
 
     </div>
 
 === "Money flow"
 
-    **Shows:** where the money goes: cash from customer to provider, the wallet top-up through the bank, and the 15% fee taken once on completion.
+    **Shows:** where the money goes: an app payment through the bank, held until the job is done; cash from customer to provider; the wallet top-up; and the 15% fee, taken once.
 
     <div class="wide" markdown>
 
-    [![Data flow: customer pays cash, provider tops up by bank transfer with a code, the wallet is checked on Accept and the fee is taken on Complete](../../images/housing-service-data-flow-wallet.svg){ .flow loading=lazy }](../../images/housing-service-data-flow-wallet.svg "Open full size")
+    [![Data flow: the customer pays by bank transfer with a code and the app holds the price, or pays the provider in cash; the provider tops up the wallet the same way; the wallet is checked on Accept of a cash job and settled on completion](../../images/housing-service-data-flow-wallet.svg){ .flow loading=lazy }](../../images/housing-service-data-flow-wallet.svg "Open full size")
 
     </div>
 
@@ -123,12 +123,13 @@ Click a diagram to open it over the page, then zoom and drag.
 </details>
 
 <details class="fold" id="design-and-safety-choices" markdown>
-<summary>Design and safety choices <span class="fold__n">5 rows</span></summary>
+<summary>Design and safety choices <span class="fold__n">6 rows</span></summary>
 
 | Need | How |
 |---|---|
 | Who may do what | Row-level security on every table, closed by default. Nobody can edit their own role, verification or stars |
 | Personal details | Street address and phones sit in their own table, released by one function. A phone number typed by hand is replaced before the text is saved. Push messages carry none |
+| Amounts the provider may not see yet | Taken out of the booking before the data leaves the store, and once more in the hook that feeds the screens |
 | Untrusted input | Every action checks its input against a schema first |
 | Sign-in on the phone | Tokens stay in the secure store of the device, never in plain storage |
 | Error messages | Raw database errors are never shown, since they can reveal whether an account exists |
