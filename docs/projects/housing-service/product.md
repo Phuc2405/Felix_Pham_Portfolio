@@ -49,15 +49,15 @@ So the app earns its fee and never holds the money of a customer. The weak point
 
 <div class="modes">
   <div class="modes__group">
-      <figure><a href="../../../images/projects/housing-service-two-views.jpg"><img src="../../../images/projects/housing-service-two-views.jpg" alt="The same booking twice: the customer reads pay 280,000 dong in cash when the job is done, the provider also reads the app fee of 42,000" loading="lazy"></a><figcaption><strong>One booking, two views.</strong> Both see the same price. Only the provider sees the fee.</figcaption></figure>
-      <figure><a href="../../../images/projects/housing-service-admin.jpg"><img src="../../../images/projects/housing-service-admin.jpg" alt="The admin queue: a suspicious cancel with a fee of 39,000 dong, 2nd time for the same pair, and a job nobody closed; beside it, transfers with a wrong or expired code to credit or send back" loading="lazy"></a><figcaption><strong>An admin for the rest.</strong> Late cancels that repeat, jobs nobody closed, transfers with a wrong code.</figcaption></figure>
+      <figure><a href="../../../images/projects/housing-service-topup.jpg"><img src="../../../images/projects/housing-service-topup.jpg" alt="A provider with an empty wallet presses Accept: the app asks for a 36,000 dong fee and offers to open the wallet; beside it, the top-up: 200,000 dong, the transfer code and when it expires" loading="lazy"></a><figcaption><strong>Wallet short: top up first.</strong> The provider transfers the amount with a one-off code. Only the message of the bank adds it to the wallet.</figcaption></figure>
+      <figure><a href="../../../images/projects/housing-service-phones.jpg"><img src="../../../images/projects/housing-service-phones.jpg" alt="A chat where the provider typed a phone number: it reads number hidden; beside it, the booking once the provider is on the way, with the phone number of the customer" loading="lazy"></a><figcaption><strong>Numbers open with the address.</strong> A phone number typed in the chat is hidden until the provider sets off.</figcaption></figure>
   </div>
 </div>
 
 ### Keeping the job in the app
 
 <div class="chain">
-  <div><span class="chain__n">1</span><strong>Address late</strong>Accepting shows only the ward. The rest opens when the provider sets off.</div>
+  <div><span class="chain__n">1</span><strong>Address late</strong>Accepting shows only the ward. The street address and phones open when the provider sets off.</div>
   <div><span class="chain__n">2</span><strong>Fee on hold</strong>Cancel after that, and the fee waits 48 hours.</div>
   <div><span class="chain__n">3</span><strong>Ask the customer</strong>Did the provider come? Yes: the fee is taken, and the customer can still review.</div>
   <div class="chain--end"><span class="chain__n">4</span><strong>Count, not trust</strong>Both may say no. The 2nd time in 30 days, an admin decides.</div>
@@ -76,7 +76,7 @@ The customer has a reason to answer honestly: only a job recorded in the app can
 |---|---|
 | The price is fixed before booking, worked out by the system | The customer is not pushed up; a provider cannot lower it to dodge the fee |
 | Every step of a booking is checked | No skipped steps; nobody presses the step of another person |
-| The street address and phones stay hidden until the provider sets off | Easier to book; accepting a job is not a way to collect addresses |
+| The street address and phones stay hidden until the provider sets off, also when a number is typed in the chat | Easier to book; accepting a job is not a way to collect addresses |
 | Reviews come only from completed bookings | Hard to fake; good providers earn a real reputation |
 | Chat and notifications sit inside each booking | No need to move to another messaging app |
 | The provider keeps the cash and the fee comes from the wallet | The app earns without holding the money of a customer |

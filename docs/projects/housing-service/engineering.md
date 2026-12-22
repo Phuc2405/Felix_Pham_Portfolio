@@ -128,7 +128,7 @@ Click a diagram to open it over the page, then zoom and drag.
 | Need | How |
 |---|---|
 | Who may do what | Row-level security on every table, closed by default. Nobody can edit their own role, verification or stars |
-| Personal details | Street address and phones sit in their own table, released by one function. Push messages carry none |
+| Personal details | Street address and phones sit in their own table, released by one function. A phone number typed by hand is replaced before the text is saved. Push messages carry none |
 | Untrusted input | Every action checks its input against a schema first |
 | Sign-in on the phone | Tokens stay in the secure store of the device, never in plain storage |
 | Error messages | Raw database errors are never shown, since they can reveal whether an account exists |

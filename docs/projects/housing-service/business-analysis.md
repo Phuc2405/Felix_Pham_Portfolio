@@ -22,7 +22,7 @@ I wrote each rule down as one sentence, with the function in the code that enfor
 <div class="facts">
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">states a booking can be in</div></div>
   <div class="fact"><div class="fact__num">5</div><div class="fact__label">checks every change runs, in a fixed order</div></div>
-  <div class="fact"><div class="fact__num">41</div><div class="fact__label">business rules the app must always obey</div></div>
+  <div class="fact"><div class="fact__num">42</div><div class="fact__label">business rules the app must always obey</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -99,6 +99,7 @@ A provider could accept a job, read the address, cancel, and do it for cash: the
 | What they might try | What the app does |
 |---|---|
 | Accept only to get the address | Accepting shows the ward. The street address and phones open when the provider sets off, at most 2 hours before the start |
+| Swap phone numbers in the chat after Accept | A number typed in a message is hidden, also spelled out in words or split over several messages. Both numbers show in the booking when the provider sets off |
 | Set off, cancel, then do the job for cash | The fee stays on hold for 48 hours and the customer is asked: did the provider come and do the job? |
 | Both sides say no | The fee is released the first time, but the cancel is counted. The 2nd time for the same pair in 30 days, the fee stays on hold and an admin decides |
 | The same provider does it with different customers | 3 accepted jobs cancelled in 30 days: hidden from search, and no new jobs until an admin reopens or the 30 days pass |
@@ -185,7 +186,7 @@ The 7 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
     </div>
 
 <details class="fold" id="the-business-rules" markdown>
-<summary>The business rules <span class="fold__n">41 rules</span></summary>
+<summary>The business rules <span class="fold__n">42 rules</span></summary>
 
 <div class="tfilter" data-cols="Area"></div>
 
@@ -232,12 +233,13 @@ The 7 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 | BR-39 | Admin | A transfer with a wrong or expired code is matched to a top-up and credited, or sent back |
 | BR-40 | Admin | The Verified mark appears only after an admin has checked the papers |
 | BR-41 | Admin | An admin sees no street address and no phone number, and every decision is logged |
+| BR-42 | Privacy | A phone number typed in a chat is hidden until the provider sets off; in a note, a cancel reason or a review it is always hidden |
 
 </details>
 
 ## Download
 
-The pack holds the use cases, every rule with the function that enforces it, and the open questions. The test cases follow the same 41 rules. The zip has all 14 diagrams as PNG pictures.
+The pack holds the use cases, every rule with the function that enforces it, and the open questions. The test cases follow the same 42 rules. The zip has all 14 diagrams as PNG pictures.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Home-Service-Test-Case.xlsx" download>Download the test cases (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
