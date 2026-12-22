@@ -758,6 +758,7 @@
   .md-typeset table[data-stack]:not([class]) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .md-typeset table[data-stack]:not([class]) tbody { display: block; }
   .md-typeset table[data-stack]:not([class]) tr { display: block; margin: 0 0 0.5rem; padding: 0.55rem 0.8rem 0.6rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .md-typeset table[data-stack]:not([class]) tr[hidden] { display: none; }   /* rows a filter leaves out */
   .md-typeset .fold__body table[data-stack]:not([class]) tr { background: var(--paper); }
   .md-typeset table[data-stack]:not([class]) td,
   .md-typeset .fold__body table[data-stack]:not([class]) td,
@@ -790,6 +791,7 @@
 
 /* Processville overview: each way to use the app with a picture */
 .modes { display: grid; gap: 1.2rem; margin: 1.2rem 0 1.6rem; }
+@media (min-width: 76.25em) { .modes--pair { grid-template-columns: 1fr 1fr; gap: 1.6rem; } .modes--pair .modes__group { grid-template-rows: auto 1fr; } }   /* 2 groups side by side: customer and provider */
 .modes__group { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
 .modes__group > .label { grid-column: 1 / -1; color: var(--accent); margin: 0; }
 .md-typeset .modes figure { margin: 0; padding: 0.6rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }

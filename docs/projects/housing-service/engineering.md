@@ -9,21 +9,18 @@ tags:
 
 # System development
 
-<p class="lede">How is the app built so the rules hold, and so it feels local?</p>
-
-<div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>
+<p class="lede">How is the app built so the rules hold?</p>
 
 <p class="level"><b>Level 1</b> Overview</p>
 
 ## In short
 
-A React Native app in TypeScript on Supabase, for phones and the web. The business rules live in one plain TypeScript layer, and the database checks every change again: the app cannot insert or update a booking directly, and each user sees only their own bookings.
+A React Native app in TypeScript on Supabase, for phones and the web. The business rules live in one plain TypeScript layer, and the database checks every change again: the app cannot write a booking directly, and each user sees only their own.
 
-It is made for Vietnam: prices in whole đồng, and addresses in the new two-level system, with all 34 provinces and 3,321 wards generated from the official code list.
+It is made for Vietnam: prices in whole đồng, and addresses in the new two-level system from the official code list.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">3</div><div class="fact__label">layers; the middle one, the rules, imports nothing from the other two</div></div>
-  <div class="fact"><div class="fact__num">10</div><div class="fact__label">tables, all with row-level security and no access for visitors</div></div>
+  <div class="fact"><div class="fact__num">3</div><div class="fact__label">layers; the middle one, the rules, depends on neither of the others</div></div>
   <div class="fact"><div class="fact__num">0</div><div class="fact__label">direct writes to bookings from the app: every write is a database function</div></div>
   <div class="fact"><div class="fact__num">3,321</div><div class="fact__label">wards in 34 provinces, from the official code list</div></div>
 </div>
@@ -34,22 +31,20 @@ It is made for Vietnam: prices in whole đồng, and addresses in the new two-le
 
 <div class="chain">
   <div><span class="chain__n">1</span><strong>Screens and hooks</strong>Screens only draw; state and side effects live in hooks.</div>
-  <div><span class="chain__n">2</span><strong>Rules in plain TypeScript</strong>Booking states, slots, quote, validation. No React, no database.</div>
-  <div><span class="chain__n">3</span><strong>Adapters</strong>Database, sign-in, notifications, location. One file binds them to the rules.</div>
+  <div><span class="chain__n">2</span><strong>Rules in plain TypeScript</strong>Booking states, slots, price. No React, no database.</div>
+  <div><span class="chain__n">3</span><strong>Adapters</strong>Database, sign-in, notifications, location.</div>
   <div class="chain--end"><span class="chain__n">4</span><strong>Database functions</strong>Lock the row and check everything again. This is the security boundary.</div>
 </div>
-
-Screens depend on the rules, adapters depend on the rules, and the rules depend on neither.
 
 ### One worked example: a provider accepts a job
 
 | Step | What it looks like |
 |---|---|
-| Rule | BR-25 on the [business analysis page](business-analysis.md): a provider may accept only when the wallet covers this job's fee, on top of fees held for jobs under way |
-| Screen | Draws only the buttons the booking allows this person. Accept is there because the booking is requested |
-| Rules layer | Validates the input and works out the person's part from the booking itself, not from the role the screen shows. An illegal move is refused before any network call |
-| Database function | Locks the provider's row, so two accepts at once are queued. Checks the party, the version, the move, the time clash and the wallet again |
-| After the change | A trigger writes the notification; the customer's open app updates live |
+| Rule | BR-25 on the [business analysis page](business-analysis.md): accept only when the wallet covers the fee of this job |
+| Screen | Draws only the buttons this person may press on this booking |
+| Rules layer | Works out the part of the person from the booking itself. An illegal move is refused before any network call |
+| Database function | Locks the row, so 2 accepts at once are queued, then checks the version, the move, the time clash and the wallet |
+| After the change | A trigger writes the notification; the open app of the customer updates live |
 
 <details class="fold" id="made-for-vietnam" markdown>
 <summary>Made for Vietnam <span class="fold__n">5 rows</span></summary>
@@ -74,7 +69,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Architecture"
 
-    **Shows:** what the system is made of. The app has three layers; one file picks the adapters: the real database, or sample data for the demo.
+    **Shows:** what the system is made of. The app has 3 layers; one file picks the adapters: the real database, or sample data for the demo.
 
     <div class="wide" markdown>
 
@@ -92,26 +87,6 @@ Click a diagram to open it over the page, then zoom and drag.
 
     </div>
 
-=== "Reviews data"
-
-    **Shows:** one review per completed booking, its replies and likes. A trigger recomputes the provider's rating from this table.
-
-    <div class="wide" markdown>
-
-    [![Data model: booking, person, review, reply and like, with one review per completed booking](../../images/housing-service-er-reviews.svg){ .flow loading=lazy }](../../images/housing-service-er-reviews.svg "Open full size")
-
-    </div>
-
-=== "Chat data"
-
-    **Shows:** conversations, messages, notifications and push tokens. Participants are an array of ids; access is checked by row-level security and server functions.
-
-    <div class="wide" markdown>
-
-    [![Data model: person, conversation, message, notification and push token](../../images/housing-service-er-chat-notifications.svg){ .flow loading=lazy }](../../images/housing-service-er-chat-notifications.svg "Open full size")
-
-    </div>
-
 === "Wallet data"
 
     **Shows:** the provider's wallet: top-up requests and wallet entries. The balance is the sum of the entries, never a stored number.
@@ -119,16 +94,6 @@ Click a diagram to open it over the page, then zoom and drag.
     <div class="wide" markdown>
 
     [![Data model: provider, wallet entry (top-up, fee, adjustment) and top-up request with its code and status](../../images/housing-service-er-wallet.svg){ .flow loading=lazy }](../../images/housing-service-er-wallet.svg "Open full size")
-
-    </div>
-
-=== "Notification flow"
-
-    **Shows:** where a notification goes: an event, the trigger that writes it, then the live update in the app, push and email by the user's channel choice.
-
-    <div class="wide" markdown>
-
-    [![Data flow: booking and message events, the notification trigger, the notifications table, live updates, the send function, push and email](../../images/housing-service-data-flow-notifications.svg){ .flow loading=lazy }](../../images/housing-service-data-flow-notifications.svg "Open full size")
 
     </div>
 
@@ -142,127 +107,52 @@ Click a diagram to open it over the page, then zoom and drag.
 
     </div>
 
-<details class="fold" markdown>
-<summary>Where each rule lives: the write paths <span class="fold__n">8 rows</span></summary>
+<details class="fold" id="where-each-rule-lives" markdown>
+<summary>Where each rule lives: the write paths <span class="fold__n">7 rows</span></summary>
 
 | Function | Rule enforced |
 |---|---|
-| Create booking | Caller is the customer; not their own service; notice of at least 1 hour and at most 90 days; the service belongs to that provider; end time and price worked out by the server; no clash with the provider's active jobs; the masked address has no street fields; booking and private details are written together or not at all |
-| Change state | Party check; row lock; version check; table of legal next states; provider-only actions; a reason for cancelling after acceptance; no double booking on accept; history appended |
-| Private details | Released only to the two parties, and to the provider only while the job is live |
-| Provider search | Masked listing; radius search that respects both the customer's radius and the provider's own |
-| Person cards | A shortened name and picture, only for people you share a booking or chat with, or for providers |
+| Create booking | Not their own service; 1 hour to 90 days ahead; price and end time worked out by the server; no clash with an accepted job |
+| Change state | The right person, the current version and a legal next state; a reason when cancelling; no setting off earlier than 2 hours before; no double booking |
+| Private details | Released only to the 2 parties, and to the provider only from setting off until the job ends |
+| Provider search | A masked listing, within the area of both the customer and the provider |
 | Start a conversation | Only with a provider or someone you share a booking with |
 | Create a review | Only by the customer of a completed booking, once |
-| Confirm a top-up | Not callable by the app at all; reserved for the payment server |
+| Confirm a top-up | The app cannot call it: reserved for the payment server |
 
 </details>
 
-<details class="fold" markdown>
-<summary>Design and safety choices <span class="fold__n">6 rows</span></summary>
+<details class="fold" id="design-and-safety-choices" markdown>
+<summary>Design and safety choices <span class="fold__n">5 rows</span></summary>
 
-| Requirement | How |
+| Need | How |
 |---|---|
-| Sign-in tokens on the phone | In the device's secure store, split into chunks because large sessions break one platform's key store. Never in plain app storage |
-| Untrusted input | Every use case starts by validating against a schema. Text is stripped of control characters and capped in length. Data coming back from the database is parsed the same way |
-| Who may do what | Row-level security on every table, deny by default. Column permissions stop a user editing their own roles, verification status or rating |
-| Personal details | Street address and phones live in a separate table, released by one function to the two parties, only while the job is live. Push messages carry none |
-| Error messages | Raw database and sign-in errors are never shown, since they can reveal the schema or whether an account exists |
-| Passwords | Not copied into any app table: the sign-in service owns credentials, so a hash in the app's own tables would only widen the attack surface |
+| Who may do what | Row-level security on every table, closed by default. Nobody can edit their own role, verification or stars |
+| Personal details | Street address and phones sit in their own table, released by one function. Push messages carry none |
+| Untrusted input | Every action checks its input against a schema first |
+| Sign-in on the phone | Tokens stay in the secure store of the device, never in plain storage |
+| Error messages | Raw database errors are never shown, since they can reveal whether an account exists |
 
 </details>
 
-<details class="fold" markdown>
-<summary>Design patterns and what each buys <span class="fold__n">8 rows</span></summary>
+<details class="fold" id="design-patterns" markdown>
+<summary>Design patterns and what each buys <span class="fold__n">6 rows</span></summary>
 
 | Pattern | Where | What it buys |
 |---|---|---|
-| Repository | Interfaces in the domain, adapters in infrastructure | Use cases never see SQL. Moving database means new adapters and a few lines in one file. An in-memory adapter in the tests already proves a second one works |
-| State | One class per booking status | Only legal actions are implemented; the base class rejects the rest. The same list drives the buttons |
-| Strategy | Notification channels and sign-in methods | Channels and methods are interchangeable; swapping a push or email provider changes one class |
-| Factory | Navigation per role | Each role is a list of tabs rendered by one generic navigator. Provider screens cannot leak into the customer tree |
-| Caching proxy | Wraps the real repositories behind the same interface | Catalogue reads are cached for 60 seconds, least recently used first out, with identical requests in flight merged. A write clears by key prefix; changing user clears everything |
-| Flyweight | Number and date formatters; service categories | One shared formatter per format instead of one per call, which matters in a long list |
-| Observer | Notification provider and live subscriptions | Screens subscribe to changes instead of asking repeatedly |
-| View-model hooks | Search and provider detail | Screens only draw. Filters are a pure function that returns the same object when nothing changed, so a tap that changes nothing costs no redraw and no request |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Rendering rules <span class="fold__n">5 rules</span></summary>
-
-- Long lists are virtualised. Nothing maps a full array inside a scrolling view.
-- A row is memoised and receives one stable callback that takes an id, so liking one review redraws that card only.
-- The data hook is latest-request-wins: a slow older answer cannot overwrite a newer one when filters change fast, and the previous data stays on screen while reloading.
-- Pressing down on a provider card starts fetching the detail before the finger lifts.
-- Work history loads the first time its tab is opened.
-
-</details>
-
-<details class="fold" markdown>
-<summary>Tables <span class="fold__n">10 rows</span></summary>
-
-| Table | Purpose |
-|---|---|
-| Persons | Identity; the same id as the sign-in service; a list of roles |
-| Customer profiles | One per customer: saved addresses and preferences |
-| Provider profiles | One per provider: base location, working hours, rating, skills |
-| Services | What a provider sells |
-| Bookings | The lifecycle record, with a masked address and its history |
-| Booking private details | The vault for street address, exact location and access notes |
-| Conversations | Chat threads |
-| Messages | Chat messages with read marks |
-| Notifications | The in-app feed and the outbox for push and email; written by triggers only |
-| Push tokens | One per device; no access from the app except through a function |
-
-The wallet adds its own tables in a later migration: top-up requests and ledger entries, from which the balance is summed.
-
-</details>
-
-<details class="fold" markdown>
-<summary>How the rules are checked in code <span class="fold__n">6 kinds</span></summary>
-
-| Kind of check | What it proves |
-|---|---|
-| Domain | The state machine, slots, quote, commission, editing, Vietnamese address data |
-| Property-based | Rules hold over generated cases, not a handful of examples |
-| Parity | The state table in SQL and the one in TypeScript allow exactly the same moves |
-| Contract | The app calls each database function with the arguments it expects |
-| Demo flows | The customer and provider journeys in the browser demo |
-| Database script | Row-level security, function guards and the release of personal details, against a database |
-
-</details>
-
-<details class="fold" markdown>
-<summary>Why the schema would port to a document database <span class="fold__n">6 rules</span></summary>
-
-The brief asked that a later move to a document database stay cheap. Six rules in the schema keep it so:
-
-1. One table per future collection; no read needs a join to rebuild a record.
-2. Variable or nested data is stored as JSON and would embed unchanged.
-3. Lists are arrays, not join tables.
-4. Locations are stored in the standard geographic JSON format; the spatial column is generated from it.
-5. Keys are UUIDs, so nothing needs renumbering.
-6. Business rules live in the domain layer and in functions, not in cascading foreign keys.
-
-</details>
-
-<details class="fold" markdown>
-<summary>Assumptions and limits: not built yet <span class="fold__n">6 items</span></summary>
-
-1. Provider screens to edit profile, hourly rate, working hours and services. The logic exists.
-2. The screen where a customer writes a review. The table, replies, likes and rating trigger exist.
-3. Search from the customer's real location.
-4. The bank connection that credits a top-up; then extras approved by the customer, rebooking, check-in by location, online payment and deposits.
-5. Sign-in by phone with a text-message code.
-6. A personal-data review against current Vietnamese law before any release: consent and the right to delete an account.
+| Repository | Between the rules and the database | The demo swaps the database for sample data without touching a rule |
+| State | One class for each booking status | Only legal actions exist, and the same list draws the buttons |
+| Strategy | Notification channels, sign-in methods | Swapping a push or email service changes one class |
+| Factory | Menus for each role | Provider and admin screens cannot leak into the customer side |
+| Caching proxy | In front of the real repositories | Repeated reads are answered from memory for 60 seconds |
+| Observer | Notifications and live updates | Screens listen for changes instead of asking again and again |
 
 </details>
 
 ## Download
 
-Every diagram on this page, as PNG pictures anyone can open.
+The zip has all 7 diagrams of the system and its data, as PNG pictures.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
-<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a><a href="../qa/">Quality assurance</a></div>
+<div class="others"><span class="label">Other views of this project</span><a href="../product/">Product</a><a href="../business-analysis/">Business analysis</a></div>
