@@ -1,4 +1,5 @@
-mkdocs>=1.6,<2
-mkdocs-material>=9.6,<10
-pymdown-extensions>=10.0
-mkdocs-bpmn-js
+# exact versions: the site CI builds is the one checked on this PC, and a hijacked new release is not picked up by itself
+mkdocs==1.6.1
+mkdocs-material==9.7.6
+pymdown-extensions==11.0
+mkdocs-bpmn-js==0.2.0
