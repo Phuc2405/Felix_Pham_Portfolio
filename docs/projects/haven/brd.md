@@ -104,6 +104,18 @@ The highest-risk part of the product. Each rule is written so a test can prove i
 
 </details>
 
+### The rules on screen
+
+How 3 of these requirements look in the app.
+
+<div class="modes">
+  <div class="modes__group">
+      <figure><a href="../../../images/projects/haven-notice.jpg"><img src="../../../images/projects/haven-notice.jpg" alt="The first notice: Hi, this is Haven, with what it is not, 18 and over, not a person, private, and what to do when in danger, above the button I understand" loading="lazy"></a><figcaption><strong>First notice.</strong> What Haven is not, before the first message. <span style="white-space:nowrap"><code>REQ-CHAT-07</code></span> <span style="white-space:nowrap"><code>NFR-02</code></span></figcaption></figure>
+      <figure><a href="../../../images/projects/haven-crisis.jpg"><img src="../../../images/projects/haven-crisis.jpg" alt="The crisis card: Let us pause here for a moment, call 000 if life is in danger, and Lifeline Australia 13 11 14 to call or text" loading="lazy"></a><figcaption><strong>Crisis card.</strong> Normal chat stops and help lines come first. <span style="white-space:nowrap"><code>BR-02</code></span> <span style="white-space:nowrap"><code>REQ-CHAT-06</code></span></figcaption></figure>
+      <figure><a href="../../../images/projects/haven-help.jpg"><img src="../../../images/projects/haven-help.jpg" alt="The Get help now window with Australia picked: Triple Zero, Lifeline Australia, and the date and page where each number was checked" loading="lazy"></a><figcaption><strong>Help at any time.</strong> One click from every screen, each number with the date and page of its check. <span style="white-space:nowrap"><code>REQ-CHAT-09</code></span> <span style="white-space:nowrap"><code>BR-05</code></span></figcaption></figure>
+  </div>
+</div>
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
@@ -218,3 +230,5 @@ The pack also has each use case written out, the business rules with examples, a
 The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Haven-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
+
+<div class="others"><span class="label">Other views of this project</span><a href="../engineering/">System development</a></div>

@@ -70,6 +70,7 @@ nav:
       - Haven:
           - projects/haven/index.md
           - Business analysis: projects/haven/brd.md
+          - System development: projects/haven/engineering.md
       - Trend scan: projects/trend-scan/index.md
       - SEQ Transit Delays: projects/seq-transit-delays/index.md
 

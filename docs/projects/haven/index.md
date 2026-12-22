@@ -10,41 +10,34 @@ tags:
 
 <div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Emotional check-in, not therapy</span></div>
 
-<p class="lede">People want somewhere private to put feelings into words, and stigma stops many of them asking anyone. My job was to write the requirements for that space, including the rules for when a supportive chat must stop and point to real help.</p>
+<p class="lede">A web page where an adult can put a feeling into words, in Vietnamese or English: pick 1 of 8 feelings or write a few lines, and read a short reply. What is written stays on the device, and a message that sounds like a crisis brings up real help lines first.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>No low-friction, private place just for saying how you feel. And a chat that misses a crisis does real harm.</div>
-  <div><span class="label">What I did</span>Framed the problem, drew the scope boundary, wrote the requirements and the crisis rules, and made each rule testable.</div>
-  <div><span class="label">Outcome</span>A requirements document. Then an app built from it on my machine: a crisis check reads every message first, and a small emotion model is held to a gate written before scoring.</div>
+  <div><span class="label">What I did</span>Wrote the requirements and the crisis rules, then built the app from them: the check-in with 8 feelings, a small model that guesses the feeling, pre-written replies, the crisis check with help lines, a mood journal and privacy controls.</div>
+  <div><span class="label">Outcome</span>A working app on my machine. A crisis check reads every message first, and the words a person writes are never saved or sent.</div>
+</div>
+
+<div class="modes">
+  <div class="modes__group"><span class="label">Check in</span>
+    <figure><a href="../../images/projects/haven-check-in.jpg"><img src="../../images/projects/haven-check-in.jpg" alt="First screen: the question How are you feeling today above 8 drawn characters, from Sad and Anxious to Calm and Happy, and a box to write in" loading="lazy"></a><figcaption><strong>8 feelings.</strong> One tap on a feeling starts a check-in, with no account and nothing to write first.</figcaption></figure>
+    <figure><a href="../../images/projects/haven-guess.jpg"><img src="../../images/projects/haven-guess.jpg" alt="A written message about a presentation tomorrow; Haven guesses Anxious and marks it with a bold border among the 8 feelings" loading="lazy"></a><figcaption><strong>Or write a few lines.</strong> A small model in the page guesses the closest feeling. The person makes the pick.</figcaption></figure>
+    <figure><a href="../../images/projects/haven-reply.jpg"><img src="../../images/projects/haven-reply.jpg" alt="After picking Anxious: the reply says it sounds like a lot is going on at once and asks what is worrying you the most" loading="lazy"></a><figcaption><strong>A reply that listens.</strong> It reflects and asks an open question. Every sentence was written ahead of time, so it never gives advice or a diagnosis.</figcaption></figure>
+  </div>
+  <div class="modes__group"><span class="label">Stay safe and in control</span>
+    <figure><a href="../../images/projects/haven-crisis.jpg"><img src="../../images/projects/haven-crisis.jpg" alt="The crisis card: Let us pause here for a moment, call 000 if life is in danger, and Lifeline Australia 13 11 14 to call or text" loading="lazy"></a><figcaption><strong>Crisis check.</strong> When a message sounds like a crisis, the chat stops and help lines come up for Australia or Viet Nam, each checked on its official page. The same list opens from the button at the top at any time.</figcaption></figure>
+    <figure><a href="../../images/projects/haven-journal.jpg"><img src="../../images/projects/haven-journal.jpg" alt="Mood journal with made-up check-ins: a strip of the last 7 days with one character a day, and a bar for each feeling" loading="lazy"></a><figcaption><strong>Mood journal.</strong> The last 7 days at a glance. It keeps the feeling and the time, never the words.</figcaption></figure>
+    <figure><a href="../../images/projects/haven-privacy.jpg"><img src="../../images/projects/haven-privacy.jpg" alt="Privacy settings: a switch for the journal, a list of what is on this device right now, and a button to delete everything" loading="lazy"></a><figcaption><strong>Privacy controls.</strong> Switch the journal off, see exactly what is on the device, or delete everything. Language and light or dark are set here too.</figcaption></figure>
+  </div>
 </div>
 
 <div class="aside" markdown>
-A personal project. Haven is not therapy, not a diagnosis tool and not a support service: no crisis team stands behind it. The app runs on my machine and is not released.
+A personal project. Haven is not therapy, not a diagnosis tool and not a support service: no crisis team stands behind it. The app runs on my machine and is not released. The check-ins in the pictures are made up.
 </div>
-
-## The emotion model: method and gate
-
-The model reads a message and suggests the closest emotion. The user always picks, and the model never decides anything about a crisis: the keyword crisis check runs before it and stops the turn.
-
-<div class="chain">
-  <div><span class="chain__n">1</span><strong>Gate first</strong>Written and committed before any scoring.</div>
-  <div><span class="chain__n">2</span><strong>Frozen test set</strong>Committed before training; never used to tune.</div>
-  <div><span class="chain__n">3</span><strong>Tune on dev</strong>Each variant is compared on a separate dev split only.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Score once</strong>Ship only if every line of the gate holds.</div>
-</div>
-
-| Gate line | What it asks, in plain words |
-|---|---|
-| Beats simple baselines | Its average score over the emotions (macro-F1) is at least 0.10 above a keyword list, and above always guessing the most common emotion |
-| Right when it speaks | When it suggests, it is right at least 60% of the time, and it suggests for at least 30% of emotional messages |
-| Weak emotions | Anxious and calm each have a floor for recall (how many it finds) and precision (how often it is right) |
-| Typing without accents | Vietnamese typed without accents ("ko", "dc") may lose at most 0.05 of the score |
-| Fits the page | One model file of at most 5 MB, running in the browser with no server |
-
-A run that misses any line is not shipped, and users keep picking the emotion themselves. A line is never loosened after the scores are seen. Limit: the Vietnamese test sentences were written for the project, not taken from real messages; real messages, shared with consent, would give a truer measure.
 
 ## What each role did
 
 <div class="cards cards--roles">
   <a class="card" href="brd/"><span class="card__title">Business analysis</span><span class="card__text">When must a supportive chat stop listening and point to real help?</span><span class="card__more">Read more</span></a>
+  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you build a check-in that cannot pass on what you write?</span><span class="card__more">Read more</span></a>
 </div>
