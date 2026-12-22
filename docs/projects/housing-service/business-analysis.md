@@ -40,7 +40,7 @@ I wrote each rule down as one sentence, with the function in the code that enfor
 
 <div class="modes">
   <div class="modes__group">
-      <figure><a href="../../../images/projects/housing-service-address.jpg"><img src="../../../images/projects/housing-service-address.jpg" alt="The same job twice: once accepted, only the ward and a note that the address opens from 07:00; on the way, the street address 12 Le Thanh Ton and the phone number" loading="lazy"></a><figcaption><strong>The address opens late.</strong> Accepting shows only the ward. The street address and phones open when the provider sets off (BR-15, BR-32).</figcaption></figure>
+      <figure><a href="../../../images/projects/housing-service-address.jpg"><img src="../../../images/projects/housing-service-address.jpg" alt="The same job twice: accepted, 1 of 4 shutters open, only the ward and a note that the address opens from 07:00; on the way, 2 shutters open, the street address 12 Le Thanh Ton and the phone number" loading="lazy"></a><figcaption><strong>The address opens late.</strong> Accepting shows only the ward. The street address and phones open when the provider sets off (BR-15, BR-32).</figcaption></figure>
       <figure><a href="../../../images/projects/housing-service-cancel.jpg"><img src="../../../images/projects/housing-service-cancel.jpg" alt="The provider cancels after seeing the address: the app says the 42,000 dong fee is held for 48 hours; beside it, the customer is asked whether the provider came and did the job" loading="lazy"></a><figcaption><strong>A late cancel asks the customer.</strong> The fee stays on hold until they answer (BR-33).</figcaption></figure>
   </div>
 </div>
