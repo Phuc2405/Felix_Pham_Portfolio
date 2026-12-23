@@ -24,5 +24,6 @@ hide:
 <a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private place to say how you feel, with clear rules for when to point to real help.</span></a>
 <a class="card card--cover" href="trend-scan/"><img src="../images/projects/cover-trend-scan.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Trend scan</span><span class="card__text">What video to make next, from what people watch and search.</span></a>
 <a class="card card--cover" href="seq-transit-delays/"><img src="../images/projects/cover-seq-transit-delays.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Delays</span><span class="card__text">Where Brisbane's buses are delayed, worked out from open data.</span></a>
+<a class="card card--cover" href="mo-tiem/"><img src="../images/projects/cover-mo-tiem.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Mở Tiệm</span><span class="card__text">A game about opening a bánh mì shop in Brisbane, and where the money goes.</span></a>
 </div>
 </section>

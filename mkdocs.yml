@@ -77,6 +77,11 @@ nav:
           - projects/seq-transit-delays/index.md
           - Product: projects/seq-transit-delays/product.md
           - System development: projects/seq-transit-delays/engineering.md
+      - Mở Tiệm:
+          - projects/mo-tiem/index.md
+          - Product: projects/mo-tiem/product.md
+          - Business analysis: projects/mo-tiem/business-analysis.md
+          - System development: projects/mo-tiem/engineering.md
 
 not_in_nav: |
   tags.md
