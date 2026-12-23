@@ -55,7 +55,6 @@ The rules and lessons are prepared from the classic books ahead of time, then bu
 | Step | What it looks like |
 |---|---|
 | Requirement | `REQ-C5` The birth date typed for good days is not saved and not sent |
-| Gap | The app remembers the last chart form a visitor filled in, as a convenience. For this card that habit would break the promise |
 | Rule built in | The date lives in the page's memory only. Reloading forgets it, and the card says so |
 | Held in place | The content policy lets the page connect only to its own site, so even a mistaken call has nowhere to go |
 | Test | After pressing Show: no request outside the site, and no trace of the date in the browser's storage |
