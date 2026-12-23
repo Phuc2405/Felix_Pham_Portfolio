@@ -74,13 +74,14 @@ The customer has a reason to answer honestly: only a job recorded in the app can
 ## The detail
 
 <details class="fold" id="the-strengths" markdown>
-<summary>The strengths behind the pitch <span class="fold__n">10 rows</span></summary>
+<summary>The strengths behind the pitch <span class="fold__n">11 rows</span></summary>
 
 | Strength | Why it matters |
 |---|---|
 | The price is fixed before booking, worked out by the system | The customer is not pushed up; a provider cannot lower it to dodge the fee |
 | Every step of a booking is checked | No skipped steps; nobody presses the step of another person |
 | The street address and phones stay hidden until the provider sets off, also when a number is typed in the chat | Easier to book; accepting a job is not a way to collect addresses |
+| A person compares the face of every provider with their identity card before the first job | A stranger in the home is the first worry of a customer |
 | Reviews come only from completed bookings | Hard to fake; good providers earn a real reputation |
 | Chat and notifications sit inside each booking | No need to move to another messaging app |
 | The app holds the payment until the job is done | Neither side has to trust the other first; a problem is settled before the money moves |
@@ -92,15 +93,17 @@ The customer has a reason to answer honestly: only a job recorded in the app can
 </details>
 
 <details class="fold" id="what-we-say-to-each-side" markdown>
-<summary>What we say to each side <span class="fold__n">7 lines</span></summary>
+<summary>What we say to each side <span class="fold__n">9 lines</span></summary>
 
 | For | Promise | Line |
 |---|---|---|
 | Customer | Know first | See the price before booking. A provider cannot change it alone |
 | Customer | Feel safe | Your address opens only when the provider is on the way |
+| Customer | Know who comes | We have compared the face of your provider with their identity card |
 | Customer | Pay safely | The app holds your money until you say the job is done |
 | Customer | See it happen | Accepted, on the way, in progress, done |
 | Provider | Customers nearby | Customers in the area you choose find you |
+| Provider | Your own shop | You choose your services, your hours and your price |
 | Provider | Clear money | You see your pay before you accept, and the app already holds the money when you set off |
 | Provider | Reputation | Real reviews bring good providers up the list |
 

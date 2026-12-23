@@ -22,7 +22,7 @@ I wrote each rule down as one sentence, with the function in the code that enfor
 <div class="facts">
   <div class="fact"><div class="fact__num">6</div><div class="fact__label">states a booking can be in</div></div>
   <div class="fact"><div class="fact__num">5</div><div class="fact__label">checks every change runs, in a fixed order</div></div>
-  <div class="fact"><div class="fact__num">50</div><div class="fact__label">business rules the app must always obey</div></div>
+  <div class="fact"><div class="fact__num">56</div><div class="fact__label">business rules the app must always obey</div></div>
 </div>
 
 <p class="level"><b>Level 2</b> High level</p>
@@ -51,7 +51,7 @@ I wrote each rule down as one sentence, with the function in the code that enfor
 | Party | What it does |
 |---|---|
 | Customer | Searches, books a slot, pays in the app or in cash, confirms the job or reports a problem, reviews |
-| Provider | Accepts or declines, moves the job along, tops up or withdraws from a wallet, replies to reviews |
+| Provider | Sends identity papers, sets up services, prices and hours, accepts or declines, moves the job along, tops up or withdraws from a wallet, replies to reviews |
 | Admin | Settles reported problems, late cancels and stuck jobs, checks the papers of a provider, matches transfers with a wrong code |
 | The app | Shows only the buttons a booking allows, and estimates the price |
 | The server | Checks every change again, fixes the price, holds an app payment, takes the fee, writes the notifications |
@@ -88,9 +88,21 @@ Every change runs the same checks in the same order, and each refusal has a name
 | 4 | Is this step legal from the current state? | Invalid move |
 | 5 | Is the input complete, for example a reason when cancelling after acceptance? | Validation |
 
-Accept adds 2 more: the time must not clash with another accepted job, and the wallet must cover the fee of a cash job. Setting off adds 2: not earlier than 2 hours before the start, and an app payment must be in.
+Accept adds 3 more: the identity of the provider must be approved, the time must not clash with another accepted job, and the wallet must cover the fee of a cash job. Setting off adds 2: not earlier than 2 hours before the start, and an app payment must be in.
 
 </details>
+
+## Who comes to the door
+
+A customer opens their home to someone they have never met. So a provider sends 3 pictures: both sides of their identity card, and themselves holding it. An admin compares the face and the name. Until that is approved, nobody can find or book them.
+
+| What could go wrong | What the app does |
+|---|---|
+| Somebody works under another name | The account name must match the card, and is locked once the papers are sent |
+| A blurred picture, or the wrong person | The admin sends it back with a reason, and the provider can try again |
+| Electrical or repair work by someone who cannot do it | Those services wait for a certificate or a picture of past work, approved for each kind of work |
+| The price changes while the customer is booking | Nothing is booked, and the customer is asked to look at the new price |
+| A service changes after it was booked | The booking keeps its name, length and price |
 
 ## When a job is taken outside the app
 
@@ -116,7 +128,7 @@ So the 2nd cancel of a pair is in front of an admin, and the 3rd cancel of a pro
 
 ### The process flows
 
-The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party, a diamond is one check, and each circle is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
+The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party, a diamond is one check, and each circle is one way the process ends. Click a diagram to open it over the page, then zoom and drag.
 
 === "One booking"
 
@@ -128,13 +140,23 @@ The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
     </div>
 
+=== "New provider"
+
+    **A new provider is checked.** **When:** someone signs up to work. **Ends:** customers can book their services.
+
+    <div class="wide" markdown>
+
+    [![A new provider, in BPMN: they set services, hours and price and send 3 pictures; an admin compares the face and the name, and sends them back with a reason or approves; the mark appears and the name is locked; electrical, plumbing and repair work also needs a certificate or past work, checked by the admin; then the service shows in the search](../../images/housing-service-provider-approval.svg){ .flow loading=lazy }](../../images/housing-service-provider-approval.svg "Open full size")
+
+    </div>
+
 === "Request"
 
     **Sending a booking request.** **When:** Send request is pressed. **Ends:** saved as Requested and the provider is told, or refused with a named error.
 
     <div class="wide" markdown>
 
-    [![Sending a booking request, in BPMN: the app checks the form, the server asks six questions in order (own service, at least one hour ahead, within 90 days, service still offered, address given, no clash with an accepted job), each with its own refusal, then fixes the price, saves the booking as Requested and tells the provider](../../images/housing-service-booking-create-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-create-checks.svg "Open full size")
+    [![Sending a booking request, in BPMN: the app checks the form, the server asks six questions in order (own service, at least one hour ahead, within 90 days, provider verified and service still offered, address given, no clash with an accepted job), each with its own refusal, then fixes the price, saves the booking as Requested and tells the provider](../../images/housing-service-booking-create-checks.svg){ .flow loading=lazy }](../../images/housing-service-booking-create-checks.svg "Open full size")
 
     </div>
 
@@ -184,7 +206,7 @@ The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
     <div class="wide" markdown>
 
-    [![Provider search, in BPMN: each provider passes five questions (provider role, within 20 km, customer inside their area, a chosen skill, the filters) or is left out; the rest are sorted and up to 30 shown](../../images/housing-service-provider-search.svg){ .flow loading=lazy }](../../images/housing-service-provider-search.svg "Open full size")
+    [![Provider search, in BPMN: each provider passes five questions (verified and set up, within 20 km, customer inside their area, a chosen skill, the filters) or is left out; the rest are sorted and up to 30 shown](../../images/housing-service-provider-search.svg){ .flow loading=lazy }](../../images/housing-service-provider-search.svg "Open full size")
 
     </div>
 
@@ -199,7 +221,7 @@ The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
     </div>
 
 <details class="fold" id="the-business-rules" markdown>
-<summary>The business rules <span class="fold__n">50 rules</span></summary>
+<summary>The business rules <span class="fold__n">56 rules</span></summary>
 
 <div class="tfilter" data-cols="Area"></div>
 
@@ -244,7 +266,7 @@ The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 | BR-37 | Late cancel | 3 accepted jobs cancelled by the provider in 30 days: hidden from search and no new jobs until an admin reopens or the 30 days pass. A job the customer never paid does not count |
 | BR-38 | Admin | A job still open 24 hours after its end is closed by an admin: done, or cancelled |
 | BR-39 | Admin | A transfer with a wrong or expired code is matched to a top-up and credited, or sent back |
-| BR-40 | Admin | The Verified mark appears only after an admin has checked the papers |
+| BR-40 | Verified providers | A provider sends both sides of their identity card and a picture holding it. The Verified mark appears once an admin has compared the face and the name, and the name is then locked |
 | BR-41 | Admin | An admin sees no street address and no phone number, and every decision is logged |
 | BR-42 | Privacy | A phone number typed in a chat is hidden until the provider sets off; in a note, a cancel reason or a review it is always hidden |
 | BR-43 | App payment | The customer transfers after the provider accepts, with a QR and a one-off code; until the bank confirms, the provider cannot set off |
@@ -255,12 +277,18 @@ The 8 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 | BR-48 | Money | A provider may withdraw from 50,000 đ, but the fees held for cash jobs must stay in the wallet |
 | BR-49 | Money | From the 2nd job of the same customer with the same provider the fee is 10%: the earlier job was completed and not refunded |
 | BR-50 | Late cancel | The same 2 people cancel 2 accepted jobs in 30 days, whoever pressed it and however early: an admin sees the pair and lets it go or pauses the provider |
+| BR-51 | Verified providers | Papers sent back carry a reason, and the provider may send again |
+| BR-52 | Verified providers | A provider can be found and booked, and can accept a job, only with an approved identity; to be listed they also need an area, hours, an hourly rate and 1 service on show |
+| BR-53 | Verified providers | A provider adds, changes and hides their own services: at most 20, each with its own name, 30 minutes to 8 hours long |
+| BR-54 | Verified providers | Electrical, plumbing and repair services show only after an admin has approved a certificate or a picture of past work |
+| BR-55 | Verified providers | A changed service counts for later bookings only; a booking keeps the name, length and price it was made with |
+| BR-56 | Verified providers | The price changed or the service was hidden while the customer had the form open: nothing is booked |
 
 </details>
 
 ## Download
 
-The pack holds the use cases, every rule with the function that enforces it, and the open questions. The test cases follow the same 50 rules. The zip has all 15 diagrams as PNG pictures.
+The pack holds the use cases, every rule with the function that enforces it, and the open questions. The test cases follow the same 56 rules. The zip has all 16 diagrams as PNG pictures.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Home-Service-Test-Case.xlsx" download>Download the test cases (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Home-Service-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

@@ -123,13 +123,15 @@ Click a diagram to open it over the page, then zoom and drag.
 </details>
 
 <details class="fold" id="design-and-safety-choices" markdown>
-<summary>Design and safety choices <span class="fold__n">6 rows</span></summary>
+<summary>Design and safety choices <span class="fold__n">8 rows</span></summary>
 
 | Need | How |
 |---|---|
 | Who may do what | Row-level security on every table, closed by default. Nobody can edit their own role, verification or stars |
 | Personal details | Street address and phones sit in their own table, released by one function. A phone number typed by hand is replaced before the text is saved. Push messages carry none |
 | Amounts the provider may not see yet | The price and the fee are taken out of the booking before the data leaves the store, and once more in the hook that feeds the screens. Only the pay of the provider stays |
+| A price that moves | The form sends back the price the customer saw. If it no longer matches, nothing is booked |
+| Identity papers in a public demo | A tap fills each frame with a drawn sample, so nobody uploads a real card to try it |
 | Untrusted input | Every action checks its input against a schema first |
 | Sign-in on the phone | Tokens stay in the secure store of the device, never in plain storage |
 | Error messages | Raw database errors are never shown, since they can reveal whether an account exists |

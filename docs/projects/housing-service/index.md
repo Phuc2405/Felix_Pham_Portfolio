@@ -13,8 +13,8 @@ tags:
 <p class="lede">A phone app for home services in Vietnam: customers book a repair or cleaning job, providers accept it and do it. My job was to set the money model, write the rules every booking must follow, and build the app on them.</p>
 
 <div class="summary3">
-  <div><span class="label">The problem</span>Will the provider turn up, is the price final, and who has my money if the job is not done? Today good providers are found by word of mouth and the price gets renegotiated at the door.</div>
-  <div><span class="label">What I did</span>Designed a payment that the app holds until the job is done, with cash still possible, wrote 50 business rules, including what happens when a job is taken outside the app, and built the app for customers, providers and an admin.</div>
+  <div><span class="label">The problem</span>Good providers are found by word of mouth. Customers do not know who will come to their home, the price gets renegotiated at the door, and a payment has no protection if the job is not done.</div>
+  <div><span class="label">What I did</span>Designed a payment that the app holds until the job is done, with cash still possible. Worked out how providers are checked and what happens when a job is taken outside the app, then built the app for customers, providers and an admin.</div>
   <div><span class="label">Outcome</span>A demo in the browser: open 2 tabs and play the customer and the provider side by side, or sign in as the admin.</div>
 </div>
 
@@ -24,10 +24,11 @@ tags:
       <figure><a href="../../images/projects/housing-service-pay.jpg"><img src="../../images/projects/housing-service-pay.jpg" alt="The customer side of a payment: a QR with 280,000 dong, the code to type and the last time to pay; beside it, after the job, the question whether it is done, with the buttons yes and report a problem" loading="lazy"></a><figcaption><strong>Pay in the app.</strong> The app holds the money until the customer says the job is done. Cash is possible too.</figcaption></figure>
   </div>
   <div class="modes__group"><span class="label">Provider</span>
+      <figure><a href="../../images/projects/housing-service-services.jpg"><img src="../../images/projects/housing-service-services.jpg" alt="The services of a provider drawn as a house: the rooms for repairs and for plumbing and electrics are lit, 4 services can be booked; beside it, a new service: change sockets and switches, 2 hours, and the price customers will see, 360,000 dong" loading="lazy"></a><figcaption><strong>Set up own services.</strong> A lit room is work customers can book. Providers set their own prices and hours.</figcaption></figure>
       <figure><a href="../../images/projects/housing-service-earn.jpg"><img src="../../images/projects/housing-service-earn.jpg" alt="The provider side: the request shows your pay, 238,000 dong, with the app fee already taken out, above the Accept button; beside it, the finished job adds the price of 280,000 and the fee of 42,000" loading="lazy"></a><figcaption><strong>Know the pay first.</strong> Providers see what they will earn before they accept, with the fee already taken out.</figcaption></figure>
   </div>
   <div class="modes__group"><span class="label">Admin</span>
-      <figure><a href="../../images/projects/housing-service-admin.jpg"><img src="../../images/projects/housing-service-admin.jpg" alt="The admin queue counts 1 complaint, 1 doubtful cancel, 1 pair that keeps cancelling, 1 stuck job and 1 paused provider, then shows the complaint with the buttons pay the provider and refund the customer; beside it, transfers with a wrong or expired code to credit or send back" loading="lazy"></a><figcaption><strong>Settle the odd cases.</strong> A reported problem, 2 people who keep cancelling together, jobs nobody closed, transfers with a wrong code.</figcaption></figure>
+      <figure><a href="../../images/projects/housing-service-admin.jpg"><img src="../../images/projects/housing-service-admin.jpg" alt="The admin queue counts 1 complaint, 1 doubtful cancel, 1 pair that keeps cancelling, 1 stuck job and 1 paused provider, then shows the complaint with the buttons pay the provider and refund the customer; beside it, the papers of a new provider: a drawn sample identity card next to a drawn face holding it, with the buttons approve and send back" loading="lazy"></a><figcaption><strong>Check who is coming.</strong> An admin compares the face with the identity card, and settles reported problems.</figcaption></figure>
   </div>
 </div>
 
@@ -43,7 +44,7 @@ tags:
 With cash, the customer pays the provider at the door and the fee leaves a wallet the provider has topped up.
 
 <div class="aside" markdown>
-A personal project. The demo runs in the browser on sample data, with no server behind it, and moves no real money: a button stands in for the bank. The app is in Vietnamese; the people and jobs in the pictures are made up.
+A personal project. The demo runs in the browser on sample data, with no server behind it, and moves no real money: a button stands in for the bank. The app is in Vietnamese; the people and jobs in the pictures are made up, and the identity cards are drawings.
 </div>
 
 ## What each role did
