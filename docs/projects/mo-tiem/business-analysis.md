@@ -1,11 +1,11 @@
 ---
-title: Business analysis · Mở Tiệm
+title: Business analysis · Ra Lò
 tags:
-  - Mở Tiệm
+  - Ra Lò
   - Business analysis
 ---
 
-<p class="crumb"><a href="../">Mở Tiệm</a></p>
+<p class="crumb"><a href="../">Ra Lò</a></p>
 
 # Business analysis
 
@@ -52,6 +52,13 @@ Break-even is what the week costs, divided by what one sale leaves. The example 
 
 Without the helper it falls to 57 rolls a day, but one pair of hands makes fewer. Charging 50 cents more brings it from 102 to 94, but some customers leave. The game lets the player try both.
 
+<div class="modes">
+  <div class="modes__group">
+      <figure><a href="../../../images/projects/mo-tiem-break-even.jpg"><img src="../../../images/projects/mo-tiem-break-even.jpg" alt="The break-even page: 98 rolls a day pay for everything. Rolls 1 to 15 pay the rent, 16 to 75 the helpers, 76 to 85 the bills, 86 to 98 the owner's living, and each one after that leaves $8.12" loading="lazy"></a><figcaption><strong>How many must be sold?</strong> Drag along the bar to see which bill each roll of the day pays.</figcaption></figure>
+      <figure><a href="../../../images/projects/mo-tiem-one-decision.jpg"><img src="../../../images/projects/mo-tiem-one-decision.jpg" alt="Two lines from opening day until week 16: your shop at $66,707 and the shop next door at $44,490, where every lunch went only so-so" loading="lazy"></a><figcaption><strong>What was one decision worth?</strong> Two shops with the same luck, so the gap comes from that decision alone.</figcaption></figure>
+  </div>
+</div>
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
@@ -77,7 +84,7 @@ Without the helper it falls to 57 rolls a day, but one pair of hands makes fewer
 </details>
 
 <details class="fold" markdown>
-<summary>Rules that come from the law <span class="fold__n">7 rows</span></summary>
+<summary>Rules that come from the law <span class="fold__n">10 rows</span></summary>
 
 | Rule | What it does in the game | Source |
 |---|---|---|
@@ -87,6 +94,9 @@ Without the helper it falls to 57 rolls a day, but one pair of hands makes fewer
 | Underpaying wages on purpose is a crime since 1 January 2025 | A friend suggests paying cash. If the player agrees, Fair Work may check the records | [Fair Work](https://www.fairwork.gov.au/about-us/workplace-laws/legislation-changes/closing-loopholes/criminalising-wage-underpayments-and-other-issues) |
 | A Queensland business with workers needs accident insurance | Without it, the shop pays when a helper is burnt | [WorkSafe](https://www.worksafe.qld.gov.au/laws-and-compliance/compliance-and-enforcement/audits-and-inspections/insurance-premium-compliance) |
 | No surcharge on card payments since 1 October 2026 | The card fee is the shop's cost | [Reserve Bank](https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/impact-and-implementation.html) |
+| Altering the kitchen or adding a new activity needs a licence amendment, $295.95 each time in Brisbane | A tea counter and bánh xèo ask for one. The player pays for it, or Council may find out later | [City Council](https://www.brisbane.qld.gov.au/laws-and-permits/laws-and-permits-for-businesses/food-business-licence) |
+| A takeaway shop must show the allergens with the food, or tell the customer who asks | A customer asks about peanuts at a busy moment: make a chart, look it up, or guess | [FSANZ](https://www.foodstandards.gov.au/business/labelling/allergen-labelling) |
+| Queensland bans giving out single-use plastic straws | The wholesaler offers a cheap box of plastic ones | [Queensland Government](https://www.qld.gov.au/environment/circular-economy-waste-reduction/reduction/plastic-pollution/single-use-plastic-products-ban/banned-items) |
 | Licence renewal depends on the Eat Safe stars: $503.00 with 5 stars, $1,005.90 with 2 or fewer | A cleaner kitchen makes the renewal cheaper | [ABLIS](https://ablis.business.gov.au/service/qld/food-business-licence-brisbane-city-council/5480) |
 
 </details>

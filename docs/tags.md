@@ -21,6 +21,6 @@ hide:
 
 <div class="tagcols" markdown>
 
-<!-- material/tags { include: [Haven, Home-service marketplace, Insurance, Mở Tiệm, Ngũ Thuật, Processville, SEQ Transit Delays, Trend scan, UPH Transit Payments] } -->
+<!-- material/tags { include: [Haven, Home-service marketplace, Insurance, Ngũ Thuật, Processville, Ra Lò, SEQ Transit Delays, Trend scan, UPH Transit Payments] } -->
 
 </div>
