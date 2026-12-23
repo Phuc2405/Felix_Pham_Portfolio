@@ -99,7 +99,7 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "Money flow"
 
-    **Shows:** where the money goes: an app payment through the bank, held until the job is done; cash from customer to provider; the wallet top-up; and the 15% fee, taken once.
+    **Shows:** where the money goes: an app payment through the bank, held until the job is done; cash from customer to provider; the wallet top-up; and the app fee, taken once.
 
     <div class="wide" markdown>
 
@@ -129,7 +129,7 @@ Click a diagram to open it over the page, then zoom and drag.
 |---|---|
 | Who may do what | Row-level security on every table, closed by default. Nobody can edit their own role, verification or stars |
 | Personal details | Street address and phones sit in their own table, released by one function. A phone number typed by hand is replaced before the text is saved. Push messages carry none |
-| Amounts the provider may not see yet | Taken out of the booking before the data leaves the store, and once more in the hook that feeds the screens |
+| Amounts the provider may not see yet | The price and the fee are taken out of the booking before the data leaves the store, and once more in the hook that feeds the screens. Only the pay of the provider stays |
 | Untrusted input | Every action checks its input against a schema first |
 | Sign-in on the phone | Tokens stay in the secure store of the device, never in plain storage |
 | Error messages | Raw database errors are never shown, since they can reveal whether an account exists |

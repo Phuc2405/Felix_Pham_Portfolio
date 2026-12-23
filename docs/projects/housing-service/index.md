@@ -14,7 +14,7 @@ tags:
 
 <div class="summary3">
   <div><span class="label">The problem</span>Will the provider turn up, is the price final, and who has my money if the job is not done? Today good providers are found by word of mouth and the price gets renegotiated at the door.</div>
-  <div><span class="label">What I did</span>Designed a payment that the app holds until the job is done, with cash still possible, wrote 48 business rules, including what happens when a job is taken outside the app, and built the app for customers, providers and an admin.</div>
+  <div><span class="label">What I did</span>Designed a payment that the app holds until the job is done, with cash still possible, wrote 50 business rules, including what happens when a job is taken outside the app, and built the app for customers, providers and an admin.</div>
   <div><span class="label">Outcome</span>A demo in the browser: open 2 tabs and play the customer and the provider side by side, or sign in as the admin.</div>
 </div>
 
@@ -24,10 +24,10 @@ tags:
       <figure><a href="../../images/projects/housing-service-pay.jpg"><img src="../../images/projects/housing-service-pay.jpg" alt="The customer side of a payment: a QR with 280,000 dong, the code to type and the last time to pay; beside it, after the job, the question whether it is done, with the buttons yes and report a problem" loading="lazy"></a><figcaption><strong>Pay in the app.</strong> The app holds the money until the customer says the job is done. Cash is possible too.</figcaption></figure>
   </div>
   <div class="modes__group"><span class="label">Provider</span>
-      <figure><a href="../../images/projects/housing-service-earn.jpg"><img src="../../images/projects/housing-service-earn.jpg" alt="The provider side: the request says the customer pays in the app and that the amount shows after Complete; beside it, the finished job with 238,000 dong for the provider, from a price of 280,000 and a fee of 42,000" loading="lazy"></a><figcaption><strong>See the amount when done.</strong> No price before that, so there is no sum to agree on outside the app.</figcaption></figure>
+      <figure><a href="../../images/projects/housing-service-earn.jpg"><img src="../../images/projects/housing-service-earn.jpg" alt="The provider side: the request shows your pay, 238,000 dong, with the app fee already taken out, above the Accept button; beside it, the finished job adds the price of 280,000 and the fee of 42,000" loading="lazy"></a><figcaption><strong>Know the pay first.</strong> Providers see what they will earn before they accept, with the fee already taken out.</figcaption></figure>
   </div>
   <div class="modes__group"><span class="label">Admin</span>
-      <figure><a href="../../images/projects/housing-service-admin.jpg"><img src="../../images/projects/housing-service-admin.jpg" alt="The admin queue: a customer reports that the kitchen was not cleaned, with the times of the job and the buttons pay the provider and refund the customer; beside it, 3 transfers with a wrong or expired code to credit or send back" loading="lazy"></a><figcaption><strong>Settle the odd cases.</strong> A reported problem, late cancels that repeat, jobs nobody closed, transfers with a wrong code.</figcaption></figure>
+      <figure><a href="../../images/projects/housing-service-admin.jpg"><img src="../../images/projects/housing-service-admin.jpg" alt="The admin queue counts 1 complaint, 1 doubtful cancel, 1 pair that keeps cancelling, 1 stuck job and 1 paused provider, then shows the complaint with the buttons pay the provider and refund the customer; beside it, transfers with a wrong or expired code to credit or send back" loading="lazy"></a><figcaption><strong>Settle the odd cases.</strong> A reported problem, 2 people who keep cancelling together, jobs nobody closed, transfers with a wrong code.</figcaption></figure>
   </div>
 </div>
 
@@ -37,7 +37,7 @@ tags:
   <div><span class="chain__n">1</span><strong>Pay after the accept</strong>The customer transfers the fixed price with a QR and a one-off code.</div>
   <div><span class="chain__n">2</span><strong>The app holds it</strong>Only then can the provider set off and see the address.</div>
   <div><span class="chain__n">3</span><strong>The job is done</strong>The customer confirms, or reports a problem within 24 hours.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Paid out</strong>The price minus the 15% fee goes to the wallet of the provider.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Paid out</strong>The price minus the fee goes to the provider: 15%, or 10% when the same customer comes back.</div>
 </div>
 
 With cash, the customer pays the provider at the door and the fee leaves a wallet the provider has topped up.
