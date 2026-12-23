@@ -73,7 +73,7 @@ Each project page says what I decided. [How the workflow is set up](skills/#how-
   <div class="tl-item">
     <div class="tl-date">Expected 2027</div>
     <div><div class="tl-title">Master of Information Technology, Process Analytics and Automation <span class="tl-org">· QUT</span></div>
-    <p>Current GPA 6.75 / 7 (in progress). QUT Executive Deans' Commendation for Academic Excellence Prize.</p></div>
+    <p>Current GPA 6.75 / 7 (in progress). QUT Executive Deans' Commendation for Academic Excellence Prize, 3 times: Semester 2 2025, Semester 1 2026, Semester 2 2026.</p></div>
   </div>
   <div class="tl-item">
     <div class="tl-date">2018 – 2022</div>
