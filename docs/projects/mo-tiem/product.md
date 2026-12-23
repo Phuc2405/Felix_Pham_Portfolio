@@ -51,7 +51,9 @@ Read from the top down: the goal, the 4 things that must be true for it, and wha
 |---|---|
 | One lunch a week is played by hand, the rest is worked out | The bench is the fun part and the choices are the lesson. How the lunch goes changes tips and next week's crowd, so each one matters to the other |
 | The shop next door plays the same weeks again | Profit alone does not say which decision made it. The same game with one thing changed gives each decision an amount in dollars |
-| A short menu each day | A shop that can make everything still sells at most 2 dishes besides rolls and 8 fillings at one lunch, so the bench stays easy to read |
+| A short menu each day | However much the shop can make, one lunch has at most 6 fillings and 1 dish besides rolls until level 5. It grows to 8 fillings and 2 dishes at level 7, so the bench stays easy to read |
+| From level 3, each level asks for 1 more counter | Levels rise with the weeks, and the counters are what make a lunch harder. Without this rule a player could reach the last level selling only rolls. Which counter to buy is still their choice, and a shop short of money may open and buy later |
+| Order tickets hang in 3 fixed places | New customers walk in behind the others, so the ticket being read never moves |
 | Up to 4 helpers | The first minds the grill and the others serve customers of their own. In a quiet shop the 4th costs more than they bring in, so hiring stays a question |
 | Later levels also slow every pair of hands | Longer orders take longer to make. The player has to ask again whether one more helper is worth the wage |
 | Waiting for the licence is a choice, not a skip button | Rent runs while nothing is sold. The days can go to a paid shift, flyers, a clip, a tasting or office orders, and the cost of waiting is on the screen |
@@ -65,18 +67,18 @@ Read from the top down: the goal, the 4 things that must be true for it, and wha
 <details class="fold" markdown>
 <summary>The 8 levels of the lunch rush <span class="fold__n">8 rows</span></summary>
 
-A golden roll burns if nobody takes it off the grill; with a helper it is looked after. The customers are for a shop with 1 helper or none, and each one more brings 4 more. Coffee and tea come only to a shop that has bought the counters.
+A golden roll burns if nobody takes it off the grill; with a helper it is looked after. The customers are for a shop with 1 helper or none, and each one more brings 4 more. From level 3 the shop needs 1 counter, and 1 more at each level after that: coffee, tea, noodles, rice paper rolls, bánh cuốn or bánh xèo. Coffee and tea are ordered only once their counter is there. Cucumber joins at level 2, egg butter at level 3 and fried shallot at level 5.
 
-| Level | From week | Fillings in an order | Customers, up to | A golden roll keeps for | Kinds of coffee | Toppings in a tea | New on the bench |
+| Level | From week | Most fillings on the bench | Fillings in an order | Most customers | A golden roll keeps for | Kinds of coffee | Toppings in a tea |
 |---|---|---|---|---|---|---|---|
-| 1 | 1 | 2 to 3 | 7 | 9 s | 1 | 1 | |
-| 2 | 3 | 2 to 3 | 8 | 8.6 s | 1 | 1 | Cucumber |
-| 3 | 5 | 2 to 4 | 8 | 8.2 s | 2 | 1 to 2 | Egg butter |
-| 4 | 8 | 3 to 4 | 9 | 7.8 s | 2 | 1 to 2 | |
-| 5 | 11 | 3 to 4 | 10 | 7.4 s | 3 | 1 to 2 | Fried shallot |
-| 6 | 15 | 3 to 5 | 10 | 7 s | 3 | 1 to 3 | |
-| 7 | 19 | 3 to 5 | 11 | 6.5 s | 4 | 2 to 3 | |
-| 8 | 23 | 3 to 5 | 12 | 6 s | 4 | 2 to 3 | |
+| 1 | 1 | 6 | 2 to 3 | 7 | 9 s | 1 | 1 |
+| 2 | 3 | 6 | 2 to 3 | 8 | 8.6 s | 1 | 1 |
+| 3 | 5 | 6 | 2 to 4 | 8 | 8.2 s | 2 | 1 to 2 |
+| 4 | 8 | 6 | 3 to 4 | 9 | 7.8 s | 2 | 1 to 2 |
+| 5 | 11 | 6 | 3 to 4 | 10 | 7.4 s | 3 | 1 to 2 |
+| 6 | 15 | 7 | 3 to 5 | 10 | 7 s | 3 | 1 to 3 |
+| 7 | 19 | 8 | 3 to 5 | 11 | 6.5 s | 4 | 2 to 3 |
+| 8 | 23 | 8 | 3 to 5 | 12 | 6 s | 4 | 2 to 3 |
 
 </details>
 
