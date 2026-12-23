@@ -110,7 +110,7 @@ How 3 of these requirements look in the app.
 
 <div class="modes">
   <div class="modes__group">
-      <figure><a href="../../../images/projects/haven-notice.jpg"><img src="../../../images/projects/haven-notice.jpg" alt="The first notice: Hi, this is Haven, with what it is not, 18 and over, not a person, private, and what to do when in danger, above the button I understand" loading="lazy"></a><figcaption><strong>First notice.</strong> What Haven is not, before the first message. <span style="white-space:nowrap"><code>REQ-CHAT-07</code></span> <span style="white-space:nowrap"><code>NFR-02</code></span></figcaption></figure>
+      <figure><a href="../../../images/projects/haven-notice.jpg"><img src="../../../images/projects/haven-notice.jpg" alt="The first notice: Hi, this is Haven, with what it is not, what to do when in danger, that it is not a person, that it is a demo for people aged 18 or older, and what stays private, above the button I understand" loading="lazy"></a><figcaption><strong>First notice.</strong> What Haven is not, before the first message. <span style="white-space:nowrap"><code>REQ-CHAT-07</code></span> <span style="white-space:nowrap"><code>NFR-02</code></span></figcaption></figure>
       <figure><a href="../../../images/projects/haven-crisis.jpg"><img src="../../../images/projects/haven-crisis.jpg" alt="The crisis card: Let us pause here for a moment, call 000 if life is in danger, and Lifeline Australia 13 11 14 to call or text" loading="lazy"></a><figcaption><strong>Crisis card.</strong> Normal chat stops and help lines come first. <span style="white-space:nowrap"><code>BR-02</code></span> <span style="white-space:nowrap"><code>REQ-CHAT-06</code></span></figcaption></figure>
       <figure><a href="../../../images/projects/haven-help.jpg"><img src="../../../images/projects/haven-help.jpg" alt="The Get help now window with Australia picked: Triple Zero, Lifeline Australia, and the date and page where each number was checked" loading="lazy"></a><figcaption><strong>Help at any time.</strong> One click from every screen, each number with the date and page of its check. <span style="white-space:nowrap"><code>REQ-CHAT-09</code></span> <span style="white-space:nowrap"><code>BR-05</code></span></figcaption></figure>
   </div>
@@ -134,7 +134,7 @@ Every message meets the crisis check before anything else (BR-01, BR-02). Click 
 
 ### Who uses Haven, and for what
 
-**Shows:** the user and the six things they come for. Every check-in includes the crisis check; when it fires, getting help takes over. Help lines sit outside Haven. Only the emotion and the time are kept, on the device. Click the diagram to open it over the page, then zoom and drag.
+**Shows:** the user and the six things they come for. Every check-in includes the crisis check; when it fires, getting help takes over. Help lines sit outside Haven. The emotion and the time are kept on the device, with a short reason if the user saves one. Click the diagram to open it over the page, then zoom and drag.
 
 <div class="wide" markdown>
 
@@ -216,9 +216,9 @@ When the app was built, the project had to cost nothing, so these changed:
 
 <ol class="outcomes">
   <li><b>A3 and A4</b>: no language model and no server. Replies are pre-written, chosen by the emotion, so nothing is generated and BR-04 holds by design. A small model in the browser only suggests the emotion; the user picks.</li>
-  <li><b>REQ-CHAT-04 and 08</b>: the log keeps the emotion and the time, never the words (NFR-06).</li>
+  <li><b>REQ-CHAT-04 and 08</b>: the log keeps the emotion and the time, plus a short reason when the user saves one. Messages are never kept, and 1 entry can be deleted by itself (NFR-06).</li>
   <li><b>BR-05</b>: help lines for Viet Nam were added beside Australia, each checked on its official page, with the date.</li>
-  <li><b>Languages</b>: Vietnamese and English, so the crisis keywords cover Vietnamese with and without accents.</li>
+  <li><b>Languages</b>: Vietnamese and English, so the crisis keywords cover Vietnamese with and without accents, and both languages mixed in 1 message.</li>
 </ol>
 
 </details>

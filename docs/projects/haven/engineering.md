@@ -17,10 +17,10 @@ tags:
 
 Haven is one static page. The crisis check, the emotion model, the replies and the journal all run in the browser, and the page's own security policy blocks its scripts from sending anything out. So there is no account and no server that could hold a message.
 
-A small model guesses the feeling behind a message. It was trained ahead of time and shipped only after it passed a gate written before the scoring. It never has a say in a crisis: a list of written rules runs first.
+A small model guesses the feeling behind a message. It was trained ahead of time and scored once, against a gate written before the scoring. It never has a say in a crisis: a list of written rules runs first.
 
 <div class="facts">
-  <div class="fact"><div class="fact__num">71</div><div class="fact__label">crisis rules, in Vietnamese and English</div></div>
+  <div class="fact"><div class="fact__num">94</div><div class="fact__label">crisis rules, in Vietnamese and English</div></div>
   <div class="fact"><div class="fact__num">8</div><div class="fact__label">feelings, each with its own pre-written replies</div></div>
   <div class="fact"><div class="fact__num">2</div><div class="fact__label">emotion models in one file: one for each language</div></div>
 </div>
@@ -33,7 +33,7 @@ A small model guesses the feeling behind a message. It was trained ahead of time
   <div><span class="chain__n">1</span><strong>Crisis check</strong>The rules read the message. A match shows the help lines and ends the turn.</div>
   <div><span class="chain__n">2</span><strong>Guess</strong>The model marks the closest feeling. The person picks.</div>
   <div><span class="chain__n">3</span><strong>Reply</strong>One pre-written reply for that feeling.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Journal</strong>The feeling and the time are saved on the device. The words are dropped.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Journal</strong>The feeling and the time are saved on the device. The message is dropped; a short reason stays only if the person saves one.</div>
 </div>
 
 <details class="fold" id="the-stack" markdown>
@@ -43,9 +43,9 @@ A small model guesses the feeling behind a message. It was trained ahead of time
 |---|---|---|
 | Interface | One page in plain JavaScript and CSS, with the 8 characters drawn in code | Opens with a double click, with no framework to download |
 | Safety | A versioned list of rules, kept apart from the interface | Each rule can be read, and tested by itself |
-| Emotion model | One small model for each language, run in plain JavaScript | Works in the page, so the message stays there |
-| Data | The browser's own storage | Only the feeling, the time and the settings are kept |
-| Training | Python, on Kaggle's free machines for the English model | The heavy work happens once, ahead of time |
+| Emotion model | One small model for each language, run in plain JavaScript. The message picks the model, not the language of the screen | Works in the page, so the message stays there, and a mixed message still reaches the right model |
+| Data | The browser's own storage | Only the feeling, the time, the settings and a reason the person chose to save are kept |
+| Training | Python, on Kaggle's free machines | The heavy work happens once, ahead of time |
 
 </details>
 
@@ -61,13 +61,13 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
   </div>
 </div>
 
-### One worked example: a crisis typed in shorthand
+### One worked example: a crisis typed in 2 languages at once
 
 | Step | What it looks like |
 |---|---|
 | Requirement | `BR-01` and `BR-02` A crisis check runs before anything else, and stops the normal chat |
-| Gap | People type Vietnamese without accents, in chat shorthand, or with letters stretched and spaced out. A plain word list would miss them |
-| Rule built in | Shorthand is spelled out, repeated letters are squeezed, and the message is read in 4 forms: with and without accents, each with and without spaces |
+| Gap | Vietnamese people abroad swap in English words mid-sentence, skip accents, use chat shorthand and make typing mistakes. A plain word list for each language would miss them |
+| Rule built in | English words inside a Vietnamese sentence are read as Vietnamese, shorthand is spelled out, and small typing mistakes, repeated words and missing spaces are repaired. Each form is read with and without accents |
 | In the code | The check is the first thing that runs when a message is sent. When it fires, the turn ends there: no guess and no normal reply |
 | Test | Every rule has a phrase it must catch, beside everyday messages it must let through |
 
@@ -77,18 +77,18 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
   <div><span class="chain__n">1</span><strong>Gate first</strong>Written and committed before any scoring.</div>
   <div><span class="chain__n">2</span><strong>Frozen test set</strong>Committed before training; never used to tune.</div>
   <div><span class="chain__n">3</span><strong>Tune on dev</strong>Variants are compared on separate sentences.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Score once</strong>Ship only if every line of the gate holds.</div>
+  <div class="chain--end"><span class="chain__n">4</span><strong>Score once</strong>Compare every line of the gate with the score.</div>
 </div>
 
 | Gate line | English | Vietnamese |
 |---|---|---|
-| Better than what it replaces | Average score over the emotions (macro-F1) at least 0.03 above the model before it | At least 0.10 above a keyword list, and above always guessing the most common emotion |
-| Right when it speaks | Right at least 70% of the time, and speaks up for at least 30% of emotional messages | Right at least 60% of the time, and speaks up for at least 30% |
-| No emotion left behind | No emotion may lose more than 0.05 of its score | Anxious and calm each have a floor for how many it finds and how often it is right |
-| Typed without accents | English has no accents to drop | "ko", "dc" and the like may cost at most 0.05 of the score |
+| Better than what it replaces | Average score over the emotions (macro-F1) at least 0.03 above the model before it | The same, also on messages typed without accents |
+| Right when it speaks | Right at least 70% of the time, and speaks up for at least 30% of emotional messages | The same, and at least 76% on messages typed without accents |
+| No emotion left behind | No emotion may lose more than 0.05 of its score | The same, and it must miss fewer emotional messages than the model before it |
+| Typed without accents | English has no accents to drop | Dropping them may cost at most 0.05 of the score |
 | Fits the page | One file of at most 5 MB for both languages | The same file |
 
-A model that misses any line is not shipped, and the app keeps the one it had. A line is never loosened after the scores are seen. Limit: the test sentences were written for this project, not taken from real messages. Real messages, shared with consent, would give a truer measure.
+A line is never loosened after the scores are seen, and a model that misses one stays out unless I accept the miss on purpose. The Vietnamese model in the app is such a case: it beat the one it replaced, but still overlooks the feeling when a message only tells what happened. Limit: the test sentences were written for this project, not taken from real messages. Real messages, shared with consent, would give a truer measure.
 
 <details class="fold" markdown>
 <summary>What each model learned from <span class="fold__n">2 rows</span></summary>
@@ -96,9 +96,9 @@ A model that misses any line is not shipped, and the app keeps the one it had. A
 | Language | How it learned |
 |---|---|
 | English | A language model wrote practice messages, and only those where 2 readings agreed on the feeling were kept. A large model learned from them and from a public data set, then taught a small network that fits in the page |
-| Vietnamese | A lighter model that weighs words and word pairs, trained on the same public data set in machine translation and on sentences written for this project |
+| Vietnamese | The same way, with a second language model writing more messages. The copy of a message without accents learned the answer given to the one with accents |
 
-Credits: GoEmotions (Google Research, Apache 2.0), Qwen3.5-9B (Apache 2.0), multilingual-e5-large (MIT).
+Credits: GoEmotions (Google Research, Apache 2.0), Qwen3.5-9B (Apache 2.0), Gemma 4 12B (Apache 2.0), multilingual-e5-large (MIT).
 
 </details>
 
@@ -112,7 +112,7 @@ What is prepared ahead of time, what the page is made of, and what happens on th
 
 <div class="wide" markdown>
 
-[![Architecture: practice messages feed training, and a model that passes its gate becomes one file of the page; the page also holds the crisis rules, help lines and pre-written replies; in the user's browser the crisis check runs first and either shows help lines or goes on to the feeling, the mood journal and the reply](../../images/haven-architecture.svg){ .flow loading=lazy }](../../images/haven-architecture.svg "Open full size")
+[![Architecture: practice messages feed training, the model is scored against a gate and becomes one file of the page; the page also holds the crisis rules, help lines and pre-written replies; in the user's browser the crisis check runs first and either shows help lines or goes on to the feeling, the mood journal and the reply](../../images/haven-architecture.svg){ .flow loading=lazy }](../../images/haven-architecture.svg "Open full size")
 
 </div>
 
@@ -125,7 +125,7 @@ What is prepared ahead of time, what the page is made of, and what happens on th
 | The page's security policy blocks its scripts from sending requests | Even a mistaken line of code has nowhere to send a message |
 | Written rules decide a crisis, never the model | A rule can be read, tested phrase by phrase and given a version number |
 | The model suggests and the person picks | It has no examples of "tired" or "lonely", so it never guesses those two. The person can still choose them |
-| The journal keeps the feeling and the time only | The safest diary entry is the one that was never written down |
+| The journal never copies a message. A short reason is kept only when the person presses Save | Looking back needs the why, and what goes into a diary is for its owner to decide |
 | The first notice cannot be skipped | A person reads what Haven is not before the first message |
 | Each help line carries its official page and the date it was checked | An old number on a crisis screen is worse than none |
 
