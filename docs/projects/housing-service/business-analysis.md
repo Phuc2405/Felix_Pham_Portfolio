@@ -243,7 +243,7 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 | BR-14 | Privacy | The public listing shows a shortened name, ward and province only |
 | BR-15 | Privacy | The provider sees the street address only from setting off until the job ends |
 | BR-16 | Privacy | Both phone numbers show only from setting off until the job ends |
-| BR-17 | Reviews | Only the customer of a completed booking may review it, once |
+| BR-17 | Reviews | Only the customer of a completed booking may review it, once, after saying that the job is done |
 | BR-18 | Reviews | The score is the average of the stars, worked out again on every review |
 | BR-19 | Reviews | The provider and the author may reply; any signed-in user may like |
 | BR-20 | Editing | The customer may change time, address and note only while the booking is requested |

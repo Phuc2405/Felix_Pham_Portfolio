@@ -21,7 +21,7 @@ tags:
 <div class="modes modes--roles">
   <div class="modes__group"><span class="label">Customer</span>
       <figure><a href="../../images/projects/housing-service-customer.jpg"><img src="../../images/projects/housing-service-customer.jpg" alt="The home screen draws a house cut open: the kitchen is lit for plumbing and electrics, 2 providers fit, the other rooms are dark; beside it, the calendar of a provider with the free days tinted and the 24th picked" loading="lazy"></a><figcaption><strong>Find and book.</strong> Tap a room of the house, then pick a provider nearby and a free time. The price is fixed before booking.</figcaption></figure>
-      <figure><a href="../../images/projects/housing-service-pay.jpg"><img src="../../images/projects/housing-service-pay.jpg" alt="The customer side of a payment: a QR with 280,000 dong, the code to type and the last time to pay; beside it, after the job, the question whether it is done, with the buttons yes and report a problem" loading="lazy"></a><figcaption><strong>Pay in the app.</strong> The app holds the money until the customer says the job is done. Cash is possible too.</figcaption></figure>
+      <figure><a href="../../images/projects/housing-service-pay.jpg"><img src="../../images/projects/housing-service-pay.jpg" alt="The payment screen: a coin at the house of the customer, a strongbox and the toolbox of the provider, the price and a QR; beside it, after the transfer, the coin is above the strongbox and a receipt says the app is holding the money" loading="lazy"></a><figcaption><strong>Pay in the app.</strong> The app holds the money until the customer says the job is done. Cash is possible too.</figcaption></figure>
   </div>
   <div class="modes__group"><span class="label">Provider</span>
       <figure><a href="../../images/projects/housing-service-services.jpg"><img src="../../images/projects/housing-service-services.jpg" alt="The services of a provider drawn as a house: the rooms for repairs and for plumbing and electrics are lit, 4 services can be booked; beside it, a new service: change sockets and switches, 2 hours, and the price customers will see, 360,000 dong" loading="lazy"></a><figcaption><strong>Set up own services.</strong> A lit room is work customers can book. Providers set their own prices and hours.</figcaption></figure>
@@ -32,19 +32,56 @@ tags:
   </div>
 </div>
 
-## Where the money goes
+## One booking, from both sides
 
-<div class="chain">
-  <div><span class="chain__n">1</span><strong>Pay after the accept</strong>The customer transfers the fixed price with a QR and a one-off code.</div>
-  <div><span class="chain__n">2</span><strong>The app holds it</strong>Only then can the provider set off and see the address.</div>
-  <div><span class="chain__n">3</span><strong>The job is done</strong>The customer confirms, or reports a problem within 24 hours.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>Paid out</strong>The price minus the fee goes to the provider: 15%, or 10% when the same customer comes back.</div>
-</div>
+The customer on the left, the provider on the right, at every step.
+
+=== "1. Book"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-1.jpg"><img src="../../images/projects/housing-service-walk-1.jpg" alt="The customer has picked the 28th in the calendar and 09:30 as the start; beside it, the provider sees the request with their own pay and the button to accept" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Picks a day, a time and how to pay. The price is fixed here.</p><p><span class="label">Provider</span>Sees the job, the ward and their own pay, then accepts.</p></div>
+    </div>
+
+=== "2. Pay"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-2.jpg"><img src="../../images/projects/housing-service-walk-2.jpg" alt="The payment screen of the customer: a coin still at their house, a strongbox and the toolbox of the provider, the price and a QR; beside it, the provider waits: the button to set off is off until the customer has paid" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Transfers the price with a QR and a one-off code. The app holds it.</p><p><span class="label">Provider</span>Waits. They can set off only once the money is in.</p></div>
+    </div>
+
+=== "3. On the way"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-3.jpg"><img src="../../images/projects/housing-service-walk-3.jpg" alt="2 of 4 windows open on both sides; the customer sees the phone number of the provider, the provider sees the street address and the phone number of the customer" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Sees that the provider is coming, with a phone number.</p><p><span class="label">Provider</span>Gets the street address and the phone number, not before.</p></div>
+    </div>
+
+=== "4. Done"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-4.jpg"><img src="../../images/projects/housing-service-walk-4.jpg" alt="The customer is asked whether the job is done, with the buttons yes and report a problem; beside it, the finished job shows the provider their pay, the price and the fee" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Says the job is done, or reports a problem within 24 hours.</p><p><span class="label">Provider</span>Sees the price and the fee: 15%, or 10% when the same customer comes back.</p></div>
+    </div>
+
+=== "5. Paid"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-5.jpg"><img src="../../images/projects/housing-service-walk-5.jpg" alt="The receipt of the customer: the coin has moved to the provider; beside it, the wallet of the provider with the pay coming in and the fee going out" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Has a receipt that says where the money is.</p><p><span class="label">Provider</span>Has the money in the wallet, and can withdraw it.</p></div>
+    </div>
+
+=== "6. Review"
+
+    <div class="both">
+      <a href="../../images/projects/housing-service-walk-6.jpg"><img src="../../images/projects/housing-service-walk-6.jpg" alt="The customer gives 5 stars and taps on time and thorough; beside it, the provider sees the stars and the words on the same booking, with a button to answer" loading="lazy"></a>
+      <div><p><span class="label">Customer</span>Gives stars and a few words, once.</p><p><span class="label">Provider</span>Is told, and can answer in public.</p></div>
+    </div>
 
 With cash, the customer pays the provider at the door and the fee leaves a wallet the provider has topped up.
 
 <div class="aside" markdown>
-A personal project. The demo runs in the browser on sample data, with no server behind it, and moves no real money: a button stands in for the bank. The app is in Vietnamese; the people and jobs in the pictures are made up, and the identity cards are drawings.
+A personal project. The demo runs in the browser on sample data, with no server behind it, and moves no real money: a sample bank stands in for the real one. The app is in Vietnamese; the people and jobs in the pictures are made up, and the identity cards are drawings.
 </div>
 
 ## What each role did
