@@ -24,6 +24,13 @@ hide:
 <a class="card card--cover" href="haven/"><img src="../images/projects/cover-haven.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Haven</span><span class="card__text">A private check-in for Vietnamese people abroad who mix 2 languages, with clear rules for when to point to real help.</span></a>
 <a class="card card--cover" href="trend-scan/"><img src="../images/projects/cover-trend-scan.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Trend scan</span><span class="card__text">What video to make next, from what people watch and search.</span></a>
 <a class="card card--cover" href="seq-transit-delays/"><img src="../images/projects/cover-seq-transit-delays.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">SEQ Transit Delays</span><span class="card__text">Where Brisbane's buses are delayed, worked out from open data.</span></a>
+</div>
+</section>
+
+<section class="strip" aria-labelledby="hobby">
+<div class="strip__head"><h2 id="hobby">Hobby</h2><p>Games I make for fun in my spare time, built with AI assistants.</p></div>
+<div class="strip__track">
+<a class="card card--cover" href="https://five-beats-to-dawn.vercel.app/"><img src="../images/projects/cover-doi-lai-binh-minh.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Five Beats to Dawn</span><span class="card__text">A turn-based game about one long night and the ghosts of Vietnamese folk tales. Opens the game.</span></a>
 <a class="card card--cover" href="mo-tiem/"><img src="../images/projects/cover-mo-tiem.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ra Lò</span><span class="card__text">A game about opening a bánh mì shop in Brisbane, and what each decision is worth.</span></a>
 </div>
 </section>

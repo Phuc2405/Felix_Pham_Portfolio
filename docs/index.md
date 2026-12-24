@@ -43,7 +43,7 @@ I start from the business problem and work down to the test that proves it is so
 4. **Check.** Every requirement is traced to a test, and nothing goes live until its checks pass.
 5. **Improve.** Each enhancement goes back through the same analysis and checks, so a change does not break what already works.
 
-Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects).
+Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects). The games under [Hobby](projects/#hobby) are the exception: I make those just for fun.
 </div>
 
 ## Experience
