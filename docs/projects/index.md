@@ -30,7 +30,8 @@ hide:
 <section class="strip" aria-labelledby="hobby">
 <div class="strip__head"><h2 id="hobby">Hobby</h2><p>Games I make for fun in my spare time, built with AI assistants.</p></div>
 <div class="strip__track">
-<a class="card card--cover" href="https://five-beats-to-dawn.vercel.app/"><img src="../images/projects/cover-doi-lai-binh-minh.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Five Beats to Dawn</span><span class="card__text">A turn-based game about one long night and the ghosts of Vietnamese folk tales. Opens the game.</span></a>
+<a class="card card--cover" href="five-beats/"><img src="../images/projects/cover-doi-lai-binh-minh.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Five Beats to Dawn</span><span class="card__text">A turn-based game about one long night and the ghosts of Vietnamese folk tales.</span></a>
+<a class="card card--cover" href="lantern-tide/"><img src="../images/projects/cover-lantern-tide.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Lantern Tide</span><span class="card__text">A 3D river town with pixel people, 9 lamps to light again and a whale to set free.</span></a>
 <a class="card card--cover" href="mo-tiem/"><img src="../images/projects/cover-mo-tiem.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ra Lò</span><span class="card__text">A game about opening a bánh mì shop in Brisbane, and what each decision is worth.</span></a>
 </div>
 </section>
