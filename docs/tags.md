@@ -21,6 +21,6 @@ hide:
 
 <div class="tagcols" markdown>
 
-<!-- material/tags { include: [Five Beats to Dawn, Haven, Home-service marketplace, Insurance, Lantern Tide, Ngũ Thuật, Processville, Ra Lò, SEQ Transit Delays, Trend scan, UPH Transit Payments] } -->
+<!-- material/tags { include: [Five Beats to Dawn, Forgotten Lanterns, Haven, Home-service marketplace, Insurance, Ngũ Thuật, Processville, Ra Lò, SEQ Transit Delays, Trend scan, UPH Transit Payments] } -->
 
 </div>
