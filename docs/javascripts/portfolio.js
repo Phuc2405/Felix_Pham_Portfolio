@@ -762,7 +762,24 @@
     });
   }
 
+  /* Buttons to pages this reader has opened before are shown darker. The list of opened pages stays in this browser. */
+  function seenPages() {
+    var clean = function (path) { return path.replace(/index\.html$/, ''); };
+    var seen = [];
+    try { seen = JSON.parse(localStorage.getItem('seenPages')) || []; } catch (e) {}
+    if (!Array.isArray(seen)) seen = [];
+    var here = clean(location.pathname);
+    if (seen.indexOf(here) < 0) {
+      seen.push(here);
+      try { localStorage.setItem('seenPages', JSON.stringify(seen)); } catch (e) {}
+    }
+    document.querySelectorAll('.others a, .links-row .btn:not(.btn--solid):not([download])').forEach(function (a) {
+      a.classList.toggle('is-seen', a.origin === location.origin && seen.indexOf(clean(a.pathname)) >= 0);
+    });
+  }
+
   function arrive() {
+    seenPages();
     settle();
     linkName();
     orderToc();

@@ -30,5 +30,6 @@ tags:
 - **Each way to fight fits the tool in the hand.** A brush writes its blows, a fan dances, an oar throws water that falls back down. Every person has 3 or 4 plain ways to strike.
 - **2 chapters, 9 lamps.** The first is the lantern town, the second a fishing village at the river mouth. A ghost holds the flame of each lamp.
 - **The last beast is saved, not killed.** The Black Whale swallows lights because old nets hurt it. The great arts cut the nets away one by one.
+- **It turns with the phone.** Held upright, the picture is above and the buttons are below. Held sideways, the picture fills the screen.
 
-<div class="links-row"><a class="btn btn--solid" href="https://ben-den.vercel.app/?en">Play the game</a></div>
+<div class="links-row"><a class="btn btn--solid" href="https://play-lantern-tide.vercel.app/?en">Play the game</a></div>

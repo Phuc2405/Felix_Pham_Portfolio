@@ -184,19 +184,22 @@
 .md-typeset .intro p { max-width: 56rem; }
 .links-row { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin-top: 1rem; font-weight: 600; font-size: 0.8rem; }
 
-/* plain text button */
-.md-typeset .btn {
+/* plain text button; the links to the other views of a project look the same */
+.md-typeset .btn, .md-typeset .others a {
   display: inline-block;
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
+  background: var(--panel);
   color: var(--ink);
   font-weight: 600; font-size: 0.76rem;
   text-decoration: none;
   transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.md-typeset .btn:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
-.md-typeset .btn:active { transform: translateY(0) scale(0.98); }
+/* a page this reader has opened before: darker, dimmer (portfolio.js, seenPages) */
+.md-typeset .btn.is-seen, .md-typeset .others a.is-seen { background: #030917; border-color: var(--line); color: var(--muted); }
+.md-typeset .btn:hover, .md-typeset .others a:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
+.md-typeset .btn:active, .md-typeset .others a:active { transform: translateY(0) scale(0.98); }
 .md-typeset .btn--solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .md-typeset .btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 /* download buttons: one look, one width, whatever the label says */
@@ -568,7 +571,7 @@
 .md-typeset .crumb a:hover { color: var(--accent); }
 .others { margin: 2.4rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.78rem; }
 .others .label { margin-bottom: 0.5rem; }
-.md-typeset .others a { display: inline-block; margin: 0 1.1rem 0.4rem 0; font-weight: 600; }
+.md-typeset .others a { margin: 0 0.5rem 0.5rem 0; }
 .md-typeset .shot--phone { max-width: 300px; }
 .md-typeset .shot figcaption { font-size: 0.72rem; color: var(--muted); text-align: left; margin-top: 0.5rem; max-width: none; }
 
@@ -713,7 +716,7 @@
 @media (prefers-reduced-motion: reduce) {
   .md-content__inner > *, .cards > *, .sheet__body > * { animation: none; }
   .md-sidebar--secondary .md-nav--secondary .md-nav__list .md-nav__link { animation: none; }
-  .md-content, .md-typeset .card, .md-typeset .btn, .sheet-veil { transition: none; }
+  .md-content, .md-typeset .card, .md-typeset .btn, .md-typeset .others a, .sheet-veil { transition: none; }
   .md-sidebar--secondary .md-nav--secondary > .md-nav__list { transition: none; }
   .md-typeset a.card::before, .md-typeset .card--open::before { transition: none; }
 }
