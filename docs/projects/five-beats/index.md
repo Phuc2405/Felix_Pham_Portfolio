@@ -12,6 +12,8 @@ tags:
 
 <p class="lede">The watch drum has gone silent, so morning will not come. A noodle seller and the neighbours walk out into the night to win back its 5 beats.</p>
 
+<video class="trailer" controls playsinline preload="none" width="1280" height="720" poster="../../images/projects/five-beats-trailer.jpg" src="../../videos/five-beats-trailer.mp4" aria-label="Trailer of Five Beats to Dawn, 1 minute, with music and words on the screen"></video>
+
 ## How it plays
 
 <div class="modes modes--pair">
