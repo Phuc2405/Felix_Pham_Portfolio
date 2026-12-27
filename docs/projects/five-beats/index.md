@@ -31,4 +31,4 @@ tags:
 - **Heroes from one small street.** 16 characters to play, 2 of them ghosts. Most fight with what they use at work: a cleaver, a pot of tea, a broom, a lion dancer's head.
 - **Nothing is hidden.** The player always sees who moves next, what a choice will cost and what the ghost plans to do.
 
-<div class="links-row"><a class="btn btn--solid" href="https://five-beats-to-dawn.vercel.app/">Play the game</a><a class="btn" href="https://five-beats-to-dawn.vercel.app/about">Meet the ghosts</a></div>
+<div class="links-row"><a class="btn btn--solid" href="https://five-beats-to-dawn.vercel.app/">Play the game</a></div>
