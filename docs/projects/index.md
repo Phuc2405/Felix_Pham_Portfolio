@@ -31,6 +31,7 @@ hide:
 <div class="strip__head"><h2 id="hobby">Hobby</h2><p>Games I make for fun in my spare time, built with AI assistants.</p></div>
 <div class="strip__track">
 <a class="card card--cover" href="five-beats/"><img src="../images/projects/cover-five-beats.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Five Beats to Dawn</span><span class="card__text">A turn-based game about one long night and the ghosts of Vietnamese folk tales.</span></a>
+<a class="card card--cover" href="call-the-seasons-home/"><img src="../images/projects/cover-call-the-seasons-home.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Call the Seasons Home</span><span class="card__text">An action game on an island where 5 seasons are stuck in 5 corners.</span></a>
 <a class="card card--cover" href="forgotten-lanterns/"><img src="../images/projects/cover-forgotten-lanterns.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Forgotten Lanterns</span><span class="card__text">A 3D river town with pixel people, 9 lamps to light again and a whale to set free.</span></a>
 <a class="card card--cover" href="banh-mi-shop/"><img src="../images/projects/cover-banh-mi-shop.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ra Lò</span><span class="card__text">A game about opening a bánh mì shop in Brisbane, and what each decision is worth.</span></a>
 </div>
