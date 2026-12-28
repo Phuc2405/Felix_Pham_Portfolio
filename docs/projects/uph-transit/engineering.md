@@ -19,6 +19,8 @@ tags:
 
 After the engagement I turned the case study into a browser simulation: pick one of 25 scenarios, choose the bank's answer, and watch each message move between the 6 parties. It is built straight from the [business analysis](ba.md) and the state diagrams on the [QA page](qa.md), with test cards only: no real card, bank or gateway.
 
+Each message from the hub to the gateway is also sent over HTTPS to a sandbox payment API built for this simulation. [Open the API reference](https://uph-transit-sim.vercel.app/api.html) and send a request yourself.
+
 <div class="facts">
   <div class="fact"><div class="fact__num">25</div><div class="fact__label">scenarios to play, each with the bank code you choose</div></div>
   <div class="fact"><div class="fact__num">2</div><div class="fact__label">languages, English and Vietnamese, from one text file</div></div>
