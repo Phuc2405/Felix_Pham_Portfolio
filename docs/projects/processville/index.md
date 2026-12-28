@@ -12,6 +12,8 @@ tags:
 
 <p class="lede">A web app for learning how a retail bank works, in Vietnamese and English: follow a payment desk by desk, explore one process at a time, or sit at a desk and play.</p>
 
+<video class="trailer" controls playsinline preload="none" width="1280" height="720" poster="../../images/projects/processville-film.jpg" src="../../videos/processville-film.mp4" aria-label="My first day at the bank: a new employee learns the job with Processville, 2 and a half minutes, with music and words on the screen"></video>
+
 <div class="summary3">
   <div><span class="label">The problem</span>A bank runs a great many processes, and no one place brings them together. A learner never sees how a payment actually moves through a bank.</div>
   <div><span class="label">What I did</span>Built one app to learn, explore and play: an 18-chapter course, a process explorer, role-play at 10 bank desks, a whole bank to run and a teller game. Then wrote the requirements, tests and security checks from the working app.</div>
