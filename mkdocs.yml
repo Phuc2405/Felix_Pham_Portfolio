@@ -54,13 +54,6 @@ nav:
           - Quality assurance: projects/processville/testing.md
           - Security: projects/processville/security.md
           - SEO: projects/processville/seo.md
-      - Ngũ Thuật:
-          - projects/eastern-arts/index.md
-          - Product: projects/eastern-arts/product.md
-          - Business analysis: projects/eastern-arts/business-analysis.md
-          - System development: projects/eastern-arts/engineering.md
-          - Quality assurance: projects/eastern-arts/testing.md
-          - Security and privacy: projects/eastern-arts/security.md
       - Home-service marketplace:
           - projects/housing-service/index.md
           - Product: projects/housing-service/product.md
@@ -79,7 +72,6 @@ nav:
           - System development: projects/seq-transit-delays/engineering.md
       - Five Beats to Dawn: projects/five-beats/index.md
       - Call the Seasons Home: projects/call-the-seasons-home/index.md
-      - Forgotten Lanterns: projects/forgotten-lanterns/index.md
       - Ra Lò: projects/banh-mi-shop/index.md
 
 not_in_nav: |

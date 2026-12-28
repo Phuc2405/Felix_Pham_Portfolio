@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 title: Forgotten Lanterns
 hide:
   - toc

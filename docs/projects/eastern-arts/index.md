@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 title: Ngũ Thuật
 hide:
   - toc

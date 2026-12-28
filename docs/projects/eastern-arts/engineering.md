@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 title: System development · Ngũ Thuật
 tags:
   - Ngũ Thuật

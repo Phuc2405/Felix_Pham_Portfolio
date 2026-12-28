@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 title: Business analysis · Ngũ Thuật
 tags:
   - Ngũ Thuật

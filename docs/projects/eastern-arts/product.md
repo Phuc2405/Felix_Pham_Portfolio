@@ -1,4 +1,6 @@
 ---
+search:
+  exclude: true
 title: Product · Ngũ Thuật
 tags:
   - Ngũ Thuật
