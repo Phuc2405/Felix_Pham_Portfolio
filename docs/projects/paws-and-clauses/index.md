@@ -25,10 +25,4 @@ tags:
   </div>
 </div>
 
-## Highlights
-
-- **The cats are named after marks on the page.** Comma takes a pause at the end of everything. Dash is already gone.
-- **Mistakes come back.** What was wrong returns after 1, 3, 7 and 21 days, until it stays.
-- **The meows are real.** They are recordings of real cats, and nearly every other sound is made by the game's own code.
-
 <div class="links-row"><a class="btn btn--solid" href="https://paws-and-clauses.pages.dev/">Play the game</a></div>
