@@ -27,6 +27,12 @@ tags:
   </div>
 </div>
 
+## Animation
+
+Every person has 6 skills, drawn for this game. Most of them act out a Vietnamese custom. Pick a person, then a skill.
+
+<div class="moves" data-src="../../data/five-beats-moves.json" data-clips="../../videos/five-beats/" data-faces="../../images/projects/five-beats-faces.png"><noscript>The clips need JavaScript.</noscript></div>
+
 ## Highlights
 
 - **Ghosts people really tell stories about.** Most of the 11 bosses come from Vietnamese folk tales and city legends. Each one has a taboo, and breaking it has a price.

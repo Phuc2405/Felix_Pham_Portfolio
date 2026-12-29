@@ -652,6 +652,90 @@
       }
     }
   }
+  // ---------- Game page: one person per tab, that person's skills as short silent clips ----------
+  // <div class="moves" data-src="data.json" data-clips="folder/" data-faces="sheet.png">: nothing is fetched until it comes near the screen,
+  // and then only the clip that is shown. data: [{ id, name, job, moves: [[file, name, what it does, the custom], ...] }]
+  function setUpMoves() {
+    document.querySelectorAll('.md-content .moves[data-src]').forEach(function (box) {
+      if (box.dataset.ready) return;
+      box.dataset.ready = '1';
+      var clips = box.dataset.clips, near = false, wanted = '', people = [], who = 0, kept = [];
+      var tabs = document.createElement('div'), pane = document.createElement('div');
+      tabs.className = 'moves__who'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'People');
+      pane.className = 'moves__pane'; pane.id = 'moves-pane'; pane.setAttribute('role', 'tabpanel');
+      pane.innerHTML = '<div class="moves__stage"></div><div class="moves__side"><p class="moves__job"></p><div class="moves__list"></div><div class="moves__say" aria-live="polite"></div></div>';
+      var stage = pane.querySelector('.moves__stage'), job = pane.querySelector('.moves__job'), list = pane.querySelector('.moves__list'), say = pane.querySelector('.moves__say');
+
+      // the new clip lies over the old one until it can be shown, so the picture never goes black in between
+      function show(file, label) {
+        if (!near || (wanted === file && stage.children.length)) return;                 // the same button twice: the clip is there or on its way
+        wanted = file;
+        var v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.controls = reduce.matches;
+        v.setAttribute('aria-label', label); v.width = 640; v.height = 360;
+        v.addEventListener('loadeddata', function () {
+          if (wanted !== file || !v.isConnected) { v.remove(); return; }
+          [].slice.call(stage.children).forEach(function (o) { if (o !== v) o.remove(); });
+          v.classList.add('is-on');
+          if (!reduce.matches) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        });
+        v.src = clips + file + '.mp4';
+        stage.appendChild(v);
+      }
+      function pick(m) {
+        var one = people[who], mv = one.moves[m];
+        kept[who] = m;
+        [].forEach.call(list.children, function (b, i) { b.setAttribute('aria-pressed', i === m ? 'true' : 'false'); });
+        say.innerHTML = '<p></p><p class="moves__tale"></p>';
+        say.children[0].textContent = mv[2]; say.children[1].textContent = mv[3] || '';
+        show(mv[0], one.name + ': ' + mv[1]);
+      }
+      function open(n, focus) {
+        who = n;
+        [].forEach.call(tabs.children, function (b, i) { b.setAttribute('aria-selected', i === n ? 'true' : 'false'); b.tabIndex = i === n ? 0 : -1; });
+        if (focus) tabs.children[n].focus();
+        pane.setAttribute('aria-labelledby', 'moves-' + people[n].id);
+        job.innerHTML = '<b></b> <span></span>'; job.children[0].textContent = people[n].name; job.children[1].textContent = people[n].job;
+        list.textContent = '';
+        people[n].moves.forEach(function (mv, i) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = mv[1];
+          b.addEventListener('click', function () { pick(i); });
+          list.appendChild(b);
+        });
+        pick(kept[n] || 0);
+      }
+      tabs.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = people.length;
+        if (e.key === 'Home') open(0, true); else if (e.key === 'End') open(n - 1, true); else if (k) open((who + k + n) % n, true); else return;
+        e.preventDefault();
+      });
+
+      function begin() {
+        fetch(box.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+          people = data;
+          people.forEach(function (p, i) {
+            var b = document.createElement('button'), f = document.createElement('i');
+            b.type = 'button'; b.id = 'moves-' + p.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'moves-pane');
+            f.style.backgroundImage = 'url("' + box.dataset.faces + '")'; f.style.backgroundPosition = (100 * i / (people.length - 1)) + '% 0'; f.style.backgroundSize = (100 * people.length) + '% 100%';
+            b.appendChild(f); b.appendChild(document.createTextNode(p.name));
+            b.addEventListener('click', function () { open(i); });
+            tabs.appendChild(b);
+          });
+          box.textContent = ''; box.classList.add('is-open'); box.appendChild(tabs); box.appendChild(pane);
+          open(0);
+        }).catch(function () { box.textContent = 'The clips could not be loaded.'; });
+      }
+      if (!window.IntersectionObserver) { near = true; begin(); return; }
+      new IntersectionObserver(function (seen, me) { if (seen.some(function (s) { return s.isIntersecting; })) { me.disconnect(); near = true; begin(); } }, { rootMargin: '400px 0px' }).observe(box);
+      // out of sight it rests
+      new IntersectionObserver(function (seen) {
+        var on = seen[seen.length - 1].isIntersecting, v = stage.querySelector('video.is-on');
+        if (v && !reduce.matches) { if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+      }).observe(stage);
+    });
+  }
+
   // ---------- Projects page: a search box, and cards or a short table ----------
   function fold(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
   function setUpFinder() {
@@ -789,6 +873,7 @@
     setUpStrips();
     setUpFinder();
     setUpTableFilters();
+    setUpMoves();
     openFoldForHash();
     var here = cleanUrl(location.href), came = prevUrl;
     prevUrl = here;

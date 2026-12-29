@@ -1,0 +1,690 @@
+[
+ {
+  "id": "gao",
+  "name": "Gạo",
+  "job": "noodle seller",
+  "moves": [
+   [
+    "gao-chem",
+    "Bedside knife",
+    "One cut with the knife kept by the bed against ghosts.",
+    "Many families keep a small knife or scissors at the head of the bed, above all when there is a baby. Ghosts are said to fear sharp iron."
+   ],
+   [
+    "gao-bam",
+    "Quick knocks",
+    "Three quick knocks with the flat of the blade, like a noodle seller’s call. On a weak point, all 3 snuff a candle.",
+    "From the knock-knock noodle cart: a helper taps two sticks of bamboo or iron through the alleys instead of calling out."
+   ],
+   [
+    "gao-chan",
+    "Night cry",
+    "Taunt: one long street cry, and ghosts must hit me instead of my friends. I take half the damage.",
+    "The call of a street seller in the alleys of Saigon at night. Every food has its own tune, so people indoors know who is passing."
+   ],
+   [
+    "gao-phay",
+    "Pot breaking",
+    "Blindfolded, one heavy blow, as if to break a clay pot.",
+    "A village fair game: blindfolded, stick in hand, the player walks up and tries to break a clay pot hanging from a line to win what is inside."
+   ],
+   [
+    "gao-chat_x",
+    "Sharing the pig",
+    "Cut at the joint to share it out. The target takes more damage for 1 turn.",
+    "In the countryside, a few families would buy one pig together for Tet and share the meat out evenly, so that everybody had some."
+   ],
+   [
+    "gao-to_mi",
+    "Come and eat",
+    "Offer one ally a bowl of hot rice. It heals, even one who is down.",
+    "Before a meal the young invite the old to eat, and only then pick up their chopsticks. A guest is asked to sit down and join in."
+   ]
+  ]
+ },
+ {
+  "id": "man",
+  "name": "Mận",
+  "job": "corn seller",
+  "moves": [
+   [
+    "man-quo",
+    "Torch procession",
+    "One whack with the torch of the procession.",
+    "On the festival night of Phu Day in Nam Định, a thousand people walk in procession with torches and light up the road."
+   ],
+   [
+    "man-than",
+    "Pulling fire",
+    "Pull a fire out of bamboo and throw the burning straw at one target.",
+    "At the rice cooking contest of Thi Cam village (Hanoi) no matches are allowed: a strip of bamboo is pulled over dry bamboo until it catches fire, then the rice is cooked. It is on the national heritage list."
+   ],
+   [
+    "man-bap",
+    "Grilled corn",
+    "Feed one ally, who gains 2 spirit.",
+    "An evening snack on the pavement: corn grilled over glowing coals, then brushed with spring onion in oil."
+   ],
+   [
+    "man-quat",
+    "Areca fan",
+    "Fan the flames over every enemy.",
+    "A fan cut from the fallen sheath of an areca palm, dried and pressed flat, an everyday thing in the country. Everybody knows the rhyme of the boy Bờm: a rich man offers him 3 cows and 9 buffaloes for his."
+   ],
+   [
+    "man-thoi",
+    "Fire breathing",
+    "Oil blown over the torch: three bursts of fire at one target.",
+    "A street circus act. In the evening, by the food stalls, the performer fills their mouth with oil and blows it over a torch so that the fire leaps up, then goes from table to table for change. Dangerous, people get burnt: do not try it."
+   ],
+   [
+    "man-hun",
+    "Burn bad luck",
+    "Burn paper and let the smoke carry the bad luck off. Hits every enemy, and each hits 30% weaker for 1 turn.",
+    "Shopkeepers burn away the bad luck left by a sour customer or a slow day: they light a sheet of paper, wave it around the shop door and say: good spirits stay, bad spirits go."
+   ]
+  ]
+ },
+ {
+  "id": "la",
+  "name": "Granny Lá",
+  "job": "tea seller",
+  "moves": [
+   [
+    "la-tat",
+    "Brewed medicine",
+    "A bowl of medicine fresh from the pot, thrown at the target.",
+    "Herbal medicine is simmered in a clay pot over a small fire: often three bowls of water, boiled down to about one."
+   ],
+   [
+    "la-tra",
+    "Iced tea",
+    "Heal one ally, even one who is down.",
+    "Every food stall in Saigon has iced tea. Many homes also leave a free tank of it by the door for people passing by."
+   ],
+   [
+    "la-moi",
+    "Offer betel",
+    "Offer one ally a betel quid: they move to the front of the turn bar, right after her.",
+    "A betel quid opens the talk, as the saying goes: one offers it to a guest or a stranger before saying anything else. Betel and areca are also the first gift when asking for a bride."
+   ],
+   [
+    "la-sam",
+    "Herb steam pot",
+    "The steam of the leaves heals the whole team.",
+    "A home cure for a cold: boil lemongrass, pomelo leaves, bamboo leaves and perilla, then sit over the steam under a blanket until you sweat, about 15 minutes at a time."
+   ],
+   [
+    "la-gung_n",
+    "Herbal remedy",
+    "A parcel of herbs for one ally: a shield that lasts until it breaks or 3 turns pass.",
+    "Hai Thuong Lan Ong street in Cho Lon has been a street of herbal shops for generations. The herbalist opens drawer after drawer, weighs each herb and wraps them into a parcel."
+   ],
+   [
+    "la-muoi_h",
+    "Rock salt",
+    "A handful of rock salt on every enemy.",
+    "Many people believe salt drives bad spirits away. Shopkeepers scatter it around the door or the front yard, and people buy salt at New Year for luck."
+   ]
+  ]
+ },
+ {
+  "id": "seu",
+  "name": "Sếu",
+  "job": "night rider",
+  "moves": [
+   [
+    "seu-ban",
+    "Slingshot",
+    "Quick: lands 1 slot earlier on the turn bar.",
+    ""
+   ],
+   [
+    "seu-soi_da",
+    "Gravel rain",
+    "Two volleys of gravel on every enemy.",
+    ""
+   ],
+   [
+    "seu-coi",
+    "Honk",
+    "Push the target’s next turn back 1 slot.",
+    ""
+   ],
+   [
+    "seu-ga",
+    "Bringing Tet home",
+    "Ride past with a kumquat tree on the back: the wind does the hitting.",
+    "Just before Tet, motorbikes carry kumquat trees and peach branches all over town. When you see them, the new year is almost there."
+   ],
+   [
+    "seu-ban3",
+    "Quick shots",
+    "Three shots in a row at one target.",
+    ""
+   ],
+   [
+    "seu-cho_di",
+    "Xe ôm ride",
+    "Take one ally to the front, right after Sếu.",
+    "A paid ride on the back of a motorbike. The passenger holds on to the driver, so it is called xe ôm, “hugging ride”."
+   ]
+  ]
+ },
+ {
+  "id": "sau",
+  "name": "Uncle Sáu",
+  "job": "gatekeeper",
+  "moves": [
+   [
+    "sau-dui",
+    "Night watch staff",
+    "One blow with the bamboo staff of the village watch.",
+    "The men of the village took turns to walk the night watch with a staff and a lamp, so that everybody else could sleep."
+   ],
+   [
+    "sau-soi",
+    "Flashlight",
+    "Reveal every weak point and push the target back 1 slot.",
+    ""
+   ],
+   [
+    "sau-cong",
+    "Shut the village gate",
+    "The whole team takes half damage until their next turns.",
+    "Villages in the north used to stand inside a hedge of bamboo. One went in and out through the gate, and village guards kept watch there."
+   ],
+   [
+    "sau-pha",
+    "Bagua mirror",
+    "Hold up the mirror and throw the light back at every enemy.",
+    "A round mirror framed by the eight trigrams. Many homes hang it over the door, facing out. People believe it throws bad things back."
+   ],
+   [
+    "sau-huyt_c",
+    "Village crier",
+    "Taunt: one call with the wooden drum, and ghosts must turn on me instead of my friends. I take half the damage.",
+    "When the old village had news, a crier walked through every lane, beat a wooden slit drum and called it out for all to hear."
+   ],
+   [
+    "sau-khoa_t",
+    "Arm lock",
+    "Twist its arm. The target hits 30% weaker for 2 turns.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "chin",
+  "name": "Auntie Chín",
+  "job": "street sweeper",
+  "moves": [
+   [
+    "chin-quet",
+    "Banyan leaves",
+    "One stroke of the broom.",
+    "Old banyan trees stand in the yards of temples, and their leaves never stop falling. An old verse says: the king’s son becomes king, the temple keeper’s son sweeps banyan leaves."
+   ],
+   [
+    "chin-hat",
+    "Sending off bad winds",
+    "Send off the paper boat: push the target’s next turn back 3 slots.",
+    "A ceremony of the Mekong Delta: the neighbours build a paper boat, load it with offerings and let it go on the river, and with it bad luck and illness."
+   ],
+   [
+    "chin-loc",
+    "Sweeping the village",
+    "One long sweep from end to end of the village: the wind rolls over every enemy.",
+    "A yearly rite of the Phu La and Xa Pho people in the northern mountains: together they sweep bad spirits and bad luck out of the village and wish for a peaceful year."
+   ],
+   [
+    "chin-sach",
+    "Year-end sweep",
+    "Three strokes in a row.",
+    "Before New Year's Eve every home is swept clean to leave the bad luck of the old year behind. On the first day nobody sweeps, for fear of sweeping the good luck out too."
+   ],
+   [
+    "chin-can_c",
+    "Cobweb broom",
+    "Raise the broom to the ceiling and give one mighty sweep.",
+    "After the 23rd of the last lunar month every family cleans the house and sweeps out the cobwebs, and with them the bad luck of the old year."
+   ],
+   [
+    "chin-don_d",
+    "Clean lane for Tet",
+    "Sweep the way clear for one ally: to the front, right after her. The ghost due next goes back 1 slot.",
+    "In the last days before Tet the neighbours sweep the lanes together, so that the new year finds them clean."
+   ]
+  ]
+ },
+ {
+  "id": "trang",
+  "name": "White Lady",
+  "job": "hitchhiking ghost",
+  "moves": [
+   [
+    "trang-luot",
+    "Ill wind",
+    "Quick: lands 1 slot earlier on the turn bar.",
+    "When somebody suddenly feels a chill and a headache, people say they caught an ill wind. The family rubs the back with oil and cooks rice porridge with scallions."
+   ],
+   [
+    "trang-lanh",
+    "Lotus lantern",
+    "A lotus lantern, and a breath from the water that chills to the bone.",
+    "On the full moon of the seventh month, and at other festivals, lanterns shaped like lotus flowers are set on the river, for peace and in memory of the dead."
+   ],
+   [
+    "trang-nho",
+    "Led by a ghost",
+    "Lead one ally to the front, right after her. That ally dodges the whole next blow.",
+    "The Tale of Kiều has a line: a ghost leads the way, a demon shows the road. People say it when they end up somewhere they never meant to go."
+   ],
+   [
+    "trang-khoc_h",
+    "Lullaby",
+    "A lullaby in the dead of night chills every enemy.",
+    "Mothers and grandmothers rock the hammock and sing the baby to sleep. It opens with “au o” or “a oi”, then come verses that everybody knows."
+   ],
+   [
+    "trang-theo_s",
+    "Right behind you",
+    "Scare the target. It hits 30% weaker for 2 turns.",
+    "Old people say: if you walk alone at night and hear a call behind you, do not turn your head."
+   ],
+   [
+    "trang-suong",
+    "Veil of mist",
+    "Hide the team in mist. Everyone takes half damage until their next turn.",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "dom",
+  "name": "Spark",
+  "job": "little ghost flame",
+  "moves": [
+   [
+    "dom-chop",
+    "Star lantern",
+    "Quick: lands 1 slot earlier on the turn bar.",
+    "The Mid-Autumn lantern: a five-pointed star of bamboo and coloured cellophane. Children light the candle inside and walk through the neighbourhood together."
+   ],
+   [
+    "dom-lua_ma",
+    "Ghost fire",
+    "Blue, but it still burns.",
+    "The will-o'-the-wisp: a blue light flickering over fields and graveyards. People took it for a ghost. Science usually explains it as gas from rotting matter that lights by itself."
+   ],
+   [
+    "dom-nhap",
+    "Lamp dance",
+    "Leap right into the target and push its next turn back 3 slots.",
+    "One of the five village plays of Vien Khe in Thanh Hoa: girls dance and sing with a lamp on their heads and never let it fall. It is a national intangible heritage."
+   ],
+   [
+    "dom-no",
+    "Giant torch",
+    "Light the giant torch: its blaze hits every enemy.",
+    "A giant torch of bamboo bundles, lit in the yard on a festival night. The ones at Tuong Phieu (Hanoi) are more than ten metres tall."
+   ],
+   [
+    "dom-chia_l",
+    "New Year flame",
+    "Carry the flame to one ally, who gains 2 spirit.",
+    "On New Year's Eve in the woodcarving village of La Xuyên, Nam Định, people take fire from the communal house and keep it burning all the way home for luck. If it goes out on the way, that is a bad sign."
+   ],
+   [
+    "dom-dan_d",
+    "Firefly lamp",
+    "Light an eggshell lamp for one ally, who hits 50% harder for 2 turns.",
+    "The story goes that Mạc Đĩnh Chi, too poor for lamp oil, put fireflies in an eggshell to study by. In 1304 he came first in the royal exam."
+   ]
+  ]
+ },
+ {
+  "id": "tai",
+  "name": "A Tài",
+  "job": "martial arts teacher",
+  "moves": [
+   [
+    "tai-da",
+    "Jade cup form",
+    "One strike from the form of the jade cup. At ×3 the last hit is a kick.",
+    "A famous form of the old martial arts of Binh Dinh. The name means jade cup: the hands move as if they held a precious one."
+   ],
+   [
+    "tai-huyet",
+    "Pressure points",
+    "Push the target back 1 slot. It hits 30% weaker for 2 turns.",
+    "In traditional medicine the thumb presses certain points of the body to ease pain and let the blood flow."
+   ],
+   [
+    "tai-van",
+    "Salute the masters",
+    "Salute the masters and take a stance: guard until the next turn, and the next blow is 60% stronger.",
+    "Before a form or a match, martial arts students salute the founders: a fist against the open palm, held before the chest, out of respect for their teachers."
+   ],
+   [
+    "tai-quat_s",
+    "War drums",
+    "The drums hit all. Each takes 25% more damage for 2 turns.",
+    "Twelve drums played by one person. It is said that Nguyen Hue used them to give orders and drive his troops into battle."
+   ],
+   [
+    "tai-l_hoan",
+    "Rooster form",
+    "Four strikes in a row, quick as a rooster’s beak.",
+    "A form built on the moves of a rooster: small but quick, it dodges and pecks at the same time. The masters of Binh Dinh often show it."
+   ],
+   [
+    "tai-the_c",
+    "Opening dance",
+    "Taunt: a dance of challenge, and ghosts must hit me instead of my friends. I take half the damage.",
+    "How wrestlers greet the ring at a village festival: arms spread and gliding like a bird, steps to the drum, a greeting to the crowd and to each other. Only then does the match begin."
+   ]
+  ]
+ },
+ {
+  "id": "ut",
+  "name": "Út",
+  "job": "lion dancer",
+  "moves": [
+   [
+    "ut-huc",
+    "Earth god’s belly",
+    "The jolly earth god bumps the target with his belly.",
+    "He goes with every lion dance: a round laughing mask, a big belly and a fan. He leads the lion and makes the children laugh."
+   ],
+   [
+    "ut-mua",
+    "Lion dance",
+    "The whole team hits 30% harder for 2 turns each.",
+    "Lions dance at New Year, at the Mid-Autumn festival and when a shop opens, to chase off evil and bring luck to the house."
+   ],
+   [
+    "ut-loc_l",
+    "Pluck fortune",
+    "The lion shares its luck. The whole team heals.",
+    "The word lộc means both a young bud and good luck. At New Year people take home a small twig. A lion dancing at a shop reaches up for the reward hung high by the owner."
+   ],
+   [
+    "ut-phao",
+    "Firecrackers",
+    "Three bursts on every enemy. On a weak point, each one snuffs a candle.",
+    "People once lit firecrackers on New Year's Eve to scare off evil and greet the year. They have been banned across Vietnam since 1 January 1995."
+   ],
+   [
+    "ut-duoi_l",
+    "Dragon snake",
+    "The whole line runs a circle and hits every enemy.",
+    "Children hold each other’s shirts in one long line and sing. The “doctor” tries to catch the tail, and the head spreads its arms to protect it."
+   ],
+   [
+    "ut-nhao",
+    "Lion poles",
+    "Leap from pole to pole: dodge the next blow completely. The turn after hits 30% harder.",
+    "The Vietnamese name means plum blossom poles: they stand like the petals of the flower. The hardest act of a lion troupe: the whole lion jumps from one pole to the next. The lion and dragon dance of the Chinese community in Ho Chi Minh City is national intangible heritage."
+   ]
+  ]
+ },
+ {
+  "id": "hien",
+  "name": "Hiền",
+  "job": "night nurse",
+  "moves": [
+   [
+    "hien-kim",
+    "Acupuncture",
+    "The weakest ally heals a tenth of the damage.",
+    "An old treatment: very thin needles are placed on exactly the right points, sometimes with a little burning mugwort for warmth."
+   ],
+   [
+    "hien-bang",
+    "Mulberry bracelet",
+    "A bracelet for one ally: a shield that lasts until it breaks or 3 turns pass.",
+    "Many babies wear a bracelet made of mulberry twigs. People believe it helps them sleep soundly and keeps ghosts away."
+   ],
+   [
+    "hien-con",
+    "New Year herb bath",
+    "Throw a basin of herb water over every enemy. Each ally heals a tenth of the damage.",
+    "On the last afternoon of the year, many northern families bathe in water boiled with old coriander, to smell sweet and wash off the bad luck of the old year."
+   ],
+   [
+    "hien-cuu",
+    "Midsummer morning",
+    "A little cup of fermented rice for everybody: the whole team gets a shield.",
+    "On the morning of Đoan Ngọ, the fifth of the fifth month, people eat fermented rice and sour fruit as soon as they wake up. It is said to kill the bugs inside the body."
+   ],
+   [
+    "hien-thuoc",
+    "Medicated oil",
+    "Heal one ally, even one who is down.",
+    "Every home has a small bottle of medicated oil, and people carry it everywhere. A little is rubbed on for a headache or travel sickness."
+   ],
+   [
+    "hien-me_t",
+    "Fire cupping",
+    "Push the target back 1 slot. It hits 30% weaker for 2 turns.",
+    "A flame is held in a glass cup and the cup is put on the back, where it sucks itself tight. It eases aches and colds, and leaves red circles."
+   ]
+  ]
+ },
+ {
+  "id": "phuong",
+  "name": "Phượng",
+  "job": "opera singer",
+  "moves": [
+   [
+    "phuong-quat_h",
+    "Fan of praise",
+    "Throw a fan with money in it: the wind hits the target.",
+    "When a scene was really good, the audience clipped money into a paper fan and threw it onto the stage for the actors."
+   ],
+   [
+    "phuong-ca",
+    "Ballad",
+    "Quick. Sing 1 line, up to 3. Each line held gives the team 18% damage. She loses a line when hurt.",
+    "The main song form of cải lương, the southern folk opera. It grew out of a song that Cao Văn Lầu wrote between about 1917 and 1919."
+   ],
+   [
+    "phuong-doi",
+    "Duet",
+    "Sing to one ally, who hits 50% harder for 2 turns.",
+    "Two sides take turns singing: one asks, the other answers on the spot. It is part of work songs and many folk songs."
+   ],
+   [
+    "phuong-xe",
+    "Grand finale",
+    "End the Ballad: wind on every enemy, 40% stronger per line held. All lines are used up.",
+    "Xề is a low note of the vọng cổ song. The singer lets the breath go and slides down to it as sweetly as possible."
+   ],
+   [
+    "phuong-liec",
+    "Opera face paint",
+    "The target takes more damage for 2 turns.",
+    "Actors of the old opera paint their own faces before the show. Every pattern stands for a kind of person, so the audience knows at once who is loyal and who is not."
+   ],
+   [
+    "phuong-kieu",
+    "Verses of old",
+    "A soothing voice that heals the whole team.",
+    "The Tale of Kiều by Nguyễn Du has 3,254 lines, and many people know parts by heart. Some open it at a random page to tell their fortune."
+   ]
+  ]
+ },
+ {
+  "id": "kheu",
+  "name": "Khều",
+  "job": "reformed thief",
+  "moves": [
+   [
+    "kheu-moc",
+    "Coin toss",
+    "Toss one coin. The first hit on each ghost wins a few coins.",
+    "An old children’s game: throw the coins over a line, then take another coin and hit the one that was called."
+   ],
+   [
+    "kheu-khoang",
+    "Capture the flag",
+    "Grab the ghost’s gear, once each. Never fails on an exposed one.",
+    "Two teams stand at the ends of the yard with a flag in the middle. When your number is called, run, take the flag and get back without being touched."
+   ],
+   [
+    "kheu-lan",
+    "Hide and seek",
+    "Dodge the next hit. Next turn hits 30% harder.",
+    "One child leans against a tree and counts by fives while all the others hide. In the countryside the haystack is the best place."
+   ],
+   [
+    "kheu-vai",
+    "Feast for lost souls",
+    "Costs 15 coins. Ghosts grab for the coins and sweets: hits all of them, each is pushed back 1 step.",
+    "On the full moon of the seventh month, southerners put out rice, salt and sweets for the souls nobody looks after. Afterwards small money and sweets are scattered for everyone."
+   ],
+   [
+    "kheu-dam_l",
+    "Cat and mouse",
+    "Run around the target and pounce from behind.",
+    "Everybody joins raised hands in a ring and sings. The cat has to chase the mouse through exactly the same gaps."
+   ],
+   [
+    "kheu-cat_n",
+    "Clay bang",
+    "Slam the clay down and send dust into every enemy’s eyes. Each hits 30% weaker for 1 turn.",
+    "Shape soft clay into a bowl, lift it high and slam it down on its rim so that it bursts with a bang. Hai Duong province holds contests."
+   ]
+  ]
+ },
+ {
+  "id": "cam",
+  "name": "Cẩm",
+  "job": "fortune teller",
+  "moves": [
+   [
+    "cam-phong",
+    "Bai choi",
+    "Throw one card on a stick at the target.",
+    "A Tet festival of central Vietnam: the players sit in bamboo huts while a singer draws the cards and sings a riddle for each. On the UNESCO list since 2017."
+   ],
+   [
+    "cam-rut",
+    "Fortune sticks",
+    "Shake the bamboo tube until one stick falls out, then read the fortune for the whole team.",
+    "A custom at many temples, often at New Year. You kneel, say your question, and gently shake a bamboo tube with both hands until exactly one stick falls out; if several fall, you usually shake again. The number on the stick leads to a paper slip with the reading."
+   ],
+   [
+    "cam-xem",
+    "Read the face",
+    "Reveal every weak point. The target takes more damage for 1 turn.",
+    "Reading a face or a palm to guess somebody's nature and fate. Readers used to sit at markets and temple gates."
+   ],
+   [
+    "cam-trai",
+    "Three cards",
+    "The whole deck flies out and hits every enemy.",
+    "Everybody gets three cards and adds them up, only the last digit counts, and whoever is nearest to nine wins. Three picture cards beat even a nine."
+   ],
+   [
+    "cam-ba_la",
+    "Three old coins",
+    "Cast three old coins in a row at one target.",
+    "The fortune teller casts three old coins and reads heads or tails. Six casts make one sign of the Book of Changes."
+   ],
+   [
+    "cam-bua_c",
+    "Peace charms",
+    "A charm for the whole team: everybody gets a shield.",
+    "In the old days, at the Đoan Ngọ festival, people bought charms for their children to wear against evil spirits. Phan Kế Bính wrote it down in his book on Vietnamese customs."
+   ]
+  ]
+ },
+ {
+  "id": "toan",
+  "name": "Toàn",
+  "job": "crossing keeper",
+  "moves": [
+   [
+    "toan-phat",
+    "Flag strike",
+    "One hit with the flag pole.",
+    ""
+   ],
+   [
+    "toan-chan_t",
+    "Lower the barrier",
+    "Every ghost is pushed back 1 slot, and he guards.",
+    ""
+   ],
+   [
+    "toan-den_t",
+    "Red light",
+    "The target must stop and falls back 1 slot.",
+    ""
+   ],
+   [
+    "toan-tau",
+    "Train home for Tet",
+    "Put a Train on the turn bar. When its turn comes, it hits every enemy.",
+    "In the last days of the year the trains take everybody who works far away back home for Tet. The stations are packed, and all hands are full of gifts."
+   ],
+   [
+    "toan-p_hieu",
+    "New Year fireworks",
+    "Shoot fireworks at one target.",
+    "At the stroke of midnight on New Year’s Eve the whole city is out in the streets to watch the fireworks."
+   ],
+   [
+    "toan-coi_l",
+    "Buffalo horn",
+    "One long call on the horn. The whole team hits 30% harder on their next turns.",
+    "Made from a buffalo horn, it carries a very long way. It was used to give signals, to call the village together and to urge on the troops."
+   ]
+  ]
+ },
+ {
+  "id": "tu",
+  "name": "Old Tư",
+  "job": "paper offerings",
+  "moves": [
+   [
+    "tu-rai",
+    "Kitchen God’s carp",
+    "A paper carp swims off and slaps the target.",
+    "On the 23rd of the last month every home offers a carp, a live one to set free or a paper one to burn, so that the Kitchen God can ride it to heaven."
+   ],
+   [
+    "tu-ngua",
+    "Paper horse",
+    "It joins the turn bar and kicks 3 times, pushing back 1 slot each time.",
+    "Paper horses are offerings, burnt after the prayer. At some temples people burn paper horses and paper boats."
+   ],
+   [
+    "tu-linh",
+    "Tiger painting",
+    "The painted tiger takes 2 single-target hits for the team.",
+    "A Hang Trong print of five tigers in five colours, each guarding one direction. People hang it at home to worship and to drive evil away."
+   ],
+   [
+    "tu-hoa",
+    "Burnt offering",
+    "Fire on every enemy, 50% stronger for each paper figure burnt with it.",
+    "After an offering, people burn paper money and paper goods to send them to the dead."
+   ],
+   [
+    "tu-dieu",
+    "Flute kite",
+    "A kite drags the target back 2 slots.",
+    "A kite with bamboo flutes that hum when the wind takes it up. Bá Dương Nội village in Hanoi holds a kite contest at the full moon of the third month, national intangible heritage."
+   ],
+   [
+    "tu-h_nhan",
+    "Paper man",
+    "Burn a paper double. It shields one ally until it breaks or 3 turns pass.",
+    "A figure of paper, straw or clay that stands in for a real person in a ritual and takes the bad luck in their place."
+   ]
+  ]
+ }
+]

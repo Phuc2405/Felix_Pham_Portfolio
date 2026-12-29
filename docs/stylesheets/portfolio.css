@@ -822,3 +822,30 @@
 
 /* A trailer on a game page: nothing is fetched until it is pressed */
 .md-typeset .trailer { display: block; width: 100%; max-width: 48rem; height: auto; aspect-ratio: 16 / 9; margin: 1rem 0 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: #000; }
+
+/* Game page: a row of people, then one clip and that person's skills beside it */
+.moves { max-width: 60rem; margin: 0.8rem 0 1.4rem; min-height: 26rem; }
+.moves.is-open { min-height: 0; }
+.moves__who { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 0.25rem; margin-bottom: 0.7rem; }
+.moves__who button { display: grid; justify-items: center; align-content: start; text-align: center; gap: 0.2rem; padding: 0.35rem 0 0.3rem; font-size: 0.62rem; line-height: 1.2; color: var(--ink-soft); border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: background-color 0.16s, color 0.16s; }
+.moves__who i { display: block; width: 48px; height: 44px; max-width: 100%; background-repeat: no-repeat; image-rendering: pixelated; opacity: 0.85; transition: opacity 0.16s; }
+.moves__who button:hover { background: var(--panel); color: var(--ink); }
+.moves__who button[aria-selected="true"] { background: var(--panel-2); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.moves__who button:hover i, .moves__who button[aria-selected="true"] i { opacity: 1; }
+.moves button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.moves__pane { display: grid; gap: 0.9rem 1.2rem; }
+@media (min-width: 56em) { .moves__pane { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.moves__stage { position: relative; aspect-ratio: 16 / 9; background: #0a1020; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; align-self: start; }
+.moves__stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.moves__stage video.is-on { opacity: 1; }
+.md-typeset .moves__job { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--muted); }
+.moves__job b { color: var(--ink); font-size: 0.9rem; margin-right: 0.3rem; }
+.moves__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+.moves__list button { padding: 0.42rem 0.6rem; text-align: left; font-size: 0.74rem; line-height: 1.3; color: var(--ink-soft); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; cursor: pointer; transition: border-color 0.16s, color 0.16s; }
+.moves__list button:hover { border-color: var(--line-strong); color: var(--ink); }
+.moves__list button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.moves__say { margin-top: 0.7rem; min-height: 9rem; }
+.md-typeset .moves__say p { margin: 0 0 0.45rem; font-size: 0.76rem; line-height: 1.55; color: var(--ink); }
+.md-typeset .moves__say .moves__tale { color: var(--ink-soft); }
+@media (max-width: 55.99em) { .moves__who { grid-template-columns: repeat(8, minmax(0, 1fr)); } .moves__say { min-height: 8rem; } }
+@media (max-width: 30em) { .moves__who { gap: 0.15rem; } .moves__who button { font-size: 0.53rem; } .moves__who i { width: 40px; height: 37px; } }
