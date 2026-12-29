@@ -31,6 +31,7 @@ hide:
 <div class="strip__track">
 <a class="card card--cover" href="five-beats/"><img src="../images/projects/cover-five-beats.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Five Beats to Dawn</span><span class="card__text">A turn-based game about one long night and the ghosts of Vietnamese folk tales.</span></a>
 <a class="card card--cover" href="call-the-seasons-home/"><img src="../images/projects/cover-call-the-seasons-home.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Call the Seasons Home</span><span class="card__text">An action game on an island where 5 seasons are stuck in 5 corners.</span></a>
+<a class="card card--cover" href="paws-and-clauses/"><img src="../images/projects/cover-paws-and-clauses.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Paws &amp; Clauses</span><span class="card__text">A house full of cats that is furnished with right answers in English.</span></a>
 <a class="card card--cover" href="banh-mi-shop/"><img src="../images/projects/cover-banh-mi-shop.svg" alt="" width="800" height="450" draggable="false"><span class="card__title">Ra Lò</span><span class="card__text">A game about opening a bánh mì shop in Brisbane, and what each decision is worth.</span></a>
 </div>
 </section>

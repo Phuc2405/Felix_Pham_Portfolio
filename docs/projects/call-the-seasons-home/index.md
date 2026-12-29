@@ -33,4 +33,4 @@ tags:
 - **The monsters have a reason.** The Gale Boar used to guard the wood. It swallowed a piece of the drum, and since then it breathes out autumn wind.
 - **2 ways to draw the same island.** A realistic one for a computer, and a light, hand-drawn one for a phone.
 
-<div class="links-row"><a class="btn btn--solid" href="https://call-the-seasons-home.vercel.app/">Play the game</a></div>
+<div class="links-row"><a class="btn btn--solid" href="https://call-the-seasons-home.pages.dev/">Play the game</a></div>
