@@ -136,8 +136,10 @@
       });
       d.querySelector('summary').addEventListener('click', function (e) {
         clearTimeout(wait);
-        if (d.open && pointed) e.preventDefault(); else if (!d.open) shut(d);
+        var stays = d.open && pointed; if (stays) e.preventDefault(); else if (!d.open) shut(d);
         pointed = false;
+        // the card of a house by the river: the view goes close to the house while it is open
+        if (d.matches('.stop__text') && ready() && window.__river.look) window.__river.look(stays || !d.open ? +d.closest('[data-at]').dataset.at : null, true);
       });
     });
     show();

@@ -2,13 +2,17 @@
 
 Source of `docs/javascripts/river3d.js`. Needs `three` 0.169 and `esbuild`:
 
-`npx esbuild river3d/main.js --bundle --minify --format=iife --target=es2020 --outfile=docs/javascripts/river3d.js`
+`npx esbuild river3d/main.js --bundle --minify --format=iife --target=es2020 --loader:.webp=dataurl --outfile=docs/javascripts/river3d.js`
 
 - `lib.js`: shapes, and one surface for everything: 14 materials (wood, straw, clay, skin, cloth and so on) with noise for the grain, relief, roughness, light through leaves and skin, and soft shade in corners
 - `things.js`: the 10 project things, the lotuses that are only there to look at, the people, the dogs, the sailing boat, the theatre on the bank, and how each one moves
-- `world.js`: ground, water, sky, plants, the 5 landings, the water wheel (the river turns it, its tubes fill a tank, the tank fills a small rice field, 2 people carry the rest up to the terrace), the village gate. The sky is a formula, not a photo, because the hour changes along the river; the same formula is what wet and polished things mirror
+- `world.js`: ground, water, sky, plants, the 5 landings, the water wheel (the river turns it, its tubes fill a trough, a pipe on legs leads the water to the highest of 5 levels of rice fields that follow the steps of the hill, each field lets it out into the next one below and the last ones into the river; 1 person hoes the bank, 1 sets out rice), the village gate. The sky is a formula, not a photo, because the hour changes along the river; the same formula is what wet and polished things mirror
 - `source.js`: the wall of rock and the waterfall where the river begins
 - `life.js`: the buffalo, the hens and chicks, fish that jump, butterflies and dragonflies
+- Trees in `world.js`: a trunk that forks into limbs, a clump of the crown at the end of each limb, and sprays of oval leaves laid across the clump. One flat card shows a whole spray: the shader cuts the leaves out of it (`sprig` in `lib.js`), so a full crown costs few triangles
+- Mountains in `world.js` (`peakGeo`): limestone towers with buttresses, ledges and a broken top, bushes on the ledges. `rock.webp` is their normal map, laid on from 3 sides so steep walls are not stretched; the wall of the waterfall and the ground use the same one. `rock.py` makes it
+- Colours: a light grade right after the tone mapping (`lib.js`), a little more contrast and warmer lights, on every device
+- `?fps` in the address shows how fast a device draws: pictures per second, the slowest one, the sharpness and the step of quality it chose
 - `air.js`: dust, leaves, mist, smoke, strokes of wind and light shafts; glow and sun rays on strong graphics cards only. No motion blur
 - `gate.py` makes `gate.js`: the village gate and its banyan, modelled in Blender 5.3. `blender -b --factory-startup -P river3d/gate.py -- <full path>/gate.js 6 7 0`
 - `craft.js`: the small pictures of How I work and Skills (`docs/images/river/way-*.webp`, `skill-*.webp`). Not part of the page

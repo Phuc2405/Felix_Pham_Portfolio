@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{#- The site has 1 look, by day. Said before any style is read, so that a phone in dark mode does not turn the colours round. -#}
+{% block extrahead %}{{ super() }}<meta name="color-scheme" content="only light">{% endblock %}

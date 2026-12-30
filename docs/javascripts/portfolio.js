@@ -354,6 +354,25 @@
     document.body.appendChild(pic);
     place = { key: img.src, el: pic };
   }
+  // the cross: the scroll rolls up into its upper rod first, then the page changes and the river draws back to show all the projects of the group
+  var rolled = false;
+  window.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.scroll__x'), p = paper();
+    if (!x || !p || rolled || reduce.matches || !p.animate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (x.dataset.shut) return; x.dataset.shut = '1'; x.style.visibility = 'hidden';
+    if (window.fetch) fetch(x.href).catch(function () {});               // the first page is on its way meanwhile
+    // the paper is only covered from below while the lower rod runs up, so nothing in it is laid out again. Both are set by the same hand: as 2 animations they drift apart
+    var box = p.parentNode, foot = p.nextElementSibling, tall = p.offsetHeight, t0 = performance.now();
+    (function roll(now) {
+      var u = Math.min(1, Math.max(0, (now - t0) / 460)), y = Math.round(tall * u * u * (3 - 2 * u));
+      p.style.clipPath = 'inset(0 -2rem ' + y + 'px -2rem)';
+      if (foot && foot.classList.contains('scroll__rod')) foot.style.transform = 'translateY(-' + y + 'px)';
+      if (u < 1) requestAnimationFrame(roll);
+    })(t0);
+    setTimeout(function () { box.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-4.5rem)', opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); }, 480);
+    setTimeout(function () { if (!x.isConnected) return; rolled = true; x.click(); rolled = false; }, 690);
+  }, true);
   function hangScroll() {
     var next = document.querySelector('.file > .place');
     var key = next && next.querySelector('img').src;
