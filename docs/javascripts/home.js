@@ -6,7 +6,7 @@
   window.__homeReady = true;
   // The river in 3D is drawn by river3d.js. Where the browser cannot draw it, the painted page below takes its place.
   var root = document.documentElement, here = (document.currentScript || {}).src || '', deep = false;
-  function flat() { deep = false; root.classList.remove('is-3d', 'is-drawn'); cards.forEach(function (c) { ['opacity', 'visibility', 'transform'].forEach(function (k) { c.n.style[k] = ''; }); c.o = c.on = null; }); if (duo) duo.remove(); duo = null; free(); arrive(); }
+  function flat() { deep = false; root.classList.remove('is-3d', 'is-drawn'); cards.forEach(function (c) { ['opacity', 'visibility', 'transform'].forEach(function (k) { c.n.style[k] = ''; }); c.o = c.on = null; }); if (duo) duo.remove(); duo = null; if (groups) groups.remove(); groups = null; free(); arrive(); }
   deep = !!window.WebGL2RenderingContext && !!here;                 // where it cannot start after all, river3d.js says so and the painted page comes back
   window.addEventListener('river3d:off', flat);
   function load() {
@@ -142,7 +142,7 @@
     });
     show();
   }
-  function show() { var d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); d = d && d.closest('details.peek'); if (d) { shut(d); d.open = true; bring(d); } }
+  function show() { var d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); d = d && d.closest('details.peek'); if (!d) return; shut(d); bring(d); if (deep && d.matches('.shore__head')) told = +d.closest('[data-at]').dataset.at; else d.open = true; }
   window.addEventListener('hashchange', show); window.addEventListener('hashchange', function () { still(location.hash); });
   document.addEventListener('click', function (e) { if (!e.target.closest('details.peek')) shut(); });
   document.addEventListener('keydown', function (e) {
@@ -155,7 +155,7 @@
   // ---------- the cards stay where they are: the one of the last place fades, then the one of the next place comes ----------
   var cards = [];
   function setUpCards() {
-    cards = tale ? [].map.call(tale.querySelectorAll('.gate__words, .scene__in, .stop__text, .shore__head, .dusk__words'), function (n) {
+    cards = tale ? [].map.call(tale.querySelectorAll('.gate__words, .scene__in, .stop__text, .dusk__words'), function (n) {
       var part = n.closest('[data-at]'); n.classList.add('card3d'); return { n: n, part: part, at: +part.dataset.at, face: n.querySelector('.peeks') || n, on: null };
     }) : [];
     if (tale) tale.querySelectorAll('.ch__head').forEach(function (h) {      // the name of the part stands in small letters at the top of each of its cards
@@ -173,6 +173,35 @@
     if (!duo) return; duo.classList.add('is-in'); duo.classList.toggle('is-first', live < 0.35); duo.classList.toggle('is-last', live > 11.65);
     var f = document.querySelector('.md-footer'), up = f && live > 11 ? Math.max(0, Math.round(window.innerHeight - f.getBoundingClientRect().top)) : 0; if (up !== foot) { foot = up; duo.lastChild.style.bottom = up ? up + 'px' : ''; }
   }
+  // the 3 groups of projects stand in 1 row for as long as the reader is among them. The one the river is at, or is on its way to, is lit;
+  // another one leads there, and the lit one says in a line what it is
+  var groups = null, lit = null, told = null;
+  function setUpGroups() {
+    lit = null; if (groups) groups.remove(); groups = null; if (!tale || !deep) return;
+    groups = document.createElement('nav'); groups.className = 'groups'; groups.setAttribute('aria-label', 'Projects');
+    groups.innerHTML = '<p class="groups__say" id="groups-say" hidden></p><div class="groups__row"><i aria-hidden="true"></i></div>';
+    tale.querySelectorAll('.shore').forEach(function (s) {
+      var b = document.createElement('button'), at = +s.dataset.at; b.type = 'button'; b.textContent = s.querySelector('h3').textContent; b.dataset.to = at; b.dataset.say = s.querySelector('.shore__head p').textContent;
+      b.addEventListener('click', function () {
+        if (b === lit) { say(groups.firstChild.hidden); return; }
+        if (!ready()) return; say(false); if (reduce.matches) { free(); window.scrollTo(0, rowOf(places(), at)); } else sailTo(at);
+      });
+      groups.lastChild.appendChild(b);
+    });
+    document.body.appendChild(groups);
+  }
+  function say(yes) { if (!groups || !lit) return; groups.firstChild.textContent = lit.dataset.say; groups.firstChild.hidden = !yes; lit.setAttribute('aria-expanded', yes ? 'true' : 'false'); }
+  function slide() { if (!lit) return; var i = groups.querySelector('i'); i.style.width = lit.offsetWidth + 'px'; i.style.transform = 'translateX(' + lit.offsetLeft + 'px)'; }
+  function mark(live) {
+    if (!groups) return; var far = Math.max(0, 9 - live, live - 11), k = Math.max(0, Math.min(1, (0.45 - far) / 0.3)), o = Math.round(k * k * (3 - 2 * k) * 100) / 100, n = Math.max(9, Math.min(11, Math.round(glide ? glide.to : live)));
+    if (groups.o !== o) { groups.o = o; groups.style.opacity = o; groups.style.visibility = o ? 'visible' : 'hidden'; if (o < 0.5) say(false); }
+    if (!lit || +lit.dataset.to !== n) {
+      say(false); groups.querySelectorAll('button').forEach(function (b) { var on = +b.dataset.to === n; if (on) { lit = b; b.setAttribute('aria-current', 'true'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'groups-say'); } else ['aria-current', 'aria-expanded', 'aria-controls'].forEach(function (a) { b.removeAttribute(a); }); }); slide();
+    }
+    if (told === n && o > 0.9) { told = null; say(true); }
+  }
+  window.addEventListener('resize', slide); if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide);
+  document.addEventListener('click', function (e) { if (!e.target.closest('.groups')) say(false); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') say(false); });
   // how far the reader has come decides how much of a card is seen: it leaves with the first part of the way, the next one comes with the last
   var tied = false;
   function deal() {
@@ -185,7 +214,7 @@
       var on = o > 0.5; if (on === c.on) return; var was = c.on; c.on = on; c.n.classList.toggle('is-in', on);
       if (!on && was) { [].forEach.call(c.n.querySelectorAll('details[open]'), function (d) { d.open = false; }); if (c.n.open) c.n.open = false; }
     });
-    front = best; pin(live);
+    front = best; pin(live); mark(live);
   }
   var seenAt = null;
   setInterval(function () { if (!document.hidden) deal(); }, 200);
@@ -315,7 +344,7 @@
   var horn = null, tuned = 0, asked = false;
   function icon() { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1" fill="currentColor"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2.1" fill="currentColor"/></svg>'; }
   function far() { return window.__river && window.__river.at !== null ? window.__river.at : 12 * window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight); }
-  function lit() { if (horn) { horn.setAttribute('aria-pressed', asked ? 'true' : 'false'); horn.title = asked ? 'Turn the music off' : 'Play river music'; } }
+  function shine() { if (horn) { horn.setAttribute('aria-pressed', asked ? 'true' : 'false'); horn.title = asked ? 'Turn the music off' : 'Play river music'; } }
   function sound(yes) {
     clearInterval(tuned);
     if (!yes) { if (window.RiverMusic) window.RiverMusic.stop(); return; }
@@ -325,17 +354,17 @@
   function setUpMusic() {
     horn = document.querySelector('.horn');
     if (!tale) { sound(false); if (horn) horn.remove(); horn = null; return; }              // a project page is read in quiet; back on the river it goes on
-    if (!here || !(window.AudioContext || window.webkitAudioContext) || (horn && horn.isConnected)) { lit(); return; }
+    if (!here || !(window.AudioContext || window.webkitAudioContext) || (horn && horn.isConnected)) { shine(); return; }
     var bar = document.querySelector('.md-header__inner'), find = bar && (bar.querySelector('label[for="__search"]') || bar.querySelector('.md-search'));
     if (!find) return;
     horn = document.createElement('button'); horn.type = 'button'; horn.className = 'horn'; horn.innerHTML = icon() + '<span>Music</span>';
     horn.addEventListener('click', function () {
-      asked = !asked; lit();
+      asked = !asked; shine();
       if (!asked || window.RiverMusic) { sound(asked); return; }
       var s = document.createElement('script'); s.src = here.replace(/home\.js/, 'music.js');
-      s.onload = function () { sound(asked && !!tale); }; s.onerror = function () { asked = false; lit(); }; document.head.appendChild(s);
+      s.onload = function () { sound(asked && !!tale); }; s.onerror = function () { asked = false; shine(); }; document.head.appendChild(s);
     });
-    bar.insertBefore(horn, find); lit();
+    bar.insertBefore(horn, find); shine();
     if (asked && window.RiverMusic) sound(true);
   }
   document.addEventListener('visibilitychange', function () { if (asked && tale && window.RiverMusic) sound(!document.hidden); });
@@ -343,7 +372,7 @@
   function arrive() {
     if (grown) { grown.disconnect(); near.disconnect(); grown = near = null; }
     tale = document.querySelector('.tale');
-    setUpPeeks(); setUpMusic(); setUpArrows(); setUpCards();
+    setUpPeeks(); setUpMusic(); setUpArrows(); setUpGroups(); setUpCards();
     if (deep) { if (tale) { load(); show(); } return; }
     if (!tale || tale.querySelector('.river')) return;
     at = null; size = '';
