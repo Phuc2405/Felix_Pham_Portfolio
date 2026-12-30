@@ -4,13 +4,17 @@ hide:
   - toc
 tags:
   - UPH Transit Payments
+gist:
+  - "Passengers had to buy a card first"
+  - "7 requirements and 7 API operations"
+  - "40 test cases and a simulation"
 ---
 
 # UPH Transit Payments
 
 <div class="pmeta"><span><b>When</b> 2024–2025</span><span><b>Domain</b> Fintech</span></div>
 
-<p class="lede">Ho Chi Minh City wanted passengers to tap any contactless bank card at the gate instead of buying a transit card first. My job was to turn card-scheme rulebooks and 6 separate parties into requirements a team could build and test.</p>
+<p class="lede">Ho Chi Minh City wanted passengers to tap any contactless bank card at the gate instead of buying a transit card first.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Passengers had to buy a card first. Takings were reconciled by hand, and it was hard to know who had paid or how many stations they had travelled.</div>
@@ -20,14 +24,6 @@ tags:
 
 <div class="aside" markdown>
 Based on what I learned on the project, and written from public API specifications. The simulation is a personal project I built afterwards from these pages.
-</div>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="ba/"><span class="card__title">Business analysis</span><span class="card__text">How does a tap at the gate become a payment the bank will accept?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="qa/"><span class="card__title">Quality assurance</span><span class="card__text">How do you know the 7 requirements are really covered?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">Does the case study hold up when it has to run? A browser simulation in English and Vietnamese.</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://uph-transit-sim.vercel.app">Open the simulation</a></div>

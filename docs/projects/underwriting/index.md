@@ -5,6 +5,10 @@ hide:
 tags:
   - Insurance
   - Business analysis
+gist:
+  - "Cases passed around by mail"
+  - "A system that shares out every task"
+  - "First: before the cover starts"
 ---
 
 <p class="crumb"><a href="../insurance/">Insurance, end to end</a></p>
@@ -63,7 +67,11 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
 === "Month end"
 
-    **When:** the last day of the month. **Ends:** payments matched, ready policies issued, old cases cleared, the report read.
+    **When** the last day of the month.
+    { .when }
+
+    **Ends** payments matched, ready policies issued, old cases cleared, the report read.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -71,7 +79,10 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
     </div>
 
-## What the proposal changes
+## What to know
+
+<details class="fold" markdown>
+<summary>What the proposal changes <span class="fold__n">6 changes</span></summary>
 
 | | Before | Proposed |
 |---|---|---|
@@ -82,7 +93,7 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 | Simple case | Waits for a doctor like any other | Goes straight to issue, QA reads a sample |
 | Time | Nobody measures it | A clock on every task |
 
-## What to know
+</details>
 
 <details class="fold" markdown>
 <summary>Who does what <span class="fold__n">7 roles</span></summary>
@@ -125,4 +136,3 @@ The order of the month-end flow and of the sharing rule is my own outline.
 
 </details>
 
-<div class="links-row"><a class="btn" href="../insurance/">Back: the whole chain</a><a class="btn btn--solid" href="../policy-services/">Next: Policy services</a></div>

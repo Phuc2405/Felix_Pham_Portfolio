@@ -1,0 +1,12 @@
+{#- Skills and Projects used to be pages of their own; their old addresses lead to the section on the first page. -#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ page.title }} - {{ config.site_name }}</title>
+<link rel="canonical" href="{{ config.site_url }}">
+<script>location.replace("{{ base_url }}/" + (location.hash || "#{{ page.meta.forward }}"));</script>
+<meta http-equiv="refresh" content="0; url={{ base_url }}/#{{ page.meta.forward }}">
+</head>
+<body><p>This page has moved: <a href="{{ base_url }}/#{{ page.meta.forward }}">{{ page.title }}</a></p></body>
+</html>

@@ -13,7 +13,6 @@ theme:
   features:
     - navigation.instant
     - navigation.instant.progress
-    - navigation.tracking
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
@@ -24,11 +23,12 @@ theme:
     - content.tabs.link
     - content.tooltips
   palette:
-    scheme: slate
+    scheme: default
     primary: custom
     accent: custom
 
-# Three tabs: About me · Skills · Projects. Each project page splits into role views
+# Three tabs: About me · Skills · Projects, all sections of one long page (docs/index.md). skills.md and
+# projects/index.md only forward old links; hooks/one_page.py points their tabs at the sections. Each project page splits into role views
 # (Product, BA, UX, Dev, QA, Security); deep pages sit under the project.
 # Every project and role page reads in three levels: overview, how it works, detail.
 nav:
@@ -73,7 +73,11 @@ nav:
       - Five Beats to Dawn: projects/five-beats/index.md
       - Call the Seasons Home: projects/call-the-seasons-home/index.md
       - Paws & Clauses: projects/paws-and-clauses/index.md
-      - Ra Lò: projects/banh-mi-shop/index.md
+
+hooks:
+  - hooks/one_page.py
+  - hooks/short_pages.py
+  - hooks/project_tabs.py
 
 not_in_nav: |
   tags.md
@@ -124,9 +128,11 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/portfolio.css
+  - stylesheets/home.css
 
 extra_javascript:
   - javascripts/portfolio.js
+  - javascripts/home.js
 
 extra:
   generator: false

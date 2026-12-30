@@ -5,6 +5,10 @@ hide:
 tags:
   - Insurance
   - Business analysis
+gist:
+  - "Easy and risky requests at 1 door"
+  - "Sort by what can go wrong"
+  - "Second: while the policy is in force"
 ---
 
 <p class="crumb"><a href="../insurance/">Insurance, end to end</a></p>
@@ -51,7 +55,10 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
     </div>
 
-## The requests
+## What to know
+
+<details class="fold" markdown>
+<summary>The requests <span class="fold__n">4 kinds</span></summary>
 
 | Kind | Examples | Why it goes that way |
 |---|---|---|
@@ -60,7 +67,7 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 | New risk | More cover, bring back a policy that stopped | Health may have changed since the first check |
 | Simple, with a signature | Change who receives the money | Straight through once the insured person agrees in writing |
 
-## What to know
+</details>
 
 <details class="fold" markdown>
 <summary>Who does what <span class="fold__n">5 roles</span></summary>
@@ -110,4 +117,3 @@ The sorting into kinds, the second person and the order of the steps are my own 
 
 </details>
 
-<div class="links-row"><a class="btn" href="../underwriting/">Back: Underwriting</a><a class="btn btn--solid" href="../claims/">Next: Claims</a></div>

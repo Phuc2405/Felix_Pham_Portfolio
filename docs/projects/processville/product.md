@@ -3,6 +3,7 @@ title: Product · Processville
 tags:
   - Processville
   - Product
+short: "A newcomer should learn one real banking process in a few minutes without getting lost. I changed the app around that goal."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>

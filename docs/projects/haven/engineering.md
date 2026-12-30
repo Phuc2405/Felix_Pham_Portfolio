@@ -3,6 +3,7 @@ title: System development · Haven
 tags:
   - Haven
   - System development
+short: "Haven is one static page that runs in the browser, so there is no account and no server that could hold a message."
 ---
 
 <p class="crumb"><a href="../">Haven</a></p>
@@ -61,7 +62,8 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
   </div>
 </div>
 
-### One worked example: a crisis typed in 2 languages at once
+<details class="fold" markdown>
+<summary>One worked example: a crisis typed in 2 languages at once <span class="fold__n">5 steps</span></summary>
 
 | Step | What it looks like |
 |---|---|
@@ -70,6 +72,8 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
 | Rule built in | English words inside a Vietnamese sentence are read as Vietnamese, shorthand is spelled out, and small typing mistakes, repeated words and missing spaces are repaired. Each form is read with and without accents |
 | In the code | The check is the first thing that runs when a message is sent. When it fires, the turn ends there: no guess and no normal reply |
 | Test | Every rule has a phrase it must catch, beside everyday messages it must let through |
+
+</details>
 
 ## The emotion model: method and gate
 
@@ -80,6 +84,9 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
   <div class="chain--end"><span class="chain__n">4</span><strong>Score once</strong>Compare every line of the gate with the score.</div>
 </div>
 
+<details class="fold" markdown>
+<summary>The gate, line by line <span class="fold__n">5 rows</span></summary>
+
 | Gate line | English | Vietnamese |
 |---|---|---|
 | Better than what it replaces | Average score over the emotions (macro-F1) at least 0.03 above the model before it | The same, also on messages typed without accents |
@@ -89,6 +96,8 @@ The same files serve a phone and a computer, light and dark, Vietnamese and Engl
 | Fits the page | One file of at most 5 MB for both languages | The same file |
 
 A line is never loosened after the scores are seen, and a model that misses one stays out unless I accept the miss on purpose. The Vietnamese model in the app is such a case: it beat the one it replaced, but still overlooks the feeling when a message only tells what happened. Limit: the test sentences were written for this project, not taken from real messages. Real messages, shared with consent, would give a truer measure.
+
+</details>
 
 <details class="fold" markdown>
 <summary>What each model learned from <span class="fold__n">2 rows</span></summary>
@@ -132,8 +141,6 @@ What is prepared ahead of time, what the page is made of, and what happens on th
 </details>
 
 ## Download
-
-The diagram on this page, as a PNG picture anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-System-Development-Diagram.zip" download>Download the diagram (.zip)</a></div>
 

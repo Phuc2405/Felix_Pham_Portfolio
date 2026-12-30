@@ -4,13 +4,17 @@ hide:
   - toc
 tags:
   - SEQ Transit Delays
+gist:
+  - "A live map shows only this moment"
+  - "A job that saves the feed, and the analysis"
+  - "A live page of where buses run late"
 ---
 
 # SEQ Transit Delays
 
 <div class="pmeta"><span><b>When</b> Dec 2026</span><span><b>Domain</b> Public transport data, Brisbane</span><span><b>Data</b> Translink open data, CC BY 4.0</span></div>
 
-<p class="lede">A web page that answers one question from open data: where are Brisbane's buses delayed? Which route ends late most often, on which piece of road, and how early or late one bus is at each stop. The same page covers the trains, ferries and trams of South East Queensland, and 6 more bus areas.</p>
+<p class="lede">A web page that answers one question from open data: where are Brisbane's buses delayed? It also covers the trains, ferries and trams of South East Queensland, and 6 more bus areas.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Translink publishes where every bus is, a few times a minute. A live map shows only this moment: which route is late most often, and where on the road the time goes, stays unanswered.</div>
@@ -35,13 +39,6 @@ tags:
 
 <div class="aside" markdown>
 Data: Translink, Queensland Government, licensed under CC BY 4.0, joined and summarised here. An independent project: Translink and the Queensland Government are not involved in it.
-</div>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">What should a page about late buses say, so that someone can act on it?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you measure lateness from a feed that only shows this moment?</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://seq-transit-delays.vercel.app">Open the live page</a></div>

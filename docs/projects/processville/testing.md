@@ -3,6 +3,7 @@ title: Quality assurance · Processville
 tags:
   - Processville
   - Quality assurance
+short: "I designed the cases the unit tests miss: a narrow phone, a keyboard, a question that arrives at random."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
@@ -46,7 +47,8 @@ The app already had thousands of unit tests. I designed the cases they miss: wha
 
 </details>
 
-### One worked example: feedback limits
+<details class="fold" markdown>
+<summary>One worked example: feedback limits <span class="fold__n">5 steps</span></summary>
 
 Feedback opens the user's own email app, and the dialog first checks what the user typed and attached.
 
@@ -57,6 +59,8 @@ Feedback opens the user's own email app, and the dialog first checks what the us
 | Technique | BVA for length, size and count: the limit, and just past it. EP for the type: JPG and PNG in, GIF out. A decision table for a file that breaks two rules |
 | Test conditions | An empty message is not sent · a GIF is refused · over 5 MB is refused · a 4th image is not added · a file that breaks two rules gives the type reason |
 | Test cases | `TC-PRV-10` for the limits; `TC-PRV-07` for a valid message opening the email app |
+
+</details>
 
 <details class="fold" markdown>
 <summary>One test case, written out <span class="fold__n">TC-PRV-10</span></summary>
@@ -118,7 +122,11 @@ How the tests are designed, how they trace back, and the state model they walk. 
 
 === "Payment states"
 
-    **When:** a customer walks into the simulated bank. **Ends:** posted and reconciled at night, or nothing posted. Each move carries the test case that walks it; dashed red moves must be refused, and are tested too.
+    **When** a customer walks into the simulated bank.
+    { .when }
+
+    **Ends** posted and reconciled at night, or nothing posted. Each move carries the test case that walks it; dashed red moves must be refused, and are tested too.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -143,7 +151,7 @@ How the tests are designed, how they trace back, and the state model they walk. 
 
 ## Download
 
-The test case pack has the requirements and rules, the RTM, all 50 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list. The diagrams come as PNG pictures anyone can open.
+The test case pack has the requirements and rules, the RTM, all 50 test cases with the technique each comes from, preconditions, steps and expected results, and the gap list.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Processville-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

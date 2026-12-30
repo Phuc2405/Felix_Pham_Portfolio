@@ -3,6 +3,7 @@ title: Security · Processville
 tags:
   - Processville
   - Security
+short: "I reviewed the live site and the code twice. The page may now connect to its own site only, and 1 low risk is left outside the app."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>

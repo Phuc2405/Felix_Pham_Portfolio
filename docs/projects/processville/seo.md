@@ -3,6 +3,7 @@ title: SEO · Processville
 tags:
   - Processville
   - SEO
+short: "The topic pages, yes. The best content, not yet: the 18 chapters have no address of their own."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>

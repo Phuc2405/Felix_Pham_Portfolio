@@ -3,6 +3,7 @@ title: System development · SEQ Transit Delays
 tags:
   - SEQ Transit Delays
   - System development
+short: "The live feed forgets, so a job reads it about every 5 minutes, keeps what it saw and turns it into shares and rates."
 ---
 
 <p class="crumb"><a href="../">SEQ Transit Delays</a></p>

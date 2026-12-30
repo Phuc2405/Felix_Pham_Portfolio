@@ -3,6 +3,7 @@ title: System development · Processville
 tags:
   - Processville
   - System development
+short: "Any day can be replayed exactly, and every finished payment posts balanced debit and credit lines. It all runs in the browser."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
@@ -51,7 +52,8 @@ Any day can be replayed exactly from its seed, every finished payment posts bala
 
 </details>
 
-### One worked example: an account that must really be gone
+<details class="fold" markdown>
+<summary>One worked example: an account that must really be gone <span class="fold__n">5 steps</span></summary>
 
 | Step | What it looks like |
 |---|---|
@@ -60,6 +62,8 @@ Any day can be replayed exactly from its seed, every finished payment posts bala
 | Rule built in | On every start, remove the keys that begin with `sb-` and the old scoreboard copy; keep progress and records (`REQ-ACC2`) |
 | Held in place | The content policy lets the page connect only to its own site, so even a leftover call has nowhere to go |
 | Test cases | `TC-PRV-01` the content policy, `TC-PRV-03` no old service in the shipped code, `TC-PRV-05` old keys removed, progress kept |
+
+</details>
 
 <p class="level"><b>Level 3</b> Detail</p>
 
@@ -105,8 +109,6 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 </details>
 
 ## Download
-
-Every diagram on this page, as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

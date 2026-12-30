@@ -4,13 +4,17 @@ hide:
   - toc
 tags:
   - Home-service marketplace
+gist:
+  - "Unknown providers, unprotected payments"
+  - "A payment held until the job is done"
+  - "A demo to play from both sides"
 ---
 
 # Home-service marketplace
 
 <div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Home services in Vietnam, a two-sided marketplace</span></div>
 
-<p class="lede">A phone app for home services in Vietnam: customers book a repair or cleaning job, providers accept it and do it. My job was to set the money model, write the rules every booking must follow, and build the app on them.</p>
+<p class="lede">A phone app for home services in Vietnam: customers book a repair or cleaning job, providers accept it and do it.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Good providers are found by word of mouth. Customers do not know who will come to their home, the price gets renegotiated at the door, and a payment has no protection if the job is not done.</div>
@@ -82,14 +86,6 @@ With cash, the customer pays the provider at the door and the fee leaves a walle
 
 <div class="aside" markdown>
 A personal project. The demo runs in the browser on sample data, with no server behind it, and moves no real money: a sample bank stands in for the real one. The app is in Vietnamese; the people and jobs in the pictures are made up, and the identity cards are drawings.
-</div>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">Who holds the money until the job is done, and how does the app get paid?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">What can happen to a booking, and who may make it happen?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How is the app built so the rules hold?</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://housing-service.vercel.app">Open the demo</a></div>

@@ -3,6 +3,7 @@ title: Business analysis · UPH Transit Payments
 tags:
   - UPH Transit Payments
   - Business analysis
+short: "Behind 1 tap sit 6 parties. I worked out who does what, then turned it into requirements and API operations."
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
@@ -26,13 +27,6 @@ Behind one tap at the gate sit 6 parties, each working under card-scheme rules. 
 <p class="level"><b>Level 2</b> High level</p>
 
 ## How I analysed it
-
-<div class="chain">
-  <div><span class="chain__n">1</span><strong>Who does what, where</strong>Each party's job, and where it sits.</div>
-  <div><span class="chain__n">2</span><strong>Processes needed</strong>Every situation the business has to handle.</div>
-  <div><span class="chain__n">3</span><strong>Requirements</strong>One per capability, traced to its process.</div>
-  <div class="chain--end"><span class="chain__n">4</span><strong>APIs</strong>The operations the fare system calls.</div>
-</div>
 
 <details class="fold" markdown>
 <summary>Who does what, and where <span class="fold__n">6 parties</span></summary>
@@ -106,7 +100,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "Flat fare"
 
-    **When:** a rider taps on a bus with a fixed fare. **Ends:** fare charged, or card on the deny list.
+    **When** a rider taps on a bus with a fixed fare.
+    { .when }
+
+    **Ends** fare charged, or card on the deny list.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -116,7 +114,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "Distance fare"
 
-    **When:** a rider taps in on a train or ferry; the fare is known at tap out, a fare cap, or the end of the travel period (24 hours at most). **Ends:** the aggregated fare charged, or a debt.
+    **When** a rider taps in on a train or ferry; the fare is known at tap out, a fare cap, or the end of the travel period (24 hours at most).
+    { .when }
+
+    **Ends** the aggregated fare charged, or a debt.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -126,7 +128,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "Automatic recovery"
 
-    **When:** the day after a Hard decline, then on days 4, 9 and 14. **Ends:** fare collected and card unblocked, or recovery stops.
+    **When** the day after a Hard decline, then on days 4, 9 and 14.
+    { .when }
+
+    **Ends** fare collected and card unblocked, or recovery stops.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -136,7 +142,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "Cardholder pays"
 
-    **When:** any time the card owes a fare, also after automatic recovery has failed. **Ends:** debt paid and card unblocked, or nothing changes.
+    **When** any time the card owes a fare, also after automatic recovery has failed.
+    { .when }
+
+    **Ends** debt paid and card unblocked, or nothing changes.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -146,7 +156,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "First Ride Risk"
 
-    **When:** at the end of the travel period, for a failed recovery with one of 8 eligible codes. **Ends:** the operator is paid up to one ride; the card stays blocked until the rider pays.
+    **When** at the end of the travel period, for a failed recovery with one of 8 eligible codes.
+    { .when }
+
+    **Ends** the operator is paid up to one ride; the card stays blocked until the rider pays.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -156,7 +170,11 @@ One diagram per process, in BPMN 2.0: a band is one party, a diamond is a decisi
 
 === "Settlement"
 
-    **When:** end of every day. **Ends:** money in the operator's account, differences cleared with the acquiring bank. It runs outside the hub; the hub's part is a record of every fare that the operator can look up when reconciling.
+    **When** end of every day.
+    { .when }
+
+    **Ends** money in the operator's account, differences cleared with the acquiring bank. It runs outside the hub; the hub's part is a record of every fare that the operator can look up when reconciling.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -199,8 +217,6 @@ Every field of every operation is in the download. The [QA page](qa.md) traces e
 ## Download
 
 The full pack also has the business case (pain points, objectives, scope), the parties, all 6 processes as one row per message, the requirements, and every API operation with its fields and outcomes.
-
-The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

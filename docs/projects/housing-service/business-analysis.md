@@ -3,6 +3,7 @@ title: Business analysis · Home-service marketplace
 tags:
   - Home-service marketplace
   - Business analysis
+short: "Each step of a booking changes who may do what. I wrote each rule as one sentence and drew every process."
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
@@ -96,6 +97,9 @@ Accept adds 3 more: the identity of the provider must be approved, the time must
 
 A customer opens their home to someone they have never met. So a provider sends 3 pictures: both sides of their identity card, and themselves holding it. An admin compares the face and the name. Until that is approved, nobody can find or book them.
 
+<details class="fold" markdown>
+<summary>What could go wrong, and what the app does <span class="fold__n">5 rows</span></summary>
+
 | What could go wrong | What the app does |
 |---|---|
 | Somebody works under another name | The account name must match the card, and is locked once the papers are sent |
@@ -104,9 +108,14 @@ A customer opens their home to someone they have never met. So a provider sends 
 | The price changes while the customer is booking | Nothing is booked, and the customer is asked to look at the new price |
 | A service changes after it was booked | The booking keeps its name, length and price |
 
+</details>
+
 ## When a job is taken outside the app
 
 A provider could accept a job, read the address, cancel, and do it for cash: the app would never see its fee. The customer may even agree to it for a lower price. Hiding the pay is no answer, since a provider has to know it before accepting. So the address and phones open late, every cancel is counted, and the rules do not rely on what either side says.
+
+<details class="fold" markdown>
+<summary>What they might try, and what the app does <span class="fold__n">9 rows</span></summary>
 
 | What they might try | What the app does |
 |---|---|
@@ -122,6 +131,8 @@ A provider could accept a job, read the address, cancel, and do it for cash: the
 
 So the 2nd cancel of a pair is in front of an admin, and the 3rd cancel of a provider stops new jobs. An honest customer loses nothing: a refund is always in full.
 
+</details>
+
 <p class="level"><b>Level 3</b> Detail</p>
 
 ## The detail
@@ -132,7 +143,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "One booking"
 
-    **One booking, from search to review.** **When:** a customer needs a provider. **Ends:** completed and reviewed, or declined.
+    **One booking, from search to review.**
+
+    **When** a customer needs a provider.
+    { .when }
+
+    **Ends** completed and reviewed, or declined.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -142,7 +159,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "New provider"
 
-    **A new provider is checked.** **When:** someone signs up to work. **Ends:** customers can book their services.
+    **A new provider is checked.**
+
+    **When** someone signs up to work.
+    { .when }
+
+    **Ends** customers can book their services.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -152,7 +175,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Request"
 
-    **Sending a booking request.** **When:** Send request is pressed. **Ends:** saved as Requested and the provider is told, or refused with a named error.
+    **Sending a booking request.**
+
+    **When** Send request is pressed.
+    { .when }
+
+    **Ends** saved as Requested and the provider is told, or refused with a named error.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -162,7 +191,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Status change"
 
-    **A status button is pressed.** **When:** any status button is pressed. **Ends:** the new state is saved and the other side is told, or refused.
+    **A status button is pressed.**
+
+    **When** any status button is pressed.
+    { .when }
+
+    **Ends** the new state is saved and the other side is told, or refused.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -172,7 +207,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "App payment"
 
-    **A job paid through the app.** **When:** the provider has accepted. **Ends:** the provider is paid, or the customer is refunded in full.
+    **A job paid through the app.**
+
+    **When** the provider has accepted.
+    { .when }
+
+    **Ends** the provider is paid, or the customer is refunded in full.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -182,7 +223,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Cash job"
 
-    **The wallet on a cash job.** **When:** the provider accepts a job paid in cash. **Ends:** the fee is taken on Complete, or released on an early cancel.
+    **The wallet on a cash job.**
+
+    **When** the provider accepts a job paid in cash.
+    { .when }
+
+    **Ends** the fee is taken on Complete, or released on an early cancel.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -192,7 +239,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Late cancel"
 
-    **A cancel after the address was opened.** **When:** either side cancels once the provider has set off. **Ends:** the fee is taken, or the money is released or refunded.
+    **A cancel after the address was opened.**
+
+    **When** either side cancels once the provider has set off.
+    { .when }
+
+    **Ends** the fee is taken, or the money is released or refunded.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -202,7 +255,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Search"
 
-    **Who appears in search.** **When:** the customer opens Search. **Ends:** up to 30 providers, sorted.
+    **Who appears in search.**
+
+    **When** the customer opens Search.
+    { .when }
+
+    **Ends** up to 30 providers, sorted.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -212,7 +271,13 @@ The 9 main flows, in BPMN 2.0. Read each one left to right: a band is one party,
 
 === "Privacy"
 
-    **Who sees the address and phones.** **When:** booking details are opened. **Ends:** the public part only, the customer&#x27;s own address, or full details.
+    **Who sees the address and phones.**
+
+    **When** booking details are opened.
+    { .when }
+
+    **Ends** the public part only, the customer&#x27;s own address, or full details.
+    { .when }
 
     <div class="wide" markdown>
 

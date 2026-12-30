@@ -3,6 +3,7 @@ title: Product · Trend scan
 tags:
   - Trend scan
   - Product
+short: "I split one question, how to make a video that rides what people want now, into 4 that do not overlap."
 ---
 
 <p class="crumb"><a href="../">Trend scan</a></p>

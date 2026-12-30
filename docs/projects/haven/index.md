@@ -4,13 +4,17 @@ hide:
   - toc
 tags:
   - Haven
+gist:
+  - "A feeling often comes in 2 languages at once"
+  - "Requirements, crisis rules and the app"
+  - "A working demo in 2 languages"
 ---
 
 # Haven
 
 <div class="pmeta"><span><b>When</b> 2026</span><span><b>Domain</b> Emotional check-in, not therapy</span></div>
 
-<p class="lede">A private check-in for Vietnamese adults living abroad, written the way they really type: Vietnamese, English, or both in the same sentence. Pick 1 of 8 feelings or write a few lines, and read a short reply. What is written stays on the device, and a message that sounds like a crisis brings up real help lines first.</p>
+<p class="lede">A private check-in for Vietnamese adults living abroad, written the way they really type: Vietnamese, English, or both in the same sentence.</p>
 
 <div class="summary3">
   <div><span class="label">The problem</span>Vietnamese people abroad often put a feeling into words in 2 languages at once, and do not want anyone else to read it. A chat that follows only 1 language can miss what they mean, even when they are not safe.</div>
@@ -33,13 +37,6 @@ tags:
 
 <div class="aside" markdown>
 A personal project. Haven is not therapy or counselling, not a diagnosis tool and not a support service: no crisis team stands behind it. It is a demo for adults, kept out of search engines so that nobody looking for help lands on it by mistake. The check-ins in the pictures are made up.
-</div>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="brd/"><span class="card__title">Business analysis</span><span class="card__text">When must a supportive chat stop listening and point to real help?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you build a check-in that cannot pass on what you write?</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://haven-checkin.vercel.app">Open the demo</a></div>

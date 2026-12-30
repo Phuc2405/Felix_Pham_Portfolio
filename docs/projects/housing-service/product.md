@@ -3,6 +3,7 @@ title: Product · Home-service marketplace
 tags:
   - Home-service marketplace
   - Product
+short: "The app holds the money until the job is done, then passes it on minus the fee. Cash stays possible."
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>

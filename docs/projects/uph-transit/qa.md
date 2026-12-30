@@ -3,6 +3,7 @@ title: Quality assurance · UPH Transit Payments
 tags:
   - UPH Transit Payments
   - Quality assurance
+short: "A tap moves through states, so I drew the states and wrote one test case per branch."
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
@@ -48,7 +49,8 @@ Every failure path gets its own test, not only the happy one: missing fields, th
 
 </details>
 
-### One worked example: First Ride Risk
+<details class="fold" markdown>
+<summary>One worked example: First Ride Risk <span class="fold__n">5 steps</span></summary>
 
 When automatic Debt Recovery fails, some decline codes let the operator still collect the fare through First Ride Risk (FRR).
 
@@ -59,6 +61,8 @@ When automatic Debt Recovery fails, some decline codes let the operator still co
 | Technique | Decision table for the 3 facts; state transition for "already done" and "already recovered"; EP for the caller |
 | Test conditions | Success · missing field · already done · code not eligible · already recovered · unknown transaction · outside caller |
 | Test cases | `TC-021` to `TC-027`, one per condition |
+
+</details>
 
 <details class="fold" markdown>
 <summary>One of the 7, written out <span class="fold__n">TC-024</span></summary>
@@ -143,7 +147,7 @@ A caller outside the network always gets the generic "Transaction not found", so
 
 ## Download
 
-The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, and the 8 FRR-eligible codes. The diagrams come as PNG pictures anyone can open.
+The test case pack has the requirements, the complete RTM, all 40 test cases with the technique each comes from, preconditions, steps and expected results, the Hard and Soft decline reasons, and the 8 FRR-eligible codes.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-Test-Case.xlsx" download>Download the test case pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/UPH-Transit-QA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

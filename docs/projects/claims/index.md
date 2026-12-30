@@ -5,6 +5,10 @@ hide:
 tags:
   - Insurance
   - Business analysis
+gist:
+  - "Small and large claims in 1 queue"
+  - "Simple claims go straight to payment"
+  - "Last: when something happens"
 ---
 
 <p class="crumb"><a href="../insurance/">Insurance, end to end</a></p>
@@ -33,7 +37,11 @@ In BPMN 2.0: a band is one role, a diamond is a decision, each end circle is one
 
 === "The claim flow"
 
-    **When:** a customer sends a claim. **Ends:** paid, or declined with the reasons in writing.
+    **When** a customer sends a claim.
+    { .when }
+
+    **Ends** paid, or declined with the reasons in writing.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -102,4 +110,3 @@ The order of the steps and the sharing rule are my own outline.
 
 </details>
 
-<div class="links-row"><a class="btn" href="../policy-services/">Back: Policy services</a><a class="btn btn--solid" href="../insurance/">Next: the whole chain</a></div>

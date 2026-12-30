@@ -29,14 +29,6 @@ In BPMN 2.0: a band is one team, a diamond is a decision, each end circle is one
 
 </div>
 
-## The 3 parts
-
-<div class="cards cards--roles">
-  <a class="card" href="../underwriting/"><span class="card__title">1. Underwriting</span><span class="card__text">Should we insure this person? The case goes from admin to a doctor to issue.</span><span class="card__more">Read more</span></a>
-  <a class="card" href="../policy-services/"><span class="card__title">2. Policy services</span><span class="card__text">The customer wants to change something. Is it simple, is it money, or is it a new risk?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="../claims/"><span class="card__title">3. Claims</span><span class="card__text">Something happened. Does the policy pay for it, and how fast?</span><span class="card__more">Read more</span></a>
-</div>
-
 ## Side by side
 
 | | Underwriting | Policy services | Claims |

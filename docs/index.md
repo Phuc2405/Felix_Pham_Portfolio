@@ -1,87 +1,86 @@
 ---
-title: About me
 hide:
   - navigation
   - toc
 ---
 
-<div class="intro">
-  <h1>Felix Pham</h1>
-  <p class="intro__role">IT Business Analyst and Software Tester</p>
-  <p class="lede">I'm Nguyen Thien Phuc (Felix) Pham, a process-driven IT postgraduate at QUT with a background in Business Administration. I work between the business and the build: I find out what is really needed, model how it should work, write it down so a team can build it, and check that what was built does what was asked.</p>
-  <div class="links-row">
-    <a class="btn btn--solid" href="projects/">See my projects</a>
-    <a class="btn" href="skills/">Skills</a>
-    <a class="btn" href="https://www.linkedin.com/in/pnthienphuc2405/">LinkedIn</a>
-  </div>
+<div class="tale" data-boat="images/river/sail.webp">
+<section class="gate" id="about" data-at="0">
+<div class="gate__words">
+<h1>Felix Pham</h1>
+<p class="gate__role">IT Business Analyst and Software Tester</p>
+<p class="gate__lede">I work between the business and the build: I find out what is really needed, model how it should work, and check that what was built does what was asked.</p>
+<div class="links-row"><a class="btn btn--solid" href="#case-studies">See projects</a></div>
 </div>
-
-<div class="facts">
-  <div class="fact"><div class="fact__num">2+ years</div><div class="fact__label">in fintech and insurance</div></div>
-  <div class="fact"><div class="fact__num">8 projects</div><div class="fact__label">across 3 companies: payments, insurance and market research</div></div>
-  <div class="fact"><div class="fact__num">1 of 6</div><div class="fact__label">chosen from <strong>4,000+</strong> applicants, Generali Management Trainee 2022</div></div>
-  <div class="fact"><div class="fact__num">6.75 / 7</div><div class="fact__label">current GPA, Master of IT at QUT (graduating 2027)</div></div>
+<picture class="gate__pic"><source media="(min-width: 45em), (orientation: landscape)" srcset="images/river/peak.webp"><img src="images/river/peak-tall.webp" alt="" width="756" height="1344" fetchpriority="high"></picture>
+</section>
+<div class="start scene" data-at="1">
+<div class="scene__in">
+<div class="peeks peeks--nums">
+<p class="say">My work so far</p>
+<details class="peek" name="story"><summary><b>2+</b> <span>years</span></summary><div class="peek__card"><p>In fintech and insurance.</p></div></details>
+<details class="peek" name="story"><summary><b>8</b> <span>projects</span></summary><div class="peek__card"><p>At work, across 3 companies.</p></div></details>
+<details class="peek" name="story"><summary><b>6.75 / 7</b> <span>GPA</span></summary><div class="peek__card"><p>Master of IT at QUT, so far.</p></div></details>
 </div>
-
-## How I work
-
-I start from the business problem and work down to the test that proves it is solved.
-
-<div class="steps">
-  <div><strong>Frame</strong>The problem, who it affects, what is in and out of scope.</div>
-  <div><strong>Model</strong>How the process runs today and how it should run: BPMN, states, use cases.</div>
-  <div><strong>Specify</strong>Requirements, user stories, acceptance criteria and business rules.</div>
-  <div><strong>Verify</strong>Trace every requirement to a test, run it, and report what is left.</div>
 </div>
-
-<div class="aside" markdown>
-**On my personal projects.** Each one starts from a real problem: one I face myself or one I see other people struggling with. I analyse the situation first, then have AI assistants build the solution inside a role-based workflow I designed. Every project follows the same flow, planned step by step on a timeline:
-
-1. **Problem.** What goes wrong today and who it affects.
-2. **Analysis.** Requirements, process models and business rules, written before anything is built.
-3. **Build.** An assistant drafts each role's work to my written rules; I review, correct and sign off every piece.
-4. **Check.** Every requirement is traced to a test, and nothing goes live until its checks pass.
-5. **Improve.** Each enhancement goes back through the same analysis and checks, so a change does not break what already works.
-
-Each project page says what I decided. [How the workflow is set up](skills/#how-i-run-my-own-projects). The games under [Hobby](projects/#hobby) are the exception: I make those just for fun.
 </div>
-
-## Experience
-
-<div class="timeline">
-  <div class="tl-item">
-    <div class="tl-date">Apr 2024 – Mar 2025</div>
-    <div><div class="tl-title">IT Business Analyst <span class="tl-org">· ALTTEKGlobal</span></div>
-    <p>Requirement analysis, API testing and documentation for the Ho Chi Minh City transit Unified Payment Hub and EMV 3DS 2.0 compliance.</p></div>
-  </div>
-  <div class="tl-item">
-    <div class="tl-date">Jun 2022 – Sep 2023</div>
-    <div><div class="tl-title">Operations Management Trainee <span class="tl-org">· Generali Vietnam</span></div>
-    <p>Coordinated two Business Process Management projects (Claims, Underwriting), kept them on time and managed their risks.</p>
-    <p>Ran the Learning Culture initiative: 30+ topics shared with 1,000+ colleagues, and a company-wide “Ring the Golden Bell” quiz contest.</p></div>
-  </div>
-  <div class="tl-item">
-    <div class="tl-date">Jul 2021 – Oct 2021</div>
-    <div><div class="tl-title">Research Analyst Intern <span class="tl-org">· Ipsos Business Consulting</span></div>
-    <p>Market research, data standardisation and insights for client decisions.</p></div>
-  </div>
+<section class="ch road" data-x="0.5" id="experience">
+<div class="ch__head"><h2>Experience &amp; education</h2></div>
+<ol class="road__stops">
+<li class="stop" data-at="2" id="education"><figure class="stop__pic"><img src="images/river/school.webp" alt="" width="900" height="506" loading="lazy"></figure><details class="peek stop__text" name="stops"><summary><span class="road__date">2018 – 2022</span><h3>Bachelor of Business Administration</h3><span class="road__org">International University, VNU HCMC<span>Project Management</span></span></summary><div class="peek__card"><p>GPA <strong>3.5 / 4</strong>. IU-VNU Encouragement Scholarship, <strong>twice</strong>.</p></div></details></li>
+<li class="stop" data-at="3"><figure class="stop__pic"><img src="images/river/market.webp" alt="" width="900" height="506" loading="lazy"></figure><details class="peek stop__text" name="stops"><summary><span class="road__date">Jul – Oct 2021</span><h3>Research Analyst Intern</h3><span class="road__org">Ipsos Business Consulting<span>Market research</span></span></summary><div class="peek__card"><p>Market research, data standardisation and insights for client decisions.</p></div></details></li>
+<li class="stop" data-at="4"><figure class="stop__pic"><img src="images/river/barn.webp" alt="" width="900" height="506" loading="lazy"></figure><details class="peek stop__text" name="stops"><summary><span class="road__date">Jun 2022 – Sep 2023</span><h3>Operations Management Trainee</h3><span class="road__org">Generali Vietnam<span>Insurance</span></span></summary><div class="peek__card"><p>Coordinated <strong>2 Business Process Management projects</strong> (Claims, Underwriting), kept them on time and managed their risks. Ran the Learning Culture initiative: <strong>30+ topics</strong> shared with <strong>1,000+ colleagues</strong>, and a company-wide “Ring the Golden Bell” quiz contest.</p></div></details></li>
+<li class="stop" data-at="5"><figure class="stop__pic"><img src="images/river/ferry-landing.webp" alt="" width="900" height="506" loading="lazy"></figure><details class="peek stop__text" name="stops"><summary><span class="road__date">Apr 2024 – Mar 2025</span><h3>IT Business Analyst</h3><span class="road__org">ALTTEKGlobal<span>Fintech</span></span></summary><div class="peek__card"><p>Requirement analysis, API testing and documentation for the Ho Chi Minh City transit <strong>Unified Payment Hub</strong> and <strong>EMV 3DS 2.0</strong> compliance.</p></div></details></li>
+<li class="stop" data-at="6"><figure class="stop__pic"><img src="images/river/water-wheel.webp" alt="" width="900" height="506" loading="lazy"></figure><details class="peek stop__text" name="stops"><summary><span class="road__date">2025 – 2027</span><h3>Master of Information Technology</h3><span class="road__org">QUT<span>Process Analytics and Automation</span></span></summary><div class="peek__card"><p>GPA <strong>6.75 / 7</strong> so far. QUT Executive Deans’ Commendation for Academic Excellence Prize, <strong>3 times</strong>: Semester 2 2025, Semester 1 2026, Semester 2 2026.</p></div></details></li>
+</ol>
+</section>
+<section class="ch ways scene" data-at="7" id="how-i-work">
+<div class="scene__in">
+<div class="peeks peeks--ways">
+<h2>How I work</h2>
+<details class="peek" name="ways"><summary><img src="images/river/way-frame.webp" alt="" width="360" height="288" loading="lazy"><h3>Frame</h3></summary><div class="peek__card"><p>The problem, who it affects, what is in and out of scope.</p></div></details>
+<details class="peek" name="ways"><summary><img src="images/river/way-model.webp" alt="" width="360" height="288" loading="lazy"><h3>Model</h3></summary><div class="peek__card"><p>How the process runs today and how it should run.</p></div></details>
+<details class="peek" name="ways"><summary><img src="images/river/way-specify.webp" alt="" width="360" height="288" loading="lazy"><h3>Specify</h3></summary><div class="peek__card"><p>Requirements, user stories, acceptance criteria and business rules.</p></div></details>
+<details class="peek" name="ways"><summary><img src="images/river/way-verify.webp" alt="" width="360" height="288" loading="lazy"><h3>Verify</h3></summary><div class="peek__card"><p>Trace every requirement to a test, run it, and report what is left.</p></div></details>
 </div>
-
-## Education
-
-<div class="timeline">
-  <div class="tl-item">
-    <div class="tl-date">Expected 2027</div>
-    <div><div class="tl-title">Master of Information Technology, Process Analytics and Automation <span class="tl-org">· QUT</span></div>
-    <p>Current GPA 6.75 / 7 (in progress). QUT Executive Deans' Commendation for Academic Excellence Prize, 3 times: Semester 2 2025, Semester 1 2026, Semester 2 2026.</p></div>
-  </div>
-  <div class="tl-item">
-    <div class="tl-date">2018 – 2022</div>
-    <div><div class="tl-title">Bachelor of Business Administration, Project Management <span class="tl-org">· International University, VNU HCMC</span></div>
-    <p>GPA 3.5 / 4. IU-VNU Encouragement Scholarship, twice.</p></div>
-  </div>
 </div>
-
-## Contact
-
-Find me on [LinkedIn](https://www.linkedin.com/in/pnthienphuc2405/) or [GitHub](https://github.com/Phuc2405).
+</section>
+<section class="ch chest scene part" data-at="8" id="skills">
+<div class="scene__in">
+<div class="peeks peeks--ways peeks--skills">
+<h2 class="part">Skills</h2>
+<details class="peek" name="skills"><summary><img src="images/river/skill-analysis.webp" alt="" width="360" height="288" loading="lazy"><h3>Analysis</h3></summary><div class="peek__card"><div class="craft" id="also-business-analysis"><strong>Business analysis</strong><p>Requirements, user stories, business rules, traced to tests.</p><p class="peek__tools">JIRA, Figma, Microsoft Office · Agile / Scrum, Waterfall</p><p class="peek__seen"><span>Seen in</span> <a href="projects/uph-transit/ba/" aria-label="Business analysis in UPH Transit">UPH Transit</a> <a href="projects/haven/brd/" aria-label="Business analysis in Haven">Haven</a> <a href="projects/processville/business-analysis/" aria-label="Business analysis in Processville">Processville</a></p></div><div class="craft" id="also-process-modelling"><strong>Process modelling</strong><p>BPMN flows, state and data-flow diagrams, process improvement.</p><p class="peek__tools">draw.io · BPMN 2.0, UML</p><p class="peek__seen"><span>Seen in</span> <a href="projects/uph-transit/ba/" aria-label="Process modelling in UPH Transit">UPH Transit</a> <a href="projects/processville/" aria-label="Process modelling in Processville">Processville</a> <a href="projects/housing-service/business-analysis/" aria-label="Process modelling in Home-service">Home-service</a></p></div><div class="craft" id="also-technical-understanding"><strong>Technical understanding</strong><p>Reading Python, TypeScript and SQL; system design with developers. Also Supabase and Git.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/processville/engineering/" aria-label="Technical understanding in Processville">Processville</a> <a href="projects/housing-service/engineering/" aria-label="Technical understanding in Home-service">Home-service</a></p></div></div></details>
+<details class="peek" name="skills"><summary><img src="images/river/skill-testing.webp" alt="" width="360" height="288" loading="lazy"><h3>Testing</h3></summary><div class="peek__card"><div class="craft" id="also-quality-assurance"><strong>Quality assurance</strong><p>Test cases from requirements, API, SQL and Playwright tests, defect reports.</p><p class="peek__tools">Postman, Playwright, SQL, MobaXterm · ISTQB</p><p class="peek__seen"><span>Seen in</span> <a href="projects/uph-transit/qa/" aria-label="Quality assurance in UPH Transit">UPH Transit</a> <a href="projects/processville/testing/" aria-label="Quality assurance in Processville">Processville</a></p></div></div></details>
+<details class="peek" name="skills"><summary><img src="images/river/skill-product.webp" alt="" width="360" height="288" loading="lazy"><h3>Product</h3></summary><div class="peek__card"><div class="craft" id="also-product-thinking"><strong>Product thinking</strong><p>What to build first, what to cut, how to make it intuitive for users.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/processville/product/" aria-label="Product thinking in Processville">Processville</a> <a href="projects/housing-service/product/" aria-label="Product thinking in Home-service">Home-service</a></p></div><div class="craft" id="also-ui-and-ux-design"><strong>UI and UX design</strong><p>Screen specs and flows, usability reviews, phone and desktop checks.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/processville/product/" aria-label="UI and UX design in Processville">Processville</a></p></div><div class="craft" id="also-seo"><strong>SEO</strong><p>Pages search engines can read, keywords by what people search.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/processville/seo/" aria-label="SEO in Processville">Processville</a></p></div></div></details>
+<details class="peek" name="skills"><summary><img src="images/river/skill-compliance.webp" alt="" width="360" height="288" loading="lazy"><h3>Compliance</h3></summary><div class="peek__card"><div class="craft" id="also-security-review"><strong>Security review</strong><p>What could go wrong, live-site checks, attack tests rerun after each change.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/processville/security/" aria-label="Security review in Processville">Processville</a></p></div><div class="craft" id="also-legal-and-privacy"><strong>Legal and privacy</strong><p>Personal data and privacy rules turned into requirements.</p><p class="peek__seen"><span>Seen in</span> <a href="projects/haven/brd/" aria-label="Legal and privacy in Haven">Haven</a> <a href="projects/housing-service/business-analysis/" aria-label="Legal and privacy in Home-service">Home-service</a></p></div></div></details>
+</div>
+</div>
+</section>
+<section class="ch bank" data-x="0.5" id="projects">
+<div class="ch__head"><h2 class="part">Projects</h2><p class="say">Tap anything you see.</p></div>
+<div class="shores">
+<section class="shore shore--harbour" data-at="9" aria-labelledby="case-studies-name" id="case-studies"><div class="shore__bg" aria-hidden="true"><img src="images/river/harbour.webp" alt="" width="756" height="1344" loading="lazy"></div><div class="shore__in"><details class="peek shore__head"><summary><h3 id="case-studies-name">Case studies</h3></summary><div class="peek__card"><p>What I learned at work, written from public information.</p></div></details><ul class="items">
+<li class="item" style="--i:0"><span class="thing thing--boat" aria-hidden="true"><i class="wake"></i><i class="wake"></i><span class="hull"><img class="fisher" src="images/river/fisher.webp" alt="" loading="lazy"></span></span><strong class="item__name">UPH Transit Payments</strong><div class="item__more"><p>How money moves in a transit payment, from the tap at the gate to settlement.</p><a class="btn btn--solid" href="projects/uph-transit/" aria-label="Open UPH Transit Payments">Open project</a></div></li>
+<li class="item" style="--i:1"><span class="thing thing--boat" aria-hidden="true"><i class="wake"></i><i class="wake"></i><span class="hull"><img class="floating-market" src="images/river/floating-market.webp" alt="" loading="lazy"></span></span><strong class="item__name">Insurance, end to end</strong><div class="item__more"><p>One policy, 3 teams: underwriting, policy services and claims, and how the work moves between people.</p><a class="btn btn--solid" href="projects/insurance/" aria-label="Open Insurance, end to end">Open project</a></div></li>
+</ul></div></section>
+<section class="shore shore--shop" data-at="10" aria-labelledby="self-projects-name" id="self-projects"><div class="shore__bg" aria-hidden="true"><img src="images/river/harbour.webp" alt="" width="756" height="1344" loading="lazy"></div><div class="shore__in"><details class="peek shore__head" id="how-i-run-my-own-projects"><summary><h3 id="self-projects-name">Self projects</h3></summary><div class="peek__card"><p>I analyse and sign off, AI assistants build. Public information and open data only.</p></div></details><ul class="items">
+<li class="item" style="--i:0"><span class="thing thing--prop" aria-hidden="true"><img class="prop" src="images/river/sluice.webp" alt="" loading="lazy"></span><strong class="item__name">Processville</strong><div class="item__more"><p>How a retail bank works, followed desk by desk.</p><a class="btn btn--solid" href="projects/processville/" aria-label="Open Processville">Open project</a></div></li>
+<li class="item" style="--i:1"><span class="thing thing--prop" aria-hidden="true"><img class="prop" src="images/river/raft.webp" alt="" loading="lazy"></span><strong class="item__name">Home-service marketplace</strong><div class="item__more"><p>Booking a repair or cleaning job, from the request to the payment.</p><a class="btn btn--solid" href="projects/housing-service/" aria-label="Open Home-service marketplace">Open project</a></div></li>
+<li class="item" style="--i:2"><span class="thing thing--prop" aria-hidden="true"><img class="prop" src="images/river/pavilion.webp" alt="" loading="lazy"></span><strong class="item__name">Haven</strong><div class="item__more"><p>A private check-in for Vietnamese people abroad who mix 2 languages.</p><a class="btn btn--solid" href="projects/haven/" aria-label="Open Haven">Open project</a></div></li>
+<li class="item" style="--i:3"><span class="thing thing--prop" aria-hidden="true"><img class="prop" src="images/river/lift-net.webp" alt="" loading="lazy"></span><strong class="item__name">Trend scan</strong><div class="item__more"><p>What video to make next, from what people watch and search.</p><a class="btn btn--solid" href="projects/trend-scan/" aria-label="Open Trend scan">Open project</a></div></li>
+<li class="item" style="--i:4"><span class="thing thing--prop" aria-hidden="true"><img class="prop" src="images/river/covered-bridge.webp" alt="" loading="lazy"></span><strong class="item__name">SEQ Transit Delays</strong><div class="item__more"><p>Where Brisbane’s buses are delayed, worked out from open data.</p><a class="btn btn--solid" href="projects/seq-transit-delays/" aria-label="Open SEQ Transit Delays">Open project</a></div></li>
+</ul></div></section>
+<section class="shore shore--pond" data-at="11" aria-labelledby="hobby-name" id="hobby"><div class="shore__bg" aria-hidden="true"><img src="images/river/pond.webp" alt="" width="756" height="1344" loading="lazy"></div><div class="shore__in"><details class="peek shore__head"><summary><h3 id="hobby-name">Hobby</h3></summary><div class="peek__card"><p>Small games I make for fun, with AI assistants.</p></div></details><ul class="items">
+<li class="item" style="--i:0"><span class="thing thing--lotus" aria-hidden="true"><img class="leaf" src="images/river/leaf.webp" alt="" loading="lazy"><i class="ripple"></i><i class="ripple"></i><i class="petal" style="--a:-88deg;--w:0.95;--l:0.98;--d:0.20s"></i><i class="petal" style="--a:-60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:-31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:0deg;--w:1;--l:1.2;--d:0.04s"></i><i class="petal" style="--a:31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:88deg;--w:0.95;--l:0.98;--d:0.20s"></i><img class="bud" src="images/river/bud.webp" alt="" loading="lazy"><img class="open" src="images/river/lotus.webp" alt="" loading="lazy"><i class="drift" style="--x:-5rem;--y:-3.4rem;--r:-300deg"></i><i class="drift" style="--x:4.6rem;--y:-4rem;--r:260deg"></i><i class="drift" style="--x:-2.6rem;--y:-5rem;--r:-190deg"></i><i class="drift" style="--x:5.8rem;--y:-2rem;--r:340deg"></i><i class="drift" style="--x:1.6rem;--y:-5.6rem;--r:150deg"></i></span><strong class="item__name">Five Beats to Dawn</strong><div class="item__more"><p>A turn-based game about one long night and the ghosts of Vietnamese folk tales.</p><a class="btn btn--solid" href="projects/five-beats/" aria-label="Open Five Beats to Dawn">Open project</a></div></li>
+<li class="item" style="--i:1"><span class="thing thing--lotus" aria-hidden="true"><img class="leaf" src="images/river/leaf.webp" alt="" loading="lazy"><i class="ripple"></i><i class="ripple"></i><i class="petal" style="--a:-88deg;--w:0.95;--l:0.98;--d:0.20s"></i><i class="petal" style="--a:-60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:-31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:0deg;--w:1;--l:1.2;--d:0.04s"></i><i class="petal" style="--a:31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:88deg;--w:0.95;--l:0.98;--d:0.20s"></i><img class="bud" src="images/river/bud.webp" alt="" loading="lazy"><img class="open" src="images/river/lotus.webp" alt="" loading="lazy"><i class="drift" style="--x:-5rem;--y:-3.4rem;--r:-300deg"></i><i class="drift" style="--x:4.6rem;--y:-4rem;--r:260deg"></i><i class="drift" style="--x:-2.6rem;--y:-5rem;--r:-190deg"></i><i class="drift" style="--x:5.8rem;--y:-2rem;--r:340deg"></i><i class="drift" style="--x:1.6rem;--y:-5.6rem;--r:150deg"></i></span><strong class="item__name">Call the Seasons Home</strong><div class="item__more"><p>An action game on an island where 5 seasons are stuck in 5 corners.</p><a class="btn btn--solid" href="projects/call-the-seasons-home/" aria-label="Open Call the Seasons Home">Open project</a></div></li>
+<li class="item" style="--i:2"><span class="thing thing--lotus" aria-hidden="true"><img class="leaf" src="images/river/leaf.webp" alt="" loading="lazy"><i class="ripple"></i><i class="ripple"></i><i class="petal" style="--a:-88deg;--w:0.95;--l:0.98;--d:0.20s"></i><i class="petal" style="--a:-60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:-31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:0deg;--w:1;--l:1.2;--d:0.04s"></i><i class="petal" style="--a:31deg;--w:1;--l:1.16;--d:0.10s"></i><i class="petal" style="--a:60deg;--w:1;--l:1.08;--d:0.15s"></i><i class="petal" style="--a:88deg;--w:0.95;--l:0.98;--d:0.20s"></i><img class="bud" src="images/river/bud.webp" alt="" loading="lazy"><img class="open" src="images/river/lotus.webp" alt="" loading="lazy"><i class="drift" style="--x:-5rem;--y:-3.4rem;--r:-300deg"></i><i class="drift" style="--x:4.6rem;--y:-4rem;--r:260deg"></i><i class="drift" style="--x:-2.6rem;--y:-5rem;--r:-190deg"></i><i class="drift" style="--x:5.8rem;--y:-2rem;--r:340deg"></i><i class="drift" style="--x:1.6rem;--y:-5.6rem;--r:150deg"></i></span><strong class="item__name">Paws &amp; Clauses</strong><div class="item__more"><p>A house full of cats that is furnished with right answers in English.</p><a class="btn btn--solid" href="projects/paws-and-clauses/" aria-label="Open Paws &amp; Clauses">Open project</a></div></li>
+</ul></div></section>
+</div>
+</section>
+<section class="ch dusk" data-at="12">
+<div class="dusk__pic" aria-hidden="true"><img src="images/river/sea.webp" alt="" width="1344" height="756" loading="lazy"></div>
+<div class="dusk__words"><h2 id="contact">Got something that should work, but doesn’t?</h2>
+<p class="dusk__ask">Let’s find out why.</p>
+<div class="links-row"><a class="btn btn--solid" href="https://www.linkedin.com/in/pnthienphuc2405/">LinkedIn</a></div></div>
+</section>
+</div>

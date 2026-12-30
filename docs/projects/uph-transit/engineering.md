@@ -3,6 +3,7 @@ title: System development · UPH Transit Payments
 tags:
   - UPH Transit Payments
   - System development
+short: "I turned the case study into a simulation: pick a scenario, choose the bank's answer, and watch each message move."
 ---
 
 <p class="crumb"><a href="../">UPH Transit Payments</a></p>
@@ -39,7 +40,8 @@ Each message from the hub to the gateway is also sent over HTTPS to a sandbox pa
   <div class="chain--end"><span class="chain__n">5</span><strong>Checks</strong>One list of automated checks, shared by the page and the command line.</div>
 </div>
 
-### One worked example: a card that cannot be collected
+<details class="fold" markdown>
+<summary>One worked example: a card that cannot be collected <span class="fold__n">6 steps</span></summary>
 
 | Step | What it looks like |
 |---|---|
@@ -49,6 +51,8 @@ Each message from the hub to the gateway is also sent over HTTPS to a sandbox pa
 | In the transition table | 3 new moves: Debt Recovery Failed, FRR Succeeded and FRR Failed can each go to Debt Recovery Succeeded when the rider pays |
 | Tried on the simulation | The bank answers 54: no more automatic tries and no FRR, a declined card payment changes nothing, cash clears the debt and the gate opens again |
 | On the page | "Automatic collection failed (54). The card stays blocked until the rider pays." Try it: [the dead-end scenario](https://uph-transit-sim.vercel.app/?demo=deadEnd) |
+
+</details>
 
 <details class="fold" markdown>
 <summary>The gateway's transit rules, in plain words <span class="fold__n">4 rules</span></summary>
@@ -94,7 +98,11 @@ Click a diagram to open it over the page, then zoom and drag.
 
 === "One tap in"
 
-    **When:** a rider taps a test card at the gate. **Ends:** the gate opens or stays closed, and the page shows each step.
+    **When** a rider taps a test card at the gate.
+    { .when }
+
+    **Ends** the gate opens or stays closed, and the page shows each step.
+    { .when }
 
     <div class="wide" markdown>
 
@@ -179,8 +187,6 @@ With it goes the terminal data: unattended, contactless chip, no PIN pad, and on
 </details>
 
 ## Download
-
-Every diagram on this page, as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/UPH-Transit-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

@@ -3,6 +3,7 @@ title: Business analysis · Haven
 tags:
   - Haven
   - Business analysis
+short: "When a message sounds like a crisis. Spotting one was the riskiest part, so it became 5 rules that can each be tested."
 ---
 
 <p class="crumb"><a href="../">Haven</a></p>
@@ -124,7 +125,11 @@ How 3 of these requirements look in the app.
 
 Every message meets the crisis check before anything else (BR-01, BR-02). Click a diagram to open it over the page, then zoom and drag.
 
-**When:** the user sends a message. **Ends:** help lines shown, or a pre-written reply shown and the emotion saved.
+**When** the user sends a message.
+{ .when }
+
+**Ends** help lines shown, or a pre-written reply shown and the emotion saved.
+{ .when }
 
 <div class="wide" markdown>
 
@@ -226,8 +231,6 @@ When the app was built, the project had to cost nothing, so these changed:
 ## Download
 
 The pack also has each use case written out, the business rules with examples, a data dictionary and the change log.
-
-The diagrams come as PNG pictures anyone can open.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Haven-BA-Pack.xlsx" download>Download the business analysis pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Haven-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

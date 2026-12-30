@@ -3,6 +3,7 @@ title: Business analysis · Processville
 tags:
   - Processville
   - Business analysis
+short: "Each chapter follows one real banking process. I wrote its rules as requirements, each pointing at the commit or test that proves it."
 ---
 
 <p class="crumb"><a href="../">Processville</a></p>
@@ -63,7 +64,11 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 
 === "Learning a process"
 
-    **When:** a learner clicks a process on the map. **Ends:** the process runs and its postings show; switching process starts again at the overview.
+    **When** a learner clicks a process on the map.
+    { .when }
+
+    **Ends** the process runs and its postings show; switching process starts again at the overview.
+    { .when }
 
     [![Learning a process, in BPMN: the app shows the overview, the learner picks a role, the app walks the steps one by one, shows value and risk, adds expert detail in expert mode, then the learner picks a case and the app runs it and shows the postings](../../images/processville-flowchart.svg){ .flow loading=lazy }](../../images/processville-flowchart.svg "Open full size")
 
@@ -126,7 +131,7 @@ Pick one. Click a diagram to open it over the page, then zoom and drag.
 
 ## Download
 
-The requirements pack has the stakeholders, all 27 requirements with their acceptance criteria, the business rules with examples, the use cases, the user stories and a glossary. The diagrams come as PNG pictures anyone can open.
+The requirements pack has the stakeholders, all 27 requirements with their acceptance criteria, the business rules with examples, the use cases, the user stories and a glossary.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Processville-BA-Pack.xlsx" download>Download the requirements pack (.xlsx)</a><a class="btn btn--solid" href="../../../downloads/Processville-BA-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 

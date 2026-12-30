@@ -1,5 +1,4 @@
-/* Portfolio behaviour: a living network behind the page that fires and grows new links, cards that carry
-   you into a page and back, cards that open into a sheet, folds that open in place, diagrams that open
+/* Portfolio behaviour: cards that carry you into a page and back, cards that open into a sheet, folds that open in place, diagrams that open
    over the page to zoom and drag.
    Works with Material's instant navigation (document$). No dependencies. */
 (function () {
@@ -13,544 +12,21 @@
   var EASE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
 
   /* ------------------------------------------------------------------
-     1. Background: a living network. Many small bright points, each
-        joined to its nearest neighbours by fine straight lines; the
-        points cover the whole page, denser in some places, and a
-        short line is brighter than a long one. Behind them two finer,
-        dimmer nets further away drift slowly for depth, the deepest least.
-        A point that fires sends a signal down some of its lines; a
-        signal that arrives fires the next point, weaker each time.
-        Learning: now and then a point grows a new line towards a
-        neighbour; when it arrives the two link and flash. The oldest new
-        links fade, so the net keeps changing without filling up.
-        The page opens with every point in place but few lines between
-        them, as a grown brain has its neurons and goes on making
-        connections. The other lines are drawn one by one over the first
-        minute, each reaching from one point to its neighbour.
-        The pointer is part of it: points near it lean towards it,
-        passing close fires them, moving through the net makes points
-        grow towards it, pressing fires every point in reach and starts
-        new growth there, and dragging pulls the net along.
-     ------------------------------------------------------------------ */
-  // deep blue page; the net is honey amber, and what fires, travels or grows is a brighter, paler amber
-  var INK = '240,166,36', BRASS = '255,206,110', PAPER = 'rgb(6,18,43)';
-  var SPRING = 70, DAMP = 9, MAX_SIGNALS = 12, MAX_GROWTHS = 2, MAX_GROWN = 14;
-  var RIBBON = 8;                                    // samples along one growing line
-  var LINE_A = [0.46, 0.32, 0.19];                   // line strength: short, middling, long
-  var canvas = document.createElement('canvas');
-  canvas.id = 'bg-flow';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(canvas, document.body.firstChild);
-  var ctx = canvas.getContext('2d');
-  var far = document.createElement('canvas'), deep = document.createElement('canvas'), FAR_PAD = 40;
-  var farDots = document.createElement('canvas'), farLines = document.createElement('canvas');
-  var deepDots = document.createElement('canvas'), deepLines = document.createElement('canvas'), composedAt = -1;
-  var W = 0, H = 0, SIZE = 100, cells = [], fibres = [], signals = [], growths = [], raf = 0, last = 0, clock = 0;
-  var nextSpark = 1, nextGrowth = 2;
-  var waiting = [], sprouts = [], total = 0, nextBirth = 0, birthGap = 0.15;   // the points are all there; the lines fill in
-  var pointer = { x: -9999, y: -9999, down: false, grab: 0, travel: 0 };
-  var pullOut = { x: 0, y: 0 };
-  var RX = new Float32Array(RIBBON + 1), RY = new Float32Array(RIBBON + 1);
-  var P1 = { x: 0, y: 0 }, P2 = { x: 0, y: 0 };
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-
-  // how far a point resting at (hx, hy) is drawn towards the pointer
-  function pull(hx, hy) {
-    var dx = pointer.x - hx, dy = pointer.y - hy;
-    var R = 210 + 90 * pointer.grab, d2 = dx * dx + dy * dy;
-    if (d2 >= R * R) { pullOut.x = 0; pullOut.y = 0; return 0; }
-    var w = 1 - Math.sqrt(d2) / R, k = (0.5 + 0.28 * pointer.grab) * w * w;
-    pullOut.x = dx * k; pullOut.y = dy * k;
-    return w;
-  }
-
-  // a line between two points; dim says how long it is against the usual spacing (0 short, 2 long)
-  function makeFibre(a, b, grown, scale) {
-    var dx = b.hx - a.hx, dy = b.hy - a.hy, d = Math.sqrt(dx * dx + dy * dy) / scale;
-    return { a: a, b: b, dim: d < 0.6 ? 0 : d < 1.05 ? 1 : 2, grown: grown, born: clock, dying: 0 };
-  }
-  function along(fb, u, out) {
-    out.x = fb.a.x + (fb.b.x - fb.a.x) * u;
-    out.y = fb.a.y + (fb.b.y - fb.a.y) * u;
-  }
-  // add a fibre's outline to the current path: wide near each body, fine in the middle
-  function ribbon(g, fb, upto, wEnd, wMid) {
-    var n = Math.max(3, Math.ceil(RIBBON * upto)), i;
-    for (i = 0; i <= n; i++) { along(fb, upto * i / n, P1); RX[i] = P1.x; RY[i] = P1.y; }
-    var lx = [], ly = [];
-    for (i = 0; i <= n; i++) {
-      var i0 = Math.max(0, i - 1), i1 = Math.min(n, i + 1);
-      var tx = RX[i1] - RX[i0], ty = RY[i1] - RY[i0], tl = Math.sqrt(tx * tx + ty * ty) || 1;
-      var u = upto * i / n, e = Math.min(u, 1 - u), k = Math.max(0, 1 - e / 0.22);
-      var hw = (wMid + (wEnd - wMid) * k * k) / 2;
-      var nx = -ty / tl * hw, ny = tx / tl * hw;
-      if (i === 0) g.moveTo(RX[i] + nx, RY[i] + ny); else g.lineTo(RX[i] + nx, RY[i] + ny);
-      lx.push(RX[i] - nx); ly.push(RY[i] - ny);
-    }
-    for (i = n; i >= 0; i--) g.lineTo(lx[i], ly[i]);
-    g.closePath();
-  }
-  function link(fb, list) { (list || fibres).push(fb); fb.a.fibres.push(fb); fb.b.fibres.push(fb); }
-
-  // scatter points: first a loose grid over the whole area, so every corner has its share; then the rest
-  // gather round centres, one in each sixth of the area, so the net is denser in places but empty nowhere
-  function scatter(n, w, h, make) {
-    var out = [], hubs = [], i, x, y;
-    var base = Math.round(n * 0.55), size = Math.sqrt(w * h / base);
-    var cols = Math.max(2, Math.round(w / size)), rows = Math.max(2, Math.round(h / size)), cw = w / cols, ch = h / rows;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) out.push(make((c + 0.5 + rand(-0.48, 0.48)) * cw, (r + 0.5 + rand(-0.48, 0.48)) * ch));
-    }
-    var hc = w >= h ? 3 : 2, hr = w >= h ? 2 : 3;
-    for (r = 0; r < hr; r++) {
-      for (c = 0; c < hc; c++) hubs.push({ x: (c + rand(0.2, 0.8)) * w / hc, y: (r + rand(0.2, 0.8)) * h / hr, r: rand(0.1, 0.2) * Math.max(w, h) });
-    }
-    var gap = Math.sqrt(w * h / n) * 0.3, tries = n * 30;
-    while (out.length < n && tries-- > 0) {
-      var hb = hubs[Math.floor(Math.random() * hubs.length)], ang = rand(0, 6.2832), rr = hb.r * (Math.random() + Math.random()) / 2;
-      x = hb.x + Math.cos(ang) * rr * 1.2; y = hb.y + Math.sin(ang) * rr * 0.85;
-      if (x < 0 || y < 0 || x > w || y > h) continue;
-      var clear = true;
-      for (i = 0; i < out.length && clear; i++) {
-        var dx = out[i].hx - x, dy = out[i].hy - y;
-        if (dx * dx + dy * dy < gap * gap) clear = false;
-      }
-      if (clear) out.push(make(x, y));
-    }
-    return out;
-  }
-  // join every point to its nearest few, the way a mesh is: short lines inside a cluster, long ones between
-  function connect(nodes, scale, list) {
-    for (var i = 0; i < nodes.length; i++) {
-      var near = [];
-      for (var j = 0; j < nodes.length; j++) {
-        if (j === i) continue;
-        var dx = nodes[j].hx - nodes[i].hx, dy = nodes[j].hy - nodes[i].hy;
-        near.push({ n: nodes[j], d: Math.sqrt(dx * dx + dy * dy) });
-      }
-      near.sort(function (p, q) { return p.d - q.d; });
-      var take = 3 + Math.floor(Math.random() * 3);
-      for (var k = 0; k < take && k < near.length; k++) {
-        if (near[k].d > scale * (k === 0 ? 2.6 : 1.7)) break;
-        if (!joined(nodes[i], near[k].n)) link(makeFibre(nodes[i], near[k].n, false, scale), list);
-      }
-    }
-  }
-
-  // a layer further away, drawn once: smaller points and fainter lines the further back it sits.
-  // Points and lines go on separate sheets, so the lines can come in as the net makes its connections.
-  function buildLayer(cv, cvLines, n, rMin, rMax, lineA, lineW, dotA) {
-    var g = cv.getContext('2d'), gl = cvLines.getContext('2d'), links = [], i;
-    cv.width = cvLines.width = W + FAR_PAD * 2; cv.height = cvLines.height = H + FAR_PAD * 2;
-    var pts = scatter(n, cv.width, cv.height, function (x, y) { return { x: x, y: y, hx: x, hy: y, r: rand(rMin, rMax), fibres: [] }; });
-    connect(pts, Math.sqrt(cv.width * cv.height / n), links);
-    gl.lineWidth = lineW;
-    gl.strokeStyle = 'rgba(' + INK + ',' + lineA + ')';
-    gl.beginPath();
-    for (i = 0; i < links.length; i++) { gl.moveTo(links[i].a.x, links[i].a.y); gl.lineTo(links[i].b.x, links[i].b.y); }
-    gl.stroke();
-    g.fillStyle = 'rgba(' + INK + ',' + dotA + ')';
-    g.beginPath();
-    for (i = 0; i < pts.length; i++) { g.moveTo(pts[i].x + pts[i].r, pts[i].y); g.arc(pts[i].x, pts[i].y, pts[i].r, 0, Math.PI * 2); }
-    g.fill();
-  }
-
-  // put a distant layer together: its points in full, its lines as strong as the net is connected so far.
-  // Done only when that has changed, so a frame still draws just two sheets.
-  function compose() {
-    var k = total ? 1 - (waiting.length + sprouts.length) / total : 1, pairs = [[far, farDots, farLines], [deep, deepDots, deepLines]];
-    composedAt = k;
-    for (var i = 0; i < pairs.length; i++) {
-      var cv = pairs[i][0], g = cv.getContext('2d');
-      cv.width = pairs[i][1].width; cv.height = pairs[i][1].height;
-      g.drawImage(pairs[i][1], 0, 0);
-      g.globalAlpha = 0.25 + 0.75 * k;
-      g.drawImage(pairs[i][2], 0, 0);
-    }
-  }
-
-  function unlink(fb) {
-    fibres.splice(fibres.indexOf(fb), 1);
-    fb.a.fibres.splice(fb.a.fibres.indexOf(fb), 1);
-    fb.b.fibres.splice(fb.b.fibres.indexOf(fb), 1);
-    for (var s = signals.length - 1; s >= 0; s--) if (signals[s].fb === fb) signals.splice(s, 1);
-  }
-  function joined(a, b) {
-    for (var i = 0; i < a.fibres.length; i++) if (a.fibres[i].a === b || a.fibres[i].b === b) return true;
-    for (i = 0; i < growths.length; i++) {
-      var g = growths[i].fb;
-      if ((g.a === a && g.b === b) || (g.a === b && g.b === a)) return true;
-    }
-    for (i = 0; i < sprouts.length; i++) {
-      g = sprouts[i].fb;
-      if ((g.a === a && g.b === b) || (g.a === b && g.b === a)) return true;
-    }
-    return false;
-  }
-
-  function build() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // how far the net had grown before this rebuild (a resize must not start it over)
-    var grownSoFar = reduce.matches ? 1 : total ? 1 - (waiting.length + sprouts.length) / total : 0;
-    cells = []; fibres = []; signals = []; growths = []; waiting = []; sprouts = [];
-
-    // many small points, a few larger ones: all of them are there from the start
-    var want = Math.max(38, Math.min(190, Math.round(W * H / 7500)));
-    SIZE = Math.sqrt(W * H / want);
-    cells = scatter(want, W, H, function (x, y) {
-      return { hx: x, hy: y, x: x, y: y, vx: 0, vy: 0, r: Math.random() < 0.14 ? rand(3, 4.2) : rand(1.5, 2.6), hot: 0, rest: 0, fibres: [],
-        ph: rand(0, 6.28), f1: rand(0.25, 0.6), f2: rand(0.25, 0.6) };
-    });
-    var links = [], i;
-    // depth: a net in the middle distance, and a deeper one of many tiny points behind it
-    buildLayer(farDots, farLines, Math.round(want * 0.9), 0.8, 1.5, 0.15, 0.6, 0.36);
-    buildLayer(deepDots, deepLines, Math.round(want * 1.7), 0.4, 0.9, 0.07, 0.5, 0.24);
-    connect(cells, SIZE, links);
-    total = links.length;
-
-    // the page opens with few lines; the others wait their turn, in no particular order
-    var keep = Math.max(0.25, grownSoFar);
-    for (i = 0; i < links.length; i++) {
-      var fb = links[i];
-      if (Math.random() < keep) { fibres.push(fb); continue; }
-      fb.a.fibres.splice(fb.a.fibres.indexOf(fb), 1);
-      fb.b.fibres.splice(fb.b.fibres.indexOf(fb), 1);
-      waiting.push(fb);
-    }
-    for (i = waiting.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), sw = waiting[i]; waiting[i] = waiting[j]; waiting[j] = sw; }
-    birthGap = waiting.length ? 50 / waiting.length : 1;
-    nextBirth = 1.5;
-    compose();
-    for (var s = 0; s < 3; s++) fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
-  }
-
-  // a new connection: one point lights up and starts a line towards its neighbour
-  function birth() {
-    var fb = waiting.pop(), from = Math.random() < 0.5 ? fb.a : fb.b;
-    from.hot = Math.max(from.hot, 0.35);
-    sprouts.push({ fb: fb, from: from, t: 0 });
-  }
-
-  // a neuron fires: it lights, rests for a moment, and passes the signal on, weaker, down some of its other fibres
-  function fire(cell, energy, via) {
-    if (cell.rest > 0) return;
-    cell.hot = 1; cell.rest = 1.1;
-    for (var i = 0; i < cell.fibres.length; i++) {
-      var fb = cell.fibres[i];
-      if (fb === via || fb.dying || signals.length >= MAX_SIGNALS) continue;
-      if (Math.random() < Math.min(0.5, energy * 0.22)) {
-        var dx = fb.b.hx - fb.a.hx, dy = fb.b.hy - fb.a.hy;
-        signals.push({ fb: fb, from: cell, t: 0, v: rand(95, 150) / (Math.sqrt(dx * dx + dy * dy) || 1), energy: energy * 0.7 });
-      }
-    }
-  }
-
-  // learning: a neuron sends out a growth cone towards a neighbour it is not joined to yet
-  function grow(from, to) {
-    if (!from || !to || from === to || growths.length >= MAX_GROWTHS || joined(from, to)) return false;
-    var dx = to.hx - from.hx, dy = to.hy - from.hy;
-    var nf = makeFibre(from, to, true, SIZE);
-    nf.flash = 8;
-    growths.push({ fb: nf, t: 0, v: rand(35, 50) / (Math.sqrt(dx * dx + dy * dy) || 1) });
-    from.hot = Math.max(from.hot, 0.6);
-    return true;
-  }
-  function candidates(from, nearX, nearY) {
-    var list = [];
-    for (var i = 0; i < cells.length; i++) {
-      var c = cells[i];
-      if (c === from) continue;
-      var dx = c.hx - from.hx, dy = c.hy - from.hy, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > SIZE * 1.9 || joined(from, c)) continue;
-      var px = c.x - nearX, py = c.y - nearY;
-      list.push({ c: c, score: nearX === undefined ? Math.random() : px * px + py * py });
-    }
-    list.sort(function (p, q) { return p.score - q.score; });
-    return list.length ? list[0].c : null;
-  }
-  function nearestCell(x, y) {
-    var best = null, bd = Infinity;
-    for (var i = 0; i < cells.length; i++) {
-      var dx = cells[i].x - x, dy = cells[i].y - y, d = dx * dx + dy * dy;
-      if (d < bd) { bd = d; best = cells[i]; }
-    }
-    return best;
-  }
-  function growNear(x, y) {
-    var from = nearestCell(x, y);
-    if (from) grow(from, candidates(from, x, y));
-  }
-
-  function step(dt) {
-    clock += dt;
-    pointer.grab += ((pointer.down ? 1 : 0) - pointer.grab) * Math.min(1, dt * 8);
-    var live = pointer.x > -999, i;
-    for (i = 0; i < cells.length; i++) {
-      var c = cells[i];
-      // a slow drift around the resting place, plus the pointer's pull, followed on a spring
-      var tx = c.hx + Math.sin(clock * c.f1 + c.ph) * 3, ty = c.hy + Math.cos(clock * c.f2 + c.ph) * 3;
-      if (live) { pull(c.hx, c.hy); tx += pullOut.x; ty += pullOut.y; }
-      c.vx += ((tx - c.x) * SPRING - c.vx * DAMP) * dt;
-      c.vy += ((ty - c.y) * SPRING - c.vy * DAMP) * dt;
-      c.x += c.vx * dt; c.y += c.vy * dt;
-      c.hot = Math.max(0, c.hot - dt * 1.3);
-      c.rest = Math.max(0, c.rest - dt);
-      if (live && c.rest <= 0) {                 // passing close to a neuron fires it
-        var dx = c.x - pointer.x, dy = c.y - pointer.y;
-        if (dx * dx + dy * dy < 46 * 46) fire(c, 1, null);
-      }
-    }
-    for (var s = signals.length - 1; s >= 0; s--) {
-      var sg = signals[s];
-      sg.t += sg.v * dt;
-      if (sg.t >= 1) {
-        signals.splice(s, 1);
-        fire(sg.from === sg.fb.a ? sg.fb.b : sg.fb.a, sg.energy, sg.fb);
-      }
-    }
-
-    // growth cones creep on; one that arrives becomes a fibre and both ends flash
-    for (var g = growths.length - 1; g >= 0; g--) {
-      var gr = growths[g];
-      gr.t += gr.v * dt;
-      if (gr.t < 1) continue;
-      growths.splice(g, 1);
-      gr.fb.born = clock;
-      link(gr.fb);
-      gr.fb.b.rest = 0;
-      gr.fb.a.hot = 1;
-      fire(gr.fb.b, 1.1, null);
-    }
-    // the net keeps only so many new links: the oldest fade away
-    var grown = 0, oldest = null;
-    for (i = fibres.length - 1; i >= 0; i--) {
-      var fb = fibres[i];
-      if (fb.dying) {
-        fb.dying += dt * 0.5;
-        if (fb.dying >= 1) unlink(fb);
-        continue;
-      }
-      if (!fb.grown) continue;
-      grown++;
-      if (!oldest || fb.born < oldest.born) oldest = fb;
-    }
-    if (grown > MAX_GROWN && oldest) oldest.dying = 0.001;
-
-    nextBirth -= dt;
-    if (nextBirth <= 0 && waiting.length) { nextBirth = birthGap * rand(0.5, 1.5); birth(); }
-    for (i = sprouts.length - 1; i >= 0; i--) {
-      var sp = sprouts[i];
-      sp.t += dt / 0.9;
-      if (sp.t < 1) continue;
-      sprouts.splice(i, 1);
-      sp.fb.born = clock; sp.fb.flash = 1.5;
-      link(sp.fb);
-    }
-    if (total && 1 - (waiting.length + sprouts.length) / total - composedAt > 0.05 || (!waiting.length && !sprouts.length && composedAt < 1)) compose();
-
-    nextSpark -= dt;
-    if (nextSpark <= 0 && cells.length) {         // the net is never quite silent
-      nextSpark = rand(3.5, 7);
-      fire(cells[Math.floor(Math.random() * cells.length)], 1, null);
-    }
-    nextGrowth -= dt;
-    if (nextGrowth <= 0 && cells.length) {        // and it keeps learning on its own
-      nextGrowth = rand(9, 15);
-      var from = cells[Math.floor(Math.random() * cells.length)];
-      grow(from, candidates(from));
-    }
-    if (live && pointer.travel > 900) {           // moving through the net teaches it
-      pointer.travel = 0;
-      growNear(pointer.x, pointer.y);
-    }
-  }
-
-  function draw(dt) {
-    ctx.clearRect(0, 0, W, H);
-    if (dt > 0) step(dt);
-    var live = dt > 0 && pointer.x > -999;
-    var i, c, fb;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-
-    // the layers behind drift slowly, and a little against the pointer; the deeper one moves less
-    var ox = Math.sin(clock * 0.07) * 16, oy = Math.cos(clock * 0.05) * 12;
-    if (live) { ox -= (pointer.x - W / 2) * 0.02; oy -= (pointer.y - H / 2) * 0.02; }
-    ctx.drawImage(deep, -FAR_PAD + ox * 0.4, -FAR_PAD + oy * 0.4);
-    ctx.drawImage(far, -FAR_PAD + ox, -FAR_PAD + oy);
-
-    // lines: settled ones in three strokes, the shorter the brighter; new or fading ones on their own
-    ctx.lineWidth = 0.8;
-    for (var bk = 0; bk < 3; bk++) {
-      ctx.strokeStyle = 'rgba(' + INK + ',' + LINE_A[bk] + ')';
-      ctx.beginPath();
-      for (i = 0; i < fibres.length; i++) {
-        fb = fibres[i];
-        if (fb.dim !== bk || fb.dying || (fb.flash && clock - fb.born < fb.flash)) continue;
-        ctx.moveTo(fb.a.x, fb.a.y); ctx.lineTo(fb.b.x, fb.b.y);
-      }
-      ctx.stroke();
-    }
-    for (i = 0; i < fibres.length; i++) {
-      fb = fibres[i];
-      var fresh = fb.flash && !fb.dying ? Math.max(0, 1 - (clock - fb.born) / fb.flash) : 0;
-      if (!fb.dying && !fresh) continue;
-      ctx.strokeStyle = fb.dying ? 'rgba(' + INK + ',' + LINE_A[fb.dim] * (1 - fb.dying) + ')' : 'rgba(' + BRASS + ',' + (LINE_A[fb.dim] + fresh * 0.5) + ')';
-      ctx.lineWidth = 0.8 + fresh * 0.7;
-      ctx.beginPath(); ctx.moveTo(fb.a.x, fb.a.y); ctx.lineTo(fb.b.x, fb.b.y); ctx.stroke();
-    }
-
-    // connections being made
-    ctx.lineWidth = 1.1;
-    ctx.strokeStyle = 'rgba(' + BRASS + ',0.45)';
-    ctx.beginPath();
-    for (i = 0; i < sprouts.length; i++) {
-      var sp = sprouts[i], to = sp.fb.a === sp.from ? sp.fb.b : sp.fb.a;
-      ctx.moveTo(sp.from.x, sp.from.y);
-      ctx.lineTo(sp.from.x + (to.x - sp.from.x) * sp.t, sp.from.y + (to.y - sp.from.y) * sp.t);
-    }
-    ctx.stroke();
-
-    // growth cones: the new projection so far, and a feeling tip at its end
-    for (i = 0; i < growths.length; i++) {
-      var gr = growths[i];
-      ctx.fillStyle = 'rgba(' + BRASS + ',0.75)';
-      ctx.beginPath(); ribbon(ctx, gr.fb, gr.t, 1.8, 1); ctx.fill();
-      along(gr.fb, gr.t, P2);
-      along(gr.fb, Math.max(0, gr.t - 0.03), P1);
-      var dir = Math.atan2(P2.y - P1.y, P2.x - P1.x);
-      ctx.lineWidth = 0.8;
-      ctx.strokeStyle = 'rgba(' + BRASS + ',0.8)';
-      ctx.beginPath();
-      for (var f = -1; f <= 1; f++) {
-        var fa = dir + f * 0.75 + Math.sin(clock * 7 + f * 2 + i) * 0.3, fl = 5 + 2 * Math.sin(clock * 5 + f + i);
-        ctx.moveTo(P2.x, P2.y);
-        ctx.quadraticCurveTo(P2.x + Math.cos(fa - 0.3) * fl * 0.6, P2.y + Math.sin(fa - 0.3) * fl * 0.6, P2.x + Math.cos(fa) * fl, P2.y + Math.sin(fa) * fl);
-      }
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(' + BRASS + ',0.18)';
-      ctx.beginPath(); ctx.arc(P2.x, P2.y, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(' + BRASS + ',0.95)';
-      ctx.beginPath(); ctx.arc(P2.x, P2.y, 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // lines from the pointer to the neurons in reach
-    var linked = false;
-    ctx.lineWidth = 1;
-    if (live) {
-      var reach = 140 + 80 * pointer.grab;
-      for (i = 0; i < cells.length; i++) {
-        c = cells[i];
-        var cd = Math.sqrt((c.x - pointer.x) * (c.x - pointer.x) + (c.y - pointer.y) * (c.y - pointer.y));
-        if (cd >= reach) continue;
-        linked = true;
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + ((0.12 + 0.3 * pointer.grab) * (1 - cd / reach) + 0.04) + ')';
-        ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(c.x, c.y); ctx.stroke();
-      }
-    }
-
-    // signals: a bright head with a fading tail, running along the fibre
-    ctx.lineWidth = 1.4;
-    for (i = 0; i < signals.length; i++) {
-      var sg = signals[i], back = sg.from === sg.fb.b, TAIL = 0.22, STEPS = 7;
-      var u0 = Math.max(0, sg.t - TAIL);
-      along(sg.fb, back ? 1 - u0 : u0, P1);
-      for (var s = 1; s <= STEPS; s++) {
-        var u = u0 + (sg.t - u0) * s / STEPS;
-        along(sg.fb, back ? 1 - u : u, P2);
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (0.75 * s / STEPS) + ')';
-        ctx.beginPath(); ctx.moveTo(P1.x, P1.y); ctx.lineTo(P2.x, P2.y); ctx.stroke();
-        P1.x = P2.x; P1.y = P2.y;
-      }
-      ctx.fillStyle = 'rgba(' + BRASS + ',0.95)';
-      ctx.beginPath(); ctx.arc(P2.x, P2.y, 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.lineWidth = 1;
-
-    // cell bodies: the brightest part of a neuron; one that has just fired turns brass, with a soft halo and a ring
-    for (i = 0; i < cells.length; i++) {
-      c = cells[i];
-      var dx = c.x - pointer.x, dy = c.y - pointer.y;
-      var near = live ? Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 190) : 0;
-      if (c.hot > 0.02) {
-        ctx.fillStyle = 'rgba(' + BRASS + ',' + (0.12 * c.hot) + ')';
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 10 * c.hot, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + (c.hot * 0.45) + ')';
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r + (1 - c.hot) * 16, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.fillStyle = PAPER;
-      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = c.hot > 0.02
-        ? 'rgba(' + BRASS + ',' + Math.min(1, 0.5 + c.hot) + ')'
-        : 'rgba(' + INK + ',' + (0.95 + near * 0.05) + ')';
-      ctx.fill();
-      if (near > 0.05) {
-        ctx.strokeStyle = 'rgba(' + BRASS + ',' + Math.min(1, 0.3 + near * 0.5) + ')';
-        ctx.stroke();
-      }
-    }
-
-    if (linked) {                                  // the pointer becomes a neuron of its own
-      ctx.strokeStyle = 'rgba(' + BRASS + ',0.8)';
-      ctx.fillStyle = PAPER;
-      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 3 + 2 * pointer.grab, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    }
-  }
-
-  function frame(now) {
-    var dt = Math.min(0.05, (now - last) / 1000 || 0);
-    last = now;
-    draw(dt);
-    raf = requestAnimationFrame(frame);
-  }
-  function start() {
-    cancelAnimationFrame(raf);
-    if (reduce.matches || document.hidden) { draw(0); return; }
-    last = performance.now();
-    raf = requestAnimationFrame(frame);
-  }
-  function away() { pointer.x = -9999; pointer.y = -9999; pointer.down = false; pointer.travel = 0; }
-  // pressing fires every neuron in reach at once, and sets new growth going there
-  function burst() {
-    for (var i = 0; i < cells.length; i++) {
-      var dx = cells[i].x - pointer.x, dy = cells[i].y - pointer.y;
-      if (dx * dx + dy * dy < 150 * 150) { cells[i].rest = 0; fire(cells[i], 1.2, null); }
-    }
-    growNear(pointer.x, pointer.y);
-  }
-  var resizeTimer = 0;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { build(); start(); }, 160);
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (pointer.x > -999) pointer.travel += Math.abs(e.clientX - pointer.x) + Math.abs(e.clientY - pointer.y);
-    pointer.x = e.clientX; pointer.y = e.clientY;
-  }, { passive: true });
-  window.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0) return;
-    pointer.down = true; pointer.x = e.clientX; pointer.y = e.clientY;
-    if (!reduce.matches) burst();
-  }, { passive: true });
-  window.addEventListener('pointerup', function (e) {
-    pointer.down = false;
-    if (e.pointerType !== 'mouse') away();         // a finger that lifts leaves nothing behind
-  }, { passive: true });
-  window.addEventListener('pointercancel', away, { passive: true });
-  window.addEventListener('blur', away);
-  document.documentElement.addEventListener('mouseleave', away);
-  document.addEventListener('visibilitychange', start);
-  if (reduce.addEventListener) reduce.addEventListener('change', start);
-  build(); start();
-
-  /* ------------------------------------------------------------------
-     2. Moving between pages. A clicked card grows into the page it
+     1. Moving between pages. A clicked card grows into the page it
         opens; going back, the page shrinks into its card again.
      ------------------------------------------------------------------ */
   var morph = null, leaveTimer = 0, prevUrl = cleanUrl(location.href), firstArrival = true;
+
+  // On a project the words move inside the paper of the scroll, everywhere else the page itself moves.
+  function paper() { return document.querySelector('.scroll__paper'); }
+  function readAt() { var p = paper(); return p ? p.scrollTop : window.scrollY; }
+  function moveTo(y) { var p = paper(); if (p) { p.scrollTop = y; window.scrollTo(0, 0); } else window.scrollTo(0, y); }
+  // a wheel turned beside the paper moves it too
+  window.addEventListener('wheel', function (e) {
+    var p = paper();
+    if (!p || e.ctrlKey || e.defaultPrevented || p.contains(e.target) || !(e.target.closest && e.target.closest('.md-main'))) return;
+    p.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+  }, { passive: true });
 
   function cleanUrl(href) {
     var u = new URL(href, location.href);
@@ -584,6 +60,10 @@
     if (/\.[a-z0-9]+$/i.test(a.pathname) && !/\.html$/i.test(a.pathname)) return; // a file
     if (!document.querySelector('.md-content')) return;
 
+    leftAt[cleanUrl(location.href)] = readAt();
+    if (a.closest('.sheet3d') && !(window.__river && window.__river.behind(a.pathname.split('/').filter(Boolean).pop(), true))) showPlace(a);
+    // the cross on a project goes back to the very spot on the river it was opened from
+    popped = a.classList.contains('scroll__x') && leftAt[cleanUrl(a.href)] !== undefined; aimed = a.hash; going = cleanUrl(a.href);
     closeSheet(true);
     if (a.classList.contains('card') && !reduce.matches) {
       dropMorph();
@@ -595,17 +75,64 @@
       f.opacity = 0.9; t.opacity = 1;
       morph.animate([f, t], { duration: 420, easing: EASE, fill: 'forwards' });
     }
+    // From tab to tab of one project only the sheet changes, and the tab that was picked is lit at once.
+    var flip = !!a.closest('.file__tabs, .file__next');
+    root.classList.toggle('is-flipping', flip);
+    var row = document.querySelector('.file__row');
+    rowAt = flip && row ? row.scrollLeft : null;
+    if (flip) document.querySelectorAll('.file__tabs a').forEach(function (t) {
+      if (t.href === a.href) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
     root.classList.add('is-leaving');
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(function () { settle(); dropMorph(); }, 2400);
   }, true);
 
+  // While a page is fetched the theme can note the place of the old page for the new one, so a project opened
+  // half-way down and Back lost its card on the long first page. The place left behind is kept here instead.
+  // The section to land on is read from the link that was clicked: the theme also writes its own into the address.
+  var leftAt = {}, popped = false, aimed = '', going = '';
+  function landRight(here) {
+    var y = popped ? leftAt[here] : 0;
+    var target = !popped && aimed.length > 1 ? document.getElementById(decodeURIComponent(aimed.slice(1))) : null;
+    popped = false; aimed = going = '';
+    if (y === undefined) return;
+    function land() {
+      if (cleanUrl(location.href) !== here) return;
+      if (target && target.isConnected) target.scrollIntoView(); else moveTo(y);
+    }
+    land();
+    setTimeout(land, 60);
+  }
   window.addEventListener('popstate', function () {
+    popped = going !== cleanUrl(location.href);                    // the theme's own jump to a section also lands here
     closeSheet(true);
     root.classList.add('is-leaving');
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(settle, 1200);
   });
+
+  // The tabs of a project stay in one row. The open one is brought to the middle, sliding on from where the row
+  // stood on the tab before, and the row fades on a side that has more.
+  var rowAt = null;
+  function setUpFileRow() {
+    var row = document.querySelector('.file__row'), open = row && row.querySelector('[aria-current]');
+    if (!open) { rowAt = null; return; }
+    function edges() {
+      row.classList.toggle('has-left', row.scrollLeft > 2);
+      row.classList.toggle('has-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+    }
+    function middle(smooth) {
+      var a = open.getBoundingClientRect(), b = row.getBoundingClientRect();
+      row.scrollTo({ left: row.scrollLeft + a.left - b.left - (b.width - a.width) / 2, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    row.addEventListener('scroll', edges, { passive: true });
+    new ResizeObserver(edges).observe(row);
+    if (rowAt !== null) row.scrollLeft = rowAt;
+    middle(rowAt !== null && !reduce.matches);
+    rowAt = null;
+    edges();
+  }
 
   // The name in the header goes to the first page (the theme only links the logo, which is hidden).
   function linkName() {
@@ -736,68 +263,6 @@
     });
   }
 
-  // ---------- Projects page: a search box, and cards or a short table ----------
-  function fold(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
-  function setUpFinder() {
-    var strips = document.querySelectorAll('.md-content .strip');
-    if (!strips.length || document.querySelector('.finder')) return;
-    var items = [];
-    strips.forEach(function (strip) {
-      var group = (strip.querySelector('.strip__head h2') || {}).textContent || '';
-      strip.querySelectorAll('a.card').forEach(function (card) {
-        var t = card.querySelector('.card__title'), x = card.querySelector('.card__text');
-        items.push({ card: card, strip: strip, href: card.getAttribute('href'), title: t ? t.textContent : '', text: x ? x.textContent : '', group: group });
-      });
-    });
-    var bar = document.createElement('div');
-    bar.className = 'finder';
-    bar.innerHTML = '<input type="search" class="finder__q" placeholder="Search project(s)" aria-label="Search project(s)">' +
-      '<div class="finder__view" role="group" aria-label="View"><button type="button" data-view="cards">Cards</button><button type="button" data-view="table">Table</button></div>' +
-      '<span class="finder__none" hidden>No project matches.</span>';
-    strips[0].parentNode.insertBefore(bar, strips[0]);
-    var table = document.createElement('table'), body = document.createElement('tbody');
-    table.innerHTML = '<thead><tr><th>Project</th><th>What it is about</th><th>Group</th></tr></thead>';
-    table.setAttribute('data-stack', '');
-    items.forEach(function (it) {
-      var tr = document.createElement('tr'), a = document.createElement('a');
-      a.href = it.href; a.textContent = it.title;
-      var c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td');
-      c1.appendChild(a); c2.textContent = it.text; c3.textContent = it.group;
-      c1.setAttribute('data-label', 'Project'); c2.setAttribute('data-label', 'What it is about'); c3.setAttribute('data-label', 'Group');
-      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); body.appendChild(tr); it.row = tr;
-      it.key = fold(it.title + ' ' + it.text + ' ' + it.group);
-    });
-    table.appendChild(body);
-    var wrap = document.createElement('div');
-    wrap.className = 'finder__table';
-    wrap.appendChild(table);
-    strips[strips.length - 1].parentNode.insertBefore(wrap, strips[strips.length - 1].nextSibling);
-    var q = bar.querySelector('.finder__q'), none = bar.querySelector('.finder__none'), view;
-    function show(v) {
-      view = v === 'table' ? 'table' : 'cards';
-      try { localStorage.setItem('projectsView', view); } catch (e) {}
-      bar.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view)); });
-      wrap.hidden = view !== 'table';
-      filter();
-    }
-    function filter() {
-      var words = fold(q.value).split(/\s+/).filter(Boolean), hits = 0, seen = new Set();
-      items.forEach(function (it) {
-        var ok = words.every(function (w) { return it.key.indexOf(w) >= 0; });
-        it.card.style.display = ok ? '' : 'none';
-        it.row.style.display = ok ? '' : 'none';
-        if (ok) { hits++; seen.add(it.strip); }
-      });
-      strips.forEach(function (s) { s.hidden = view === 'table' || !seen.has(s); });
-      none.hidden = hits > 0;
-    }
-    q.addEventListener('input', filter);
-    bar.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-view')); }); });
-    var saved = 'cards';
-    try { saved = localStorage.getItem('projectsView') || 'cards'; } catch (e) {}
-    show(saved);
-  }
-
   // A table with filter buttons above it: <div class="tfilter" data-cols="Area,Priority"> before a table.
   // One row of buttons per named column; a row shows when it matches every pick.
   function setUpTableFilters() {
@@ -858,11 +323,76 @@
       try { localStorage.setItem('seenPages', JSON.stringify(seen)); } catch (e) {}
     }
     document.querySelectorAll('.others a, .links-row .btn:not(.btn--solid):not([download])').forEach(function (a) {
+      if (clean(a.pathname) === here && a.hash) return;            // a jump inside this page
       a.classList.toggle('is-seen', a.origin === location.origin && seen.indexOf(clean(a.pathname)) >= 0);
     });
   }
 
+  // A project hangs as a scroll in front of its place on the river. The picture of the place lives on the body, so it
+  // stays while the tabs change; the scroll drops only when the project is opened, not from tab to tab or on Back.
+  var place = null, self = (document.currentScript || {}).src || '';
+  // the picture gives way to the living river, once the page itself is ready and the browser can draw it
+  function liveRiver() {
+    if (window.__river || root.dataset.river || !self || reduce.matches || (navigator.connection && navigator.connection.saveData)) return;
+    if (!window.WebGL2RenderingContext) return;
+    root.dataset.river = 'behind';
+    setTimeout(function () { var s = document.createElement('script'); s.src = self.replace(/portfolio\.js/, 'river3d.js'); document.head.appendChild(s); }, 1600);
+  }
+  // from the river the place is put up while the page is still on its way, so no empty paper shows in between
+  function showPlace(a) {
+    var name = a.pathname.split('/').filter(Boolean).pop();
+    var pic = document.createElement('picture'), wide = document.createElement('source'), img = new Image();
+    var src = new URL('images/river/places/' + name, location.origin + location.pathname).href;
+    pic.className = 'place is-new';
+    wide.media = '(min-width: 60em)';
+    wide.srcset = src + '-wide.webp';
+    img.alt = '';
+    img.onerror = function () { pic.remove(); if (place && place.el === pic) place = null; };
+    img.src = src + '.webp';
+    pic.append(wide, img);
+    if (place) place.el.remove();
+    document.body.appendChild(pic);
+    place = { key: img.src, el: pic };
+  }
+  function hangScroll() {
+    var next = document.querySelector('.file > .place');
+    var key = next && next.querySelector('img').src;
+    root.classList.toggle('is-still', popped || root.classList.contains('is-flipping') || aimed.length > 1 || (firstArrival && location.hash.length > 1));
+    var p = paper();
+    var back = p && p.querySelector('.file__river');
+    if (back) {
+      var x = document.createElement('a');
+      x.className = 'scroll__x';
+      x.href = back.href;
+      x.textContent = '\u00d7';
+      x.setAttribute('aria-label', 'Close and go back to the river');
+      p.parentNode.appendChild(x);
+    }
+    if (p) {                                                       // the keys that scroll work at once
+      var name = p.querySelector('.file__name, h1');
+      p.tabIndex = 0;
+      p.setAttribute('role', 'region');
+      p.setAttribute('aria-label', name ? name.textContent.trim() : 'Project');
+      if (!location.hash) {
+        p.classList.add('is-quiet');                               // no ring until the reader comes back to it by keyboard
+        p.focus({ preventScroll: true });
+        p.addEventListener('blur', function () { p.classList.remove('is-quiet'); }, { once: true });
+      }
+    }
+    if (next) liveRiver();
+    if (place && place.key === key) { next.remove(); return; }
+    var old = place;
+    place = null;
+    if (next) {
+      next.classList.add('is-new');
+      document.body.appendChild(next);
+      place = { key: key, el: next };
+    }
+    if (old) setTimeout(function () { old.el.remove(); }, next ? 500 : 0);
+  }
+
   function arrive() {
+    hangScroll();
     seenPages();
     settle();
     linkName();
@@ -870,14 +400,19 @@
     labelTables();
     closeZoom();
     wrapFolds();
-    setUpStrips();
-    setUpFinder();
+    setUpSections();
+    setUpFileRow();
     setUpTableFilters();
     setUpMoves();
     openFoldForHash();
+    // The theme can carry the section of the page just left (#projects) over to the address of the new one.
+    setTimeout(function () {
+      if (location.hash.length > 1 && !document.getElementById(decodeURIComponent(location.hash.slice(1)))) history.replaceState(history.state, '', location.pathname + location.search);
+    }, 700);
     var here = cleanUrl(location.href), came = prevUrl;
     prevUrl = here;
     if (firstArrival) { firstArrival = false; return; }
+    if (came !== here) landRight(here);
     if (reduce.matches) { dropMorph(); return; }
 
     if (morph) {                              // arrived through a card: let the page show through
@@ -907,7 +442,7 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Sheets: a card with more to say opens from where it sits and
+     2. Sheets: a card with more to say opens from where it sits and
         goes back there when closed.
      ------------------------------------------------------------------ */
   var sheet = null, veil = null, opener = null, sheetId = 0;
@@ -999,7 +534,7 @@
   });
 
   /* ------------------------------------------------------------------
-     4. Folds: <details class="fold"> opens and closes with its height.
+     3. Folds: <details class="fold"> opens and closes with its height.
      ------------------------------------------------------------------ */
   function wrapFolds() {
     var folds = document.querySelectorAll('details.fold');
@@ -1039,38 +574,78 @@
     window.addEventListener(t, stopGlide, { passive: true });      // the reader takes over
   });
   document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('.md-content a[href*="#"]') : null;
+    var a = e.target.closest ? e.target.closest('.md-content a[href*="#"], .md-tabs a, .md-nav--primary a, .md-header__home') : null;
     if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduce.matches) return;
-    if (a.pathname !== location.pathname || a.host !== location.host || a.hash.length < 2) return;
+    if (cleanUrl(a.href) !== cleanUrl(location.href)) return;
+    var top = a.hash.length < 2 && !!document.getElementById('about');   // About me and the name: the top of the long page
+    if (a.hash.length < 2 && !top) return;
     var target;
-    try { target = document.getElementById(decodeURIComponent(a.hash.slice(1))); } catch (err) { return; }
+    try { target = document.getElementById(top ? 'about' : decodeURIComponent(a.hash.slice(1))); } catch (err) { return; }
     if (!target || target.matches('input')) return;                // tab labels keep their own behaviour
     e.preventDefault();
     e.stopPropagation();
     stopGlide();
+    var drawer = document.getElementById('__drawer');
+    if (drawer) drawer.checked = false;                            // phone: the menu closes, so the page shows
     var fold = target.closest('details.fold');
     if (fold) fold.open = true;
-    var from = window.scrollY, start = 0;
+    var from = readAt(), start = 0, box = paper();
     function goal() {
+      if (top) return 0;
+      var place = window.__placeTop ? window.__placeTop(target) : null; if (place !== null) return place;      // on the river: the middle of its place
       var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      var max = root.scrollHeight - window.innerHeight;
-      return Math.max(0, Math.min(max, target.getBoundingClientRect().top + window.scrollY - margin));
+      var max = box ? box.scrollHeight - box.clientHeight : root.scrollHeight - window.innerHeight;
+      var top0 = box ? box.getBoundingClientRect().top + box.clientTop : 0;
+      return Math.max(0, Math.min(max, target.getBoundingClientRect().top - top0 + readAt() - margin));
     }
     var time = Math.min(1400, 600 + Math.abs(goal() - from) * 0.25);
     function step(now) {
       if (!start) start = now;
       var p = Math.min(1, (now - start) / time);
       var eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      window.scrollTo(0, from + (goal() - from) * eased);
+      moveTo(from + (goal() - from) * eased);
       if (p < 1) { glide = requestAnimationFrame(step); return; }
       glide = 0;
       // The address follows without a hashchange: Material answers that by loading the page again, which shuts open folds.
-      if (location.hash !== a.hash) history.replaceState(history.state, '', a.hash);
+      if (location.hash !== a.hash) history.replaceState(history.state, '', a.hash || location.pathname);
+      if (top || target.classList.contains('part') || target.matches('[data-at]')) return;        // a whole section needs no mark
       var mark = fold === target ? target.querySelector('summary') : target;
-      mark.animate([{ backgroundColor: 'rgba(230, 163, 46, 0.28)' }, { backgroundColor: 'rgba(230, 163, 46, 0)' }], { duration: 1400, easing: 'ease-out' });
+      mark.animate([{ backgroundColor: 'rgba(171, 50, 29, 0.28)' }, { backgroundColor: 'rgba(171, 50, 29, 0)' }], { duration: 1400, easing: 'ease-out' });
     }
     glide = requestAnimationFrame(step);
   }, true);
+
+  // The first page holds About me, Skills and Projects one under the other: the tab of the section being read is lit.
+  var tabs = null;
+  function setUpSections() {
+    tabs = null;
+    var one = !!document.getElementById('about') && !!document.getElementById('projects');
+    root.classList.toggle('one-page', one);
+    if (!one) return;
+    tabs = [];
+    document.querySelectorAll('.md-tabs__link').forEach(function (a) {
+      var section = document.getElementById(a.hash.slice(1) || 'about');
+      var menu = [].filter.call(document.querySelectorAll('.md-nav--primary a.md-nav__link'), function (m) {
+        return m.href === a.href && !m.closest('.md-nav--secondary');
+      });
+      if (section) tabs.push({ item: a.parentElement, link: a, section: section, menu: menu });
+    });
+    lightTab();
+  }
+  function lightTab() {
+    if (!tabs || !tabs.length) return;
+    var line = window.innerHeight * 0.4, at = 0;                   // a section counts once its top passes this line
+    for (var i = 1; i < tabs.length; i++) if (tabs[i].section.getBoundingClientRect().top <= line) at = i;
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) at = tabs.length - 1;
+    if (tabs.at === at) return; tabs.at = at;                      // nothing to change on most steps of a scroll
+    tabs.forEach(function (t, i) {
+      t.item.classList.toggle('md-tabs__item--active', i === at);
+      if (i === at) t.link.setAttribute('aria-current', 'true'); else t.link.removeAttribute('aria-current');
+      t.menu.forEach(function (m) { m.classList.toggle('md-nav__link--active', i === at); });
+    });
+  }
+  window.addEventListener('scroll', lightTab, { passive: true });
+  window.addEventListener('resize', lightTab);
 
   document.addEventListener('click', function (e) {
     var summary = e.target.closest ? e.target.closest('details.fold > summary') : null;
@@ -1098,7 +673,7 @@
   });
 
   /* ------------------------------------------------------------------
-     5. Diagrams open in place. A link that wraps a picture of a diagram
+     4. Diagrams open in place. A link that wraps a picture of a diagram
         (href to .svg / .png / .jpg) opens it over the page instead of
         leaving it: zoom with the buttons, the wheel, a pinch or a double
         tap; drag to look around; Esc, Close or a click on the dark
@@ -1302,7 +877,12 @@
   }, true);
 
   document.addEventListener('keydown', function (e) {
-    if (!zoom) return;
+    if (!zoom) {
+      var x = e.key === 'Escape' && !e.defaultPrevented && document.querySelector('.scroll__x');
+      var busy = document.querySelector('#__search:checked, #__drawer:checked') || /^(INPUT|TEXTAREA|VIDEO)$/.test(document.activeElement.tagName);
+      if (x && !busy) x.click();
+      return;
+    }
     var r = zoom.stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeZoom(); }
     else if (e.key === '+' || e.key === '=') zoomBy(1.4, cx, cy);
@@ -1326,81 +906,6 @@
   window.addEventListener('popstate', closeZoom);
 
   /* ------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------
-     Strips: a framed row of cards that slides sideways. Touch, the wheel
-     and the scrollbar are the browser's own; this adds dragging with the
-     mouse, two arrows, and the place where the reader left the row.
-     ------------------------------------------------------------------ */
-  var stripAt = {}, dragged = false;
-  function setUpStrips() {
-    document.querySelectorAll('.strip:not([data-ready])').forEach(function (strip, at) {
-      strip.setAttribute('data-ready', '');
-      var track = strip.querySelector('.strip__track'), key = location.pathname + '#' + at, drag = null;
-      var nav = document.createElement('div');
-      nav.className = 'strip__nav';
-      nav.innerHTML = '<button type="button" aria-label="Previous projects">\u2190</button><button type="button" aria-label="Next projects">\u2192</button>';
-      (strip.querySelector('.strip__head') || strip).appendChild(nav);
-      var prev = nav.firstChild, next = nav.lastChild;
-      function state() {
-        if (!track.isConnected) return;
-        var room = track.scrollWidth - track.clientWidth;
-        nav.hidden = room < 4;
-        strip.classList.toggle('can-drag', room >= 4);
-        prev.disabled = track.scrollLeft < 4;
-        next.disabled = track.scrollLeft > room - 4;
-        stripAt[key] = track.scrollLeft;
-      }
-      function stepWidth() {
-        var c = track.children;
-        return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth;
-      }
-      function slide(to) { track.scrollTo({ left: to, behavior: reduce.matches ? 'auto' : 'smooth' }); }
-      function by(dir) {
-        var w = stepWidth(), n = Math.max(1, Math.floor(track.clientWidth / w));
-        slide((Math.round(track.scrollLeft / w) + dir * n) * w);
-      }
-      prev.addEventListener('click', function () { by(-1); });
-      next.addEventListener('click', function () { by(1); });
-      track.addEventListener('scroll', state, { passive: true });
-      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
-      track.addEventListener('pointerdown', function (e) {
-        dragged = false;
-        if (e.pointerType !== 'mouse' || e.button !== 0 || track.scrollWidth - track.clientWidth < 4) return;
-        if (e.clientY > track.getBoundingClientRect().top + track.clientHeight) return;   // the scrollbar itself
-        drag = { x: e.clientX, left: track.scrollLeft, last: e.clientX, t: e.timeStamp, v: 0 };
-      });
-      function move(e) {
-        if (!track.isConnected) { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); return; }
-        if (!drag) return;
-        var dx = e.clientX - drag.x;
-        if (!dragged && Math.abs(dx) < 6) return;                  // a small shake is still a click
-        dragged = true;
-        strip.classList.add('is-dragging');
-        track.scrollLeft = drag.left - dx;
-        var dt = e.timeStamp - drag.t;
-        if (dt > 0) { drag.v = 0.6 * drag.v + 0.4 * (drag.last - e.clientX) / dt; drag.last = e.clientX; drag.t = e.timeStamp; }
-      }
-      function up(e) {
-        if (!drag) return;
-        var v = e.timeStamp - drag.t > 80 ? 0 : drag.v, w = stepWidth();
-        drag = null;
-        if (!dragged) return;
-        strip.classList.remove('is-dragging');
-        slide(Math.round((track.scrollLeft + v * 260) / w) * w);   // glide on a little, then rest on a card
-        setTimeout(function () { dragged = false; }, 0);
-      }
-      window.addEventListener('pointermove', move);
-      window.addEventListener('pointerup', up);
-      window.addEventListener('pointercancel', up);
-      window.addEventListener('resize', state);
-      if (stripAt[key]) { track.style.scrollSnapType = 'none'; track.scrollLeft = stripAt[key]; track.style.scrollSnapType = ''; }
-      state();
-    });
-  }
-  window.addEventListener('click', function (e) {                  // letting go after a drag does not open a card
-    if (dragged && e.target.closest && e.target.closest('.strip')) { e.preventDefault(); e.stopImmediatePropagation(); dragged = false; }
-  }, true);
-
   if (window.document$ && typeof window.document$.subscribe === 'function') {
     window.document$.subscribe(arrive);
   } else if (document.readyState === 'loading') {

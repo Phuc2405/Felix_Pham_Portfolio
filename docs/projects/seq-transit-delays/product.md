@@ -3,6 +3,7 @@ title: Product · SEQ Transit Delays
 tags:
   - SEQ Transit Delays
   - Product
+short: "Which route is late most often, where on the road the time goes, and when to leave to be in time."
 ---
 
 <p class="crumb"><a href="../">SEQ Transit Delays</a></p>

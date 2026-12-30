@@ -4,6 +4,10 @@ hide:
   - toc
 tags:
   - Trend scan
+gist:
+  - "No way to tell what viewers want now"
+  - "An app that asks, collects and analyses"
+  - "1 page per topic, with the figures"
 ---
 
 # Trend scan
@@ -19,11 +23,5 @@ tags:
 </div>
 
 <figure class="shot"><img src="../../images/projects/trend-scan.jpg" alt="The result page of a scan about Zi Wei astrology charts: a headline, a summary and a chart of angles" loading="lazy"><figcaption>A finished scan on Zi Wei astrology charts, in the English public copy. It is the example used on the Product page.</figcaption></figure>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">How does someone who does not work with data find out what video to make next?</span><span class="card__more">Read more</span></a>
-</div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://quet-trend.vercel.app/en.html#trend-dau-so">Read this scan in English</a><a class="btn" href="https://quet-trend.vercel.app/en.html">See all scans</a></div>

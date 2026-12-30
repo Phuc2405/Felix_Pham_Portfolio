@@ -4,6 +4,10 @@ hide:
   - toc
 tags:
   - Processville
+gist:
+  - "No one place shows how a bank works"
+  - "1 app to learn, explore and play"
+  - "A live app in 2 languages"
 ---
 
 # Processville
@@ -12,12 +16,13 @@ tags:
 
 <p class="lede">A web app for learning how a retail bank works, in Vietnamese and English: follow a payment desk by desk, explore one process at a time, or sit at a desk and play.</p>
 
+<div class="beside">
 <video class="trailer" controls playsinline preload="none" width="1280" height="720" poster="../../images/projects/processville-film.jpg" src="../../videos/processville-film.mp4" aria-label="My first day at the bank: a new employee learns the job with Processville, 2 and a half minutes, with music and words on the screen"></video>
-
 <div class="summary3">
   <div><span class="label">The problem</span>A bank runs a great many processes, and no one place brings them together. A learner never sees how a payment actually moves through a bank.</div>
   <div><span class="label">What I did</span>Built one app to learn, explore and play: an 18-chapter course, a process explorer, role-play at 10 bank desks, a whole bank to run and a teller game. Then wrote the requirements, tests and security checks from the working app.</div>
   <div><span class="label">Outcome</span>A live app where a learner follows a payment through a bank, desk by desk, in Vietnamese or English.</div>
+</div>
 </div>
 
 <div class="modes">
@@ -31,17 +36,6 @@ tags:
     <figure><a href="../../images/projects/processville-3d-office.jpg"><img src="../../images/projects/processville-3d-office.jpg" alt="The same bank at 13:10 as a 3D office: staff at their desks and customers walking between them" loading="lazy"></a><figcaption><strong>3D office.</strong> The same running bank as an office seen from above, read from the same data as the map.</figcaption></figure>
     <figure><a href="../../images/projects/processville-game.jpg"><img src="../../images/projects/processville-game.jpg" alt="The teller game: a student asks to take $790 out of an ATM, and the teller checks the cassette" loading="lazy"></a><figcaption><strong>Teller game.</strong> Start as a teller, serve customers against the clock and climb desk by desk to branch director.</figcaption></figure>
   </div>
-</div>
-
-## What each role did
-
-<div class="cards cards--roles">
-  <a class="card" href="product/"><span class="card__title">Product</span><span class="card__text">One bank, four kinds of learner. Where do they start?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="business-analysis/"><span class="card__title">Business analysis</span><span class="card__text">How do you make a simulation behave like a real bank?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="engineering/"><span class="card__title">System development</span><span class="card__text">How do you make a simulation you can trust?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="testing/"><span class="card__title">Quality assurance</span><span class="card__text">How were the test cases derived?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="security/"><span class="card__title">Security</span><span class="card__text">What can a stranger reach, now that no data is held?</span><span class="card__more">Read more</span></a>
-  <a class="card" href="seo/"><span class="card__title">SEO</span><span class="card__text">Can someone searching for how a bank works find it?</span><span class="card__more">Read more</span></a>
 </div>
 
 <div class="links-row"><a class="btn btn--solid" href="https://processville.vercel.app">Open the live app</a></div>

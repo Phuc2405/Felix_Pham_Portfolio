@@ -3,6 +3,7 @@ title: System development · Home-service marketplace
 tags:
   - Home-service marketplace
   - System development
+short: "A React Native app on Supabase. The rules live in one layer, and the database checks every change again."
 ---
 
 <p class="crumb"><a href="../">Home-service marketplace</a></p>
@@ -36,7 +37,8 @@ It is made for Vietnam: prices in whole đồng, and addresses in the new two-le
   <div class="chain--end"><span class="chain__n">4</span><strong>Database functions</strong>Lock the row and check everything again. This is the security boundary.</div>
 </div>
 
-### One worked example: a provider accepts a job
+<details class="fold" markdown>
+<summary>One worked example: a provider accepts a job <span class="fold__n">5 steps</span></summary>
 
 | Step | What it looks like |
 |---|---|
@@ -45,6 +47,8 @@ It is made for Vietnam: prices in whole đồng, and addresses in the new two-le
 | Rules layer | Works out the part of the person from the booking itself. An illegal move is refused before any network call |
 | Database function | Locks the row, so 2 accepts at once are queued, then checks the version, the move, the time clash and the wallet |
 | After the change | A trigger writes the notification; the open app of the customer updates live |
+
+</details>
 
 <details class="fold" id="made-for-vietnam" markdown>
 <summary>Made for Vietnam <span class="fold__n">5 rows</span></summary>
@@ -153,8 +157,6 @@ Click a diagram to open it over the page, then zoom and drag.
 </details>
 
 ## Download
-
-The zip has all 7 diagrams of the system and its data, as PNG pictures.
 
 <div class="links-row"><a class="btn btn--solid" href="../../../downloads/Home-Service-System-Development-Diagrams.zip" download>Download the diagrams (.zip)</a></div>
 
