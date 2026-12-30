@@ -98,8 +98,9 @@ def _is_fold(node):
 
 def _part(head, nodes, is_open):
     count = _count(nodes)
+    number = f' <span class="fold__n">{count}</span>' if count else ""
     return (f'<details class="fold part"{" open" if is_open else ""}><summary>{head}'
-            f'{f" <span class=\"fold__n\">{count}</span>" if count else ""}</summary>'
+            f'{number}</summary>'
             f'{"".join(n[2] for n in nodes)}</details>')
 
 
