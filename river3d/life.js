@@ -1,5 +1,5 @@
 // The small life along the river: a buffalo that grazes, hens with chicks, fish that jump, butterflies and dragonflies.
-import { T, Kit, MAT, LOD, blend, clamp, mix, smooth, rnd, reseed, v3 } from './lib.js';
+import { T, Kit, MAT, LOD, blend, clamp, mix, smooth, rnd, reseed, v3, stirrer } from './lib.js';
 import { midX, half, ground } from './world.js';
 import { tube, person, butterfly, dragonfly } from './things.js';
 const G = () => new T.Group(), n2 = (hi, lo) => LOD.low ? lo : hi;
@@ -33,14 +33,14 @@ function family(o) {
 }
 
 // a fish that leaves the water in a bow and falls back, with rings and drops
-const LEAP = 1.15;
+const LEAP = 0.88;      // a leap of 0.95 m takes 0.88 s when 9.8 m/s² pulls
 function leaper(no) {
   const g = G(), b = G(), k = new Kit().as('fruit'), top = ['#e2762c', '#8c9a92'][no % 2], low = ['#f8e6c8', '#eef2ea'][no % 2]; tube(k, [[-0.26, 0, 0], [-0.12, 0.004, 0], [0.08, 0.006, 0], [0.24, 0, 0], [0.29, -0.004, 0]], [0.022, 0.066, 0.088, 0.055, 0.02], (u, v) => blend(low, top, smooth(-0.3, 0.5, Math.cos((u - 0.75) * 6.283) * -1)), 12, 12); k.as('petal'); k.sheet((u, v) => [-0.25 - v * 0.15, (u - 0.5) * (0.05 + v * 0.24), 0], 4, 3, () => top); k.sheet((u, v) => [0.09 - u * 0.17 - v * 0.05, 0.075 + v * 0.07 * (1 - u * 0.6), 0], 4, 2, () => top); for (const s of [-1, 1]) k.sheet((u, v) => [0.11 - v * 0.09 - u * 0.05, -0.03 - v * 0.05, s * (0.06 + v * 0.07)], 2, 2, () => top); for (const s of [-1, 1]) k.as('fruit').add(new T.SphereGeometry(0.011, 6, 5), '#17110e', [0.225, 0.012, s * 0.042]); b.add(k.mesh()); g.add(b);
-  const mat = () => new T.MeshBasicMaterial({ color: '#f6fcfc', transparent: true, depthWrite: false }), ring = [0, 1, 2, 3].map(() => { const r = new T.Mesh(new T.RingGeometry(0.9, 1, 40), mat()); r.rotation.x = -1.571; g.add(r); return r; }), n = 9, drops = [0, 1].map(() => { const d = new T.InstancedMesh(new T.IcosahedronGeometry(0.022), mat(), n); d.frustumCulled = false; g.add(d); return d; }), M = new T.Matrix4(), T0 = 5.4; let was = null;
+  const mat = () => new T.MeshBasicMaterial({ color: '#f6fcfc', transparent: true, depthWrite: false }), ring = [0, 1].map(i => stirrer(g, 0, 0.08, i ? 1.5 : 1)), n = 9, drops = [0, 1].map(() => { const d = new T.InstancedMesh(new T.IcosahedronGeometry(0.022), mat(), n); d.frustumCulled = false; g.add(d); return d; }), M = new T.Matrix4(), T0 = 5.4; let was = null;
   return { g, act(e, cz) { const p = e / T0 + no * 0.47, i = Math.floor(p), c = (p - i) * T0; if (i !== was) { was = i; const a = Math.abs(Math.sin(i * 12.9898 + no * 7.7)) * 43758.5453 % 1, f = Math.abs(Math.sin(i * 78.233 + no * 3.1)) * 43758.5453 % 1, z = cz - mix(13, 30, a); g.visible = Math.abs(z - 366) > 10 && Math.abs(z - 328) > 15 && Math.abs(z - 290) > 9 && Math.abs(z - 86) > 8 && z > -48 && z < 470; g.position.set(midX(z) + (f - 0.5) * half(z) * 0.95, 0.02, z); g.rotation.y = f * 6.283; }
     if (!g.visible) return; const q = c / LEAP, on = q < 1, X = v => (v - 0.5) * 1.7, Y = v => 4 * v * (1 - v) * 0.95 - 0.12; b.visible = on; if (on) { b.position.set(X(q), Y(q), 0); b.rotation.set(0, Math.sin(q * 16) * 0.22, Math.atan2(4 * (1 - 2 * q) * 0.95, 1.7)); }
-    ring.forEach((r, j) => { const s = clamp((c - (j < 2 ? 0 : LEAP) - (j % 2) * 0.28) / 1.7); r.visible = s > 0 && s < 1; r.position.x = X(j < 2 ? 0.07 : 0.93); r.scale.setScalar(0.12 + s * 1.15); r.material.opacity = (1 - s) * 0.75; });
-    drops.forEach((d, j) => { const s = c - j * LEAP; d.visible = s > 0 && s < 0.7; if (!d.visible) return; for (let m = 0; m < n; m++) { const a = m * 2.4, v = 0.5 + (m % 3) * 0.28; M.makeTranslation(X(j ? 0.93 : 0.07) + Math.cos(a) * v * s, Math.max(-0.05, (1.7 + (m % 4) * 0.3) * s - 4.2 * s * s), Math.sin(a) * v * s); d.setMatrixAt(m, M); } d.instanceMatrix.needsUpdate = true; }); } };
+    ring.forEach((r, j) => { const s = c - j * LEAP; r.position.x = X(j ? 0.93 : 0.07); r.userData.age = s > 0 ? s : 99; });
+    drops.forEach((d, j) => { const s = c - j * LEAP; d.visible = s > 0 && s < 0.7; if (!d.visible) return; for (let m = 0; m < n; m++) { const a = m * 2.4, v = 0.5 + (m % 3) * 0.28; M.makeTranslation(X(j ? 0.93 : 0.07) + Math.cos(a) * v * s, Math.max(-0.05, (1.7 + (m % 4) * 0.3) * s - 4.9 * s * s), Math.sin(a) * v * s); d.setMatrixAt(m, M); } d.instanceMatrix.needsUpdate = true; }); } };
 }
 
 // butterflies over the grass and dragonflies over the reeds: always a few near the reader

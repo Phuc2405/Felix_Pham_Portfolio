@@ -348,11 +348,12 @@ html:not(.is-3d) .shore--harbour .item:nth-child(2) { width: 88%; margin-left: 1
 .is-3d .tale details.stop__text { box-sizing: border-box; } .is-3d .tale details.stop__text:not([open]) { width: fit-content; max-width: calc(100% - 2 * var(--bleed)); }
 @media (min-width: 60em) { .is-3d .tale details.stop__text { padding: 0.7rem 1.1rem 0.75rem; } .is-3d .tale details.stop__text:not([open]) { max-width: 19rem; } }
 /* the cards stand still; home.js lets each one fade by how far the reader has come */
+.is-3d .tale .card3d.is-easing { transition: opacity 0.24s, transform 0.24s, left 0.6s var(--ease), top 0.6s var(--ease); }
 .is-3d .tale .card3d:not(.is-in), .is-3d .tale .card3d:not(.is-in) * { pointer-events: none; }
 .is-3d .gate { min-height: 150vh; min-height: 150svh; } .is-3d .gate__words { position: sticky; top: 3.7rem; }
 .is-3d .scene__in { position: fixed; inset: 0 var(--bleed) auto; padding-bottom: 2.9rem; }
 .is-3d .tale details.stop__text { position: fixed; left: var(--bleed); bottom: 2.9rem; z-index: 1; max-width: calc(100% - 2 * var(--bleed)); } .is-3d .tale details.stop__text[open] { right: var(--bleed); width: calc(100vw - 2 * var(--bleed)); }
-@media (min-width: 40em) and (max-width: 59.99em) { .is-3d .tale details.stop__text[open] { right: auto; width: 21rem; } .sheet3d.sheet3d { width: 21rem; } }
+@media (min-width: 40em) and (max-width: 59.99em) { .is-3d .tale details.stop__text[open] { right: auto; width: 21rem; } .sheet3d.sheet3d { width: 19rem; } .sheet3d strong { font-size: 1.05rem; } }
 .is-3d .tale details.stop__text { transition: left 0.8s var(--ease), top 0.8s var(--ease); }      /* river3d.js finds its spot beside the house */
 .is-3d .road, .is-3d .bank { padding-top: 45vh; scroll-margin-top: -52vh; } .is-3d .shore, .is-3d .scene, .is-3d .stop { scroll-margin-top: -25vh; }
 .is-3d .tale details.shore__head { position: fixed; z-index: 1; left: var(--bleed); top: auto; bottom: 2.9rem; }

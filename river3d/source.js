@@ -1,5 +1,5 @@
 // The source of the river: a wall of rock in 4 steps, green on its ledges, and the water that falls over it.
-import { T, Kit, MAT, KIND, NOISE, SKY, LOD, U, DAY, paint, blend, clamp, mix, smooth, rnd, reseed, v3 } from './lib.js';
+import { T, Kit, MAT, KIND, NOISE, SKY, LOD, U, DAY, paint, blend, clamp, mix, smooth, rnd, reseed, v3, stirrer } from './lib.js';
 import { midX, noise, ground, PLANT } from './world.js';
 const STEP = 4.3, n2 = (hi, lo) => LOD.low ? lo : hi;
 
@@ -47,5 +47,6 @@ export function source() {
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); }
     const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(p, 3)); q.setAttribute('fl', new T.Float32BufferAttribute(f, 4)); q.setIndex(ix); const m = new T.Mesh(q, mat); m.renderOrder = 2; g.add(m); };
   fall(0, 2.5, 3.9, top(0) + 0.1, -0.1, 16); fall(-0.7, 1.3, 2.1, top(0) + 0.15, -0.1, 8, 1.1); fall(1.1, 0.8, 1.5, top(0) + 0.12, -0.1, 6, 0.9); fall(-5.4, 0.22, 0.6, 12.6, 0.2, 4); fall(5.7, 0.28, 0.75, 9.2, 0.2, 4); fall(-10.5, 0.16, 0.42, top(-10.5) + 0.1, 1.4, 3);
+  stirrer(g, 3, 0.6, 1.6).position.set(fx, 0, -57.4);
   return { g };
 }

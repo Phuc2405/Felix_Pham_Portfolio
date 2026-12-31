@@ -137,7 +137,7 @@
       d.querySelector('summary').addEventListener('click', function (e) {
         clearTimeout(wait);
         var stays = d.open && pointed; if (stays) e.preventDefault(); else if (!d.open) shut(d);
-        pointed = false;
+        pointed = false; setTimeout(deal);
         // the card of a house by the river: the view goes close to the house while it is open
         if (d.matches('.stop__text') && ready() && window.__river.look) window.__river.look(stays || !d.open ? +d.closest('[data-at]').dataset.at : null, true);
       });
@@ -195,7 +195,7 @@
   function say(yes) { if (!groups || !lit) return; groups.firstChild.textContent = lit.dataset.say; groups.firstChild.hidden = !yes; lit.setAttribute('aria-expanded', yes ? 'true' : 'false'); }
   function slide() { if (!lit) return; var i = groups.querySelector('i'); i.style.width = lit.offsetWidth + 'px'; i.style.transform = 'translateX(' + lit.offsetLeft + 'px)'; }
   function mark(live) {
-    if (!groups) return; var far = Math.max(0, 9 - live, live - 11), k = Math.max(0, Math.min(1, (0.45 - far) / 0.3)), o = Math.round(k * k * (3 - 2 * k) * 100) / 100, n = Math.max(9, Math.min(11, Math.round(glide ? glide.to : live)));
+    if (!groups) return; var far = Math.max(0, 9 - live, live - 11), k = Math.max(0, Math.min(1, (0.45 - far) / 0.3)), o = Math.round(k * k * (3 - 2 * k) * 100) / 100, n = Math.max(9, Math.min(11, Math.round(glide ? glide.to : live))); if (o > 0.5 && !groups.firstChild.hidden) o = 1;
     if (groups.o !== o) { groups.o = o; groups.style.opacity = o; groups.style.visibility = o ? 'visible' : 'hidden'; if (o < 0.5) say(false); }
     if (!lit || +lit.dataset.to !== n) {
       say(false); groups.querySelectorAll('button').forEach(function (b) { var on = +b.dataset.to === n; if (on) { lit = b; b.setAttribute('aria-current', 'true'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'groups-say'); } else ['aria-current', 'aria-expanded', 'aria-controls'].forEach(function (a) { b.removeAttribute(a); }); }); slide();
@@ -212,7 +212,9 @@
     var live = window.__river && window.__river.at, best = null, most = 0; if (typeof live !== 'number') live = placeOf(window.scrollY);
     cards.forEach(function (c) {
       var k = Math.max(0, Math.min(1, (0.45 - Math.abs(live - c.at)) / 0.3)), o = Math.round(k * k * (3 - 2 * k) * 100) / 100; if (o > most && c.at > 0) { most = o; best = c; }
-      if (o === c.o) return; c.o = o; c.n.style.opacity = o; c.n.style.visibility = o ? 'visible' : 'hidden'; c.n.style.transform = o < 1 ? 'translateY(' + ((1 - o) * (live < c.at ? 16 : -16)).toFixed(1) + 'px)' : 'none';
+      // a card that is open is there to be read: solid until the reader goes on
+      var part = o; if (Math.abs(live - c.at) < 0.5 && (c.n.open || c.n.querySelector('details[open]'))) o = 1;
+      if (o === c.o) return; if (part !== 1 && c.o !== null && Math.abs(o - c.o) > 0.12) { c.n.classList.add('is-easing'); clearTimeout(c.ease); c.ease = setTimeout(function () { c.n.classList.remove('is-easing'); }, 260); } c.o = o; c.n.style.opacity = o; c.n.style.visibility = o ? 'visible' : 'hidden'; c.n.style.transform = o < 1 ? 'translateY(' + ((1 - o) * (live < c.at ? 16 : -16)).toFixed(1) + 'px)' : 'none';
       var on = o > 0.5; if (on === c.on) return; var was = c.on; c.on = on; c.n.classList.toggle('is-in', on);
       if (!on && was) { [].forEach.call(c.n.querySelectorAll('details[open]'), function (d) { d.open = false; }); if (c.n.open) c.n.open = false; }
     });
