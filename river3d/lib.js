@@ -52,6 +52,10 @@ const vec4s = `const vec4 KS[14]=vec4[14](${TABLE.map(k => `vec4(${k.slice(0, 4)
 
 // One surface for everything: pattern, relief and roughness from noise, light that shines through leaves, petals and skin,
 // a highlight from the sun and a mirror of the sky. kind: one material for the whole mesh; without it each part brings its own
+// the leaf of a palm on a strip: narrow leaflets in 2 rows beside a rib, pointing to the tip. x: how much of the pixel is leaf, y: a number of its own for each leaflet, z: how far out from the rib
+const FROND = `vec3 frond(vec2 u,float seed,float n){ float x=abs(u.x), s=u.x>0.?.5:0., t=(u.y-x*.17)*n+s, c=floor(t), f=fract(t)-.5, v0=(c-s+.5)/n, j=fract(sin(c*12.9+s*7.+seed)*437.5), len=min(.8+.2*j,(1.02-v0)/.17), k=x/max(len,.01), wide=.41*min(1.,.4+k*2.6)*(1.-pow(min(k,1.),2.4)), fw=max(fwidth(u.y)*n*1.3,.001), a=clamp((wide-abs(f)*(1.+.1*j))/fw+.5,0.,1.); if(v0<.05||k>1.) a=0.; a=mix(a,.78*(1.-smoothstep(.55,1.,k))*step(.05,u.y),smoothstep(.5,1.2,fw)); return vec3(max(a,step(x,.02+.03*(1.-u.y))),j,min(k,1.)); }`;
+// where a leaf of a palm lets the sun through, its shadow does too
+export function fringe(m) { m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 gp; varying vec4 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvU=vec4(gp.xy/200.,gp.w<-20000.?1.:0.,gp.z);'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vU; ' + FROND).replace('#include <map_fragment>', '#include <map_fragment>\nif(vU.z>.5&&frond(vU.xy,vU.w,30.).x<.5) discard;'); }; m.customProgramCacheKey = () => 'fringe'; return m; }
 export function paint(o = {}) {
   const m = new T.MeshLambertMaterial({ vertexColors: true, side: o.side ?? T.DoubleSide, transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.alpha, fog: false }), one = o.kind !== undefined, own = { uKind: { value: o.kind || 0 }, uGrain: { value: o.grain || 1 }, uDeep: { value: o.deep || 1 }, uSoft: { value: o.soft || 0 }, uAir: { value: o.air || 0.0056 } };      // plain numbers, so that all these surfaces share a few programs
   const relief = o.peak || o.rock || o.soil; m.onBeforeCompile = s => {
@@ -66,7 +70,7 @@ export function paint(o = {}) {
         vec3 at=vec3(0.);
       #endif
       ${o.sway === 2 ? 'float g=sin(uTime*3.1+position.x*2.6+position.y*1.7+position.z*1.4)+.5*sin(uTime*5.3+position.x*4.1-position.y*2.3); transformed+=vec3(g*.35,g*.3,g+.6)*sway*uWind;' : 'float g=sin(uTime*1.1+at.x*.35+at.z*.22)+.5*sin(uTime*2.3+at.x*.9+position.y*.8)+.22*sin(uTime*6.1+position.x*3.7+position.z*4.3+at.z); float gu=.7+.95*smoothstep(-.1,1.,sin(at.x*.12-at.z*.14+uTime*.85)); transformed.x+=(g*1.25+.5*gu)*sway*uWind*gu; transformed.z+=(g*.6+.22*gu)*sway*uWind*gu;\n      #ifdef USE_INSTANCING\n        { float bh=max(position.y,0.), bb=(.45+.55*sin(uTime*.75+at.x*.3+at.z*.2))*bh*bh*.0078*gu*uWind; transformed.x+=bb; transformed.z+=bb*.45; }\n      #endif\n'}` : ''}
-      ${one ? `vG=position*uGrain; vK=vec2(uKind,255.);` : `vG=gp.xyz/200.; ${o.sprig ? 'vU=vec4(gp.xy/200.,gp.w>20000.?1.:0.,gp.z);' : ''} vK=mt.xy; if(mt.z>0.){ float q=mt.w*.21, w=mt.z/255.; transformed+=vec3(sin(uTime*.9+q)*.022,sin(uTime*1.7+q)*.007,sin(uTime*1.25+q*1.7)*.03)*w*w; }`}
+      ${one ? `vG=position*uGrain; vK=vec2(uKind,255.);` : `vG=gp.xyz/200.; ${o.sprig ? 'vU=vec4(gp.xy/200.,gp.w>20000.?1.:gp.w<-20000.?2.:0.,gp.z);' : ''} vK=mt.xy; if(mt.z>0.){ float q=mt.w*.21, w=mt.z/255.; transformed+=vec3(sin(uTime*.9+q)*.022,sin(uTime*1.7+q)*.007,sin(uTime*1.25+q*1.7)*.03)*w*w; }`}
       vS=KS[int(vK.x+.5)]; vC=KC[int(vK.x+.5)];      // the table is read for each corner, not for each pixel
       #ifdef USE_INSTANCING
         vG+=instanceMatrix[3].xyz*.37;
@@ -80,12 +84,13 @@ export function paint(o = {}) {
         wq=batchingMatrix*wq;
       #endif
       vWp=(modelMatrix*wq).xyz;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vG,vWp; varying vec2 vK; varying vec4 vS; varying float vC; ${o.sprig ? 'varying vec4 vU;' : ''} uniform float uTime,uDeep,uSoft,uAir; ${NOISE}${SKY} ${relief ? `uniform sampler2D uRock;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vG,vWp; varying vec2 vK; varying vec4 vS; varying float vC; ${o.sprig ? 'varying vec4 vU; ' + FROND : ''} uniform float uTime,uDeep,uSoft,uAir; ${NOISE}${SKY} ${relief ? `uniform sampler2D uRock;
       // the normal map laid on from 3 sides, so that steep walls are not stretched; h: how high the stone stands there
       vec3 stone(vec3 w,vec3 n,float s,out float h){ vec3 b=max(abs(n)-.2,0.); b/=b.x+b.y+b.z+1e-4; vec3 A=texture2D(uRock,w.zy*s).xyz, B=texture2D(uRock,w.xz*s).xyz, C=texture2D(uRock,w.xy*s).xyz; h=A.z*b.x+B.z*b.y+C.z*b.z; A=A*2.-1.; B=B*2.-1.; C=C*2.-1.; return vec3(0.,A.y,A.x)*b.x+vec3(B.x,0.,B.y)*b.y+vec3(C.xy,0.)*b.z; }` : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${o.sprig ? `// a card shows a twig with leaves on both sides: each leaf has its own shade and a light rib, and what lies between them is cut away
-        float edge=1.; if(vU.z>.5){ vec2 u=vU.xy; float x=abs(u.x), side=u.x>0.?.5:0., t=(u.y-x*.5+1.)*2.1+side, c=floor(t), f=fract(t)-.5, j=fract(sin(c*12.9+side*7.+vU.w)*437.5), y=(c-side+.5)/2.1-1., len=.95*sqrt(max(0.,1.-y*y*.85))*(.78+.3*j), k=clamp(x/max(len,.01),0.,1.), wide=.44*pow(max(0.,sin(3.1416*pow(k,.86))),.62), fw=max(fwidth(u.y)*2.1,.001), a=(wide-abs(f))/fw+.5;
+        float edge=1.; if(vU.z>1.5){ vec3 q=frond(vU.xy,vU.w,30.); edge=q.x; if(edge<.35) discard; diffuseColor.a=edge; float rib=1.-smoothstep(.02,.07,abs(vU.x)); diffuseColor.rgb*=(.74+.42*q.y)*(.72+.42*q.z); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.46,.16),rib*.7); }
+        else if(vU.z>.5){ vec2 u=vU.xy; float x=abs(u.x), side=u.x>0.?.5:0., t=(u.y-x*.5+1.)*2.1+side, c=floor(t), f=fract(t)-.5, j=fract(sin(c*12.9+side*7.+vU.w)*437.5), y=(c-side+.5)/2.1-1., len=.95*sqrt(max(0.,1.-y*y*.85))*(.78+.3*j), k=clamp(x/max(len,.01),0.,1.), wide=.44*pow(max(0.,sin(3.1416*pow(k,.86))),.62), fw=max(fwidth(u.y)*2.1,.001), a=(wide-abs(f))/fw+.5;
           float tip=(.3*sqrt(max(0.,1.-pow((u.y-.66)/.34,2.)))-x)/max(fwidth(u.x),.001)+.5, stem=(.018-x)/max(fwidth(u.x),.001)+.5; if(y<-1.02||y>.8) a=0.; edge=clamp(max(max(a,tip),u.y<.7?stem:0.),0.,1.); edge=mix(edge,1.-smoothstep(.75,1.,dot(u,u)),smoothstep(.45,1.1,fw));      // far away the leaves run together, so the twig is a soft patch
           if(edge<.35) discard; diffuseColor.a=edge;
           diffuseColor.rgb*=(.8+.36*mix(j,.5,smoothstep(.15,.6,fw)))*(1.+.3*(1.-smoothstep(.0,.07,abs(f)))*step(fw,.25))*(.78+.34*k); }` : ''}
@@ -244,7 +249,53 @@ function ripples() {
 export const GLASS = { uDome: { value: null }, uMir: { value: null }, uMirM: { value: new T.Matrix4() }, uMirOn: { value: 0 } };
 // clear water: the bottom shows where it is shallow, the sky lies on it at a low angle, the sun breaks on the small waves, and boats throw a shadow on it
 // the water. No name may stand for 2 things in the 2 halves of a shader (an attribute here, a uniform there): some phones then leave the whole river out
-let wet; export const waterMat = () => wet || (wet = new T.ShaderMaterial({  side: T.DoubleSide, lights: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), uTime: U.time, uNoise: U.noise, uWave: { value: ripples() }, ...STIR, ...GLASS, ...DAY },
+// waves that travel: each length runs at its own speed, long ones faster, as gravity has it, and the crests are sharper than the troughs. They are added up once for each picture, in a small square of 14 by 14 metres that repeats, so the river itself only has to look them up. Red and green: how the water leans, blue: how high it stands
+const SEA = 14, WAVES = [[1, 4, 0.085], [-2, 5, 0.08], [3, 4, 0.05], [4, 7, 0.07], [-6, 9, 0.06], [2, 13, 0.055], [9, 11, 0.04], [-5, 17, 0.045], [1, 21, 0.035], [-12, 15, 0.03]]; let sea = null;
+export function roll(R) {
+  if (!wet) return; if (!sea) { const rt = new T.WebGLRenderTarget(128, 128, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: 4 }), scene = new T.Scene(), m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { uTime: U.time }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `uniform float uTime; varying vec2 u; void main(){ vec3 o=vec3(0.); float q,e;
+      ${WAVES.map(([x, y, s], i) => { const l = SEA / Math.hypot(x, y), k = 6.2832 / l, n = Math.hypot(x, y); return `q=6.28319*(u.x*${x}.+u.y*${y}.)-${(Math.sqrt(9.8 * k) * 0.8 + 0.25 * k).toFixed(3)}*uTime+${(i * 1.9).toFixed(1)}; e=exp(sin(q)-1.); o+=vec3(vec2(${(x / n * s * 1.4).toFixed(4)},${(y / n * s * 1.4).toFixed(4)})*cos(q)*e,(e-.4)*${(s * l * 1.2).toFixed(4)});`; }).join(' ')}
+      gl_FragColor=vec4(o/vec3(.5,.5,.3)*.5+.5,1.); }` })); m.frustumCulled = false; scene.add(m); sea = { rt, scene, cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) }; wet.uniforms.uSwell.value = rt.texture; }
+  R.setRenderTarget(sea.rt); R.render(sea.scene, sea.cam); R.setRenderTarget(null);
+}
+// points that are as big as they are in the world: they are told how many pixels high the picture is
+const px = new T.Vector2(); export const sized = p => { const u = p.material.uniforms.uTall; p.frustumCulled = false; p.onBeforeRender = r => { r.getDrawingBufferSize(px); u.value = px.y / 2; }; return p; };
+// drops that are thrown up and fall again, and foam that floats away and bursts. Each point knows its own way, so the processor has nothing to do.
+// list: [x, y, z, the speed x, y, z, how long it lives, how big it is, which door it comes through, 0 a drop or 1 foam]; open: how far each door is open
+export function drops(list, open) {
+  const g = new T.BufferGeometry(), f = (n, a, b) => g.setAttribute(n, new T.Float32BufferAttribute(list.flatMap(l => l.slice(a, b)), b - a)); f('position', 0, 3); f('go', 3, 6); f('own', 6, 10); g.setAttribute('ph', new T.Float32BufferAttribute(list.map((_, i) => (i * 0.61803) % 1), 1));
+  const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uTime: U.time, uNoise: U.noise, uTall: { value: 400 }, uOpen: { value: open }, ...DAY }, vertexShader: `attribute vec3 go; attribute vec4 own; attribute float ph; uniform float uTime,uTall,uOpen[3]; varying float vA,vR,vF; varying vec3 vW;
+    void main(){ float k=uTime/own.x+ph, q=fract(k), t=q*own.x, o=uOpen[int(own.z+.5)], j=fract(floor(k)*.618+ph*7.); vec3 p=position; p.x+=(j-.5)*.5; if(own.w<.5){ p+=go*vec3(1.,.7+.5*j,.8+.4*j)*t; p.y-=4.9*t*t; vA=smoothstep(-.02,.06,p.y)*.95; } else { p.xz+=go.xz*t*(1.-.35*q)+vec2(sin(t*2.+ph*40.)*.07,0.); vA=smoothstep(0.,.08,q)*(1.-q)*.85; }
+      vec4 w=modelMatrix*vec4(p,1.), v=viewMatrix*w; float d=-v.z, s=own.y*length(modelMatrix[0].xyz)*(own.w<.5?1.:.7+.9*q)*uTall*projectionMatrix[1][1]/max(d,.5); vA*=smoothstep(0.,.25,o)*min(s/1.6,1.)*smoothstep(1.,3.,d); vR=s; vF=own.w; vW=w.xyz; gl_PointSize=max(s,1.6); gl_Position=vA<.01?vec4(2.,2.,2.,1.):projectionMatrix*v; }`,
+    fragmentShader: `varying float vA,vR,vF; varying vec3 vW; ${NOISE}${SKY} void main(){ vec2 q=gl_PointCoord*2.-1.; q.y*=vF>.5?1.6:.85; float r=length(q); if(r>1.) discard; float big=smoothstep(4.,9.,vR), a=vF>.5?mix(1.,.45+.55*smoothstep(.3,.8,r),big):mix(1.,.62+.38*smoothstep(.7,.1,length(q-vec2(-.2,-.3))),big); vec3 c=mix(vec3(.94,.98,1.),low+.15,.25); gl_FragColor=vec4(air(c,vW,.0034),vA*a*(1.-smoothstep(.6,1.,r)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }); const p = sized(new T.Points(g, m)); p.renderOrder = 5; return p;
+}
+// the water round a boat under way. The bow pushes a swell before it, the water parts there and runs along both sides of the hull, closes behind the stern and goes on as one long churned trail in the middle, with low waves that follow the boat. Foam stays where it was made, so the trail lies on the way the boat has come, also in a bend.
+// half: half the length of the hull; beam: half its width; lean: how far the bow points off the course; v: how fast, 0 to 1; way: metres gone since the last picture; turn: the heading
+export function trail(half, beam = 0.72, long = 26, wide = 6, lean = 0) {
+  const F = 1.4, g = new T.PlaneGeometry(long + F, wide * 2, 28, 1); g.rotateX(-Math.PI / 2); g.translate(half + F - (long + F) / 2, 0, 0); const k = { value: 0 }, gone = { value: 0 }, bend = { value: 0 }, n = v => v.toFixed(2), m = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { uTime: U.time, uNoise: U.noise, k, gone, bend, ...DAY }, // it lies on the same slow swell as the river, and is drawn a hand's breadth nearer to the eye, so the river never cuts it
+    vertexShader: `uniform float bend,uTime; varying vec3 vP,vW; void main(){ vP=position; vec3 p=position; float b=max(-p.x,0.); p.z-=${Math.tan(lean).toFixed(3)}*b*b/(b+1.2)+bend*b*b*.5; vec4 w=modelMatrix*vec4(p,1.); float q=(w.z-${SWELL.z}.)/${SWELL.r}.; w.y+=${SWELL.a}*exp(-q*q)*(.6*sin(w.x*.5+w.z*.34+uTime*1.25)+.4*sin(-w.x*.36+w.z*.66+uTime*1.75)); vW=w.xyz; vec4 v=viewMatrix*w; v.xyz*=1.-.14/length(v.xyz); gl_Position=projectionMatrix*v; }`,
+    fragmentShader: `uniform float uTime,k,gone; varying vec3 vP,vW; ${NOISE}${SKY} void main(){ float d=${n(half)}-vP.x, z0=vP.z, z=abs(z0), s=d-${n(half * 1.86)}, S=max(s,0.); if(z>${n(beam)}+1.+.3*max(d,0.)) discard;
+      float x=vP.x+gone, edge=(1.-smoothstep(${n(long * 0.7)},${n(long)},d))*smoothstep(-${n(F)},-.5,d)*(1.-smoothstep(.72,1.,z/${n(wide)}));
+      // streaks drawn out along the way of the boat, and eddies that turn slowly on the spot
+      float t=uTime, curl=n3(vec3(x*.7,z0*.9,t*.3))-.5, f1=n3(vec3(x*1.5+curl*1.6,z0*4.2+curl*2.4,t*.45)), f2=n3(vec3(x*4.6,z0*9.+curl*3.,t*.8)), f=f1*.62+f2*.38;
+      // the hull at this place: the water runs beside it
+      float u=clamp(d/${n(half * 2)},0.,1.), hull=${n(beam)}*pow(max(1.-pow(abs(u*2.-1.),2.4),0.),.75), by=z-hull, along=smoothstep(-.6,.3,d)*(1.-smoothstep(-.2,1.6,s));
+      float side=exp(-by*by/.10)*along, bow=exp(-(d-.15)*(d-.15)/.5)*exp(-z*z/.45);
+      // the middle: churned water after the stern, slowly wider and calmer
+      float w=${n(beam * 0.62)}+.055*S, mid=exp(-z*z/(w*w))*smoothstep(-.35,.5,s)*exp(-S/9.);
+      // the 2 arms, low and soon gone, and the waves across that follow
+      float arm=z-${n(beam * 0.8)}-.2*max(d,0.)-curl*.3, aw=.18+.05*max(d,0.), arms=exp(-arm*arm/(aw*aw))*smoothstep(.2,1.6,d)*exp(-d/6.);
+      float across=sin(3.5*d+z*z*.5-curl*3.)*(1.-smoothstep(.1,.24*max(d,0.)+.5,z))*smoothstep(0.,1.5,s)*exp(-S/11.);
+      float h=across*.55+sin(6.2832*(d*.6+z*.8)/(.75+.05*d)+curl*4.)*arms*.9+(f1-.5)*2.6*mid+bow*.8+side*(f1-.35)*1.6;
+      float foam=mid*smoothstep(.44-.12*exp(-S/2.),.68,f)*1.25+side*smoothstep(.40,.62,f)*1.1+bow*smoothstep(.34,.6,f)*1.1+arms*smoothstep(.46,.64,f)*.7;
+      float up=smoothstep(0.,.9,h)*.62, down=smoothstep(0.,.9,-h)*.6, a=max(max(up,down),mid*.22); vec3 c=mix(vec3(.05,.20,.30),mix(vec3(.72,.88,.93),low+.1,.4),step(down,up)); foam=clamp(foam,0.,1.); c=mix(c,vec3(.95,.98,.98)*mix(vec3(1.),low+.2,.3),foam); a=max(a,foam*.9)*edge*k; if(a<.006) discard; gl_FragColor=vec4(air(c,vW,.0056),a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }); const o = new T.Mesh(g, m); o.renderOrder = 1; let was = 0, h0 = null; o.userData.run = (v, dt, way = 0, turn = 0) => { was += (clamp(v) - was) * (1 - Math.exp(-dt * 1.6)); k.value = was; gone.value = (gone.value + way) % 500; if (way > 0.004 && h0 !== null) { const c = Math.max(-0.07, Math.min(0.07, (turn - h0) / way)); bend.value += (c - bend.value) * (1 - Math.exp(-way * 0.35)); } h0 = turn; o.visible = was > 0.01; }; return o;
+}
+let wet; export const waterMat = () => wet || (wet = new T.ShaderMaterial({  side: T.DoubleSide, lights: true, uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), uTime: U.time, uNoise: U.noise, uWave: { value: ripples() }, uSwell: { value: null }, ...STIR, ...GLASS, ...DAY },
   vertexShader: `#include <common>
     #include <shadowmap_pars_vertex>
     attribute float aSound; uniform float uTime; varying float vD,vH; varying vec3 vW; void main(){vD=aSound; vec4 w=modelMatrix*vec4(position,1.); float q=(w.z-${SWELL.z}.)/${SWELL.r}.; float s=exp(-q*q)*smoothstep(.1,1.,aSound)*(.6*sin(w.x*.5+w.z*.34+uTime*1.25)+.4*sin(-w.x*.36+w.z*.66+uTime*1.75)); vH=s; w.y+=s*${SWELL.a}; vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;
@@ -257,32 +308,39 @@ let wet; export const waterMat = () => wet || (wet = new T.ShaderMaterial({  sid
     #include <lights_pars_begin>
     #include <shadowmap_pars_fragment>
     #include <shadowmask_pars_fragment>
-    uniform float uTime; uniform vec3 deep; uniform sampler2D uWave,uDome; uniform vec4 uA[${N_STIR}],uB[${N_STIR}]; uniform int uN; varying float vD,vH; varying vec3 vW; ${LOD.lite ? '' : 'uniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn;'} ${NOISE}${SKY}
+    uniform float uTime; uniform vec3 deep; uniform sampler2D uWave,uDome,uSwell; uniform vec4 uA[${N_STIR}],uB[${N_STIR}]; uniform int uN; varying float vD,vH; varying vec3 vW; ${LOD.lite ? '' : 'uniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn;'} ${NOISE}${SKY}
     // rings: the wave length is 0.8 m, the crests run at 1.1 m/s and the group of them at half of that, as in real water; they get lower on the way
-    vec2 rings(vec2 w,float t){ vec2 g=vec2(0.); for(int i=0;i<${N_STIR};i++){ if(i>=uN) break; vec4 a=uA[i],b=uB[i]; vec2 r=w-a.xy; float L=dot(a.zw,a.zw); if(L>1e-4) r-=a.zw*clamp(dot(r,a.zw)/L,-1.,1.); float d=length(r), q=d-b.z; if(q>4.||q<-.2) continue; float s;
+    // z: a thin line of foam where the water runs against what stands in it, thicker behind it, down the river
+    vec3 rings(vec2 w,float t){ vec3 g=vec3(0.); for(int i=0;i<${N_STIR};i++){ if(i>=uN) break; vec4 a=uA[i],b=uB[i]; vec2 r=w-a.xy; if(dot(r,r)>50.) continue; float L=dot(a.zw,a.zw); if(L>1e-4) r-=a.zw*clamp(dot(r,a.zw)/L,-1.,1.); float d=length(r), q=d-b.z; if(q>4.||q<-.2) continue; float s;
         if(b.x<0.) s=sin(7.8*q-8.7*t+b.w)*exp(-q*1.15)*smoothstep(-.2,.12,q)*(.62+.38*sin(1.7*q-.95*t+b.w)); else { float k=q-.56*b.x; s=sin(7.8*q-8.7*b.x)*exp(-k*k*3.2)*exp(-b.x*.55)*1.5; }
-        g+=r/max(d,.01)*s*b.y; } return g; }
+        g.xy+=r/max(d,.01)*s*b.y; if(b.x<0.&&q<.7){ float back=.5+.5*r.y/max(d,.01), wd=.06+.14*back; g.z=max(g.z,(1.-smoothstep(wd*.4,wd+.03,abs(q-b.z*.1-.04*sin(t*1.7+w.x*3.+b.w))))*(.6+.4*back)*min(b.y*1.4,1.)); } } return g; }
+    // what floats is seen again in the water in front of it, darker, and it bends with the waves
+    float under(vec2 w,vec3 r){ float o=0.; vec2 s=r.xz/max(r.y,.22); for(int i=0;i<${N_STIR};i++){ if(i>=uN) break; vec4 a=uA[i],b=uB[i]; float L=dot(a.zw,a.zw); if(b.x>=0.||L<1e-4||dot(w-a.xy,w-a.xy)>150.) continue; float H=.3*sqrt(L)+b.z*1.5; vec2 p=w-a.xy; float h=clamp(-dot(p,s)/dot(s,s),H*.1,H*.9); p+=s*h; p-=a.zw*clamp(dot(p,a.zw)/L,-1.,1.); o=max(o,(1.-smoothstep(b.z*.55,b.z*1.1+.04,length(p)))*(1.-.95*h/H)); } return o; }
     // the sky, seen from below as in a round mirror: the higher up, the nearer to the middle
     vec3 above(vec3 d,float blur){ return textureLod(uDome,d.xz/(1.+d.y)*.5+.5,blur).rgb; }
     void main(){
       vec3 e=cameraPosition-vW; float dist=length(e), t=uTime; vec3 V=e/dist; vec2 p=vW.xz*vec2(.62,1.);
       // 3 sizes of waves, each with its own way and its own speed: long ones run faster
       vec3 w1=texture2D(uWave,p*.105-vec2(.006,.082)*t).xyz*2.-1., w2=texture2D(uWave,mat2(.92,.39,-.39,.92)*p*.27-vec2(-.03,.13)*t).xyz*2.-1., w3=texture2D(uWave,mat2(.88,-.47,.47,.88)*p*.74-vec2(.05,.22)*t).xyz*2.-1.;
-      float calm=1./(1.+dist*.014), still=smoothstep(-.05,.5,vD)*.7+.3; vec2 rg=rings(vW.xz,t), sl=(w1.xy*.115+w2.xy*.10+w3.xy*.075)*vec2(.62,1.)*calm*still; vec3 N=normalize(vec3(-sl.x-rg.x*.17,1.,-sl.y-rg.y*.17));
+      float calm=1./(1.+dist*.014), still=smoothstep(-.05,.5,vD)*.7+.3; vec3 rg=dist<48.?rings(vW.xz,t):vec3(0.);
+      // the wind comes in gusts: rough patches and smooth ones wander over the river
+      float gust=.4+.9*smoothstep(.3,.7,texture2D(uWave,p*.031+vec2(.003,-.022)*t).z); vec3 wv=(texture2D(uSwell,(vW.xz+w1.xy*.5)/${SEA}.).xyz*2.-1.)*vec3(.5,.5,.3)*still*gust;
+      vec2 sl=(w1.xy*.10+w2.xy*.12+w3.xy*.125)*vec2(.62,1.)*calm*still*gust+wv.xy; vec3 N=normalize(vec3(-sl.x-rg.x*.17,1.,-sl.y-rg.y*.17));
       float a=w1.z*.55+w2.z*.45, sh=mix(.62,1.,getShadowMask()), d=max(vD+a*.05,0.), nv=max(dot(N,V),0.);
       // the bed seen through the water: the waves bend the look at it, and draw a bright net of light on it
       vec2 bp=vW.xz-N.xz*(.6+d*1.6); float net=1.-abs(n3(vec3(bp*1.5+w2.xy*.35,t*.4))*2.-1.); vec3 bed=vec3(.35,.31,.20)*(.82+.32*n3(vec3(bp*2.2,1.)))+vec3(.13,.14,.09)*pow(net,7.)*sh*smoothstep(.02,.3,vD);
       // what the water itself shows: darker where it is deep, and light comes through the side of a wave that leans to the sun
-      vec3 G=normalize(vec3(-16.,30.1,-31.)); vec3 body=mix(deep*vec3(.88,.95,.92),deep,smoothstep(.05,.75,d)); body*=mix(.72,1.,sh)*(1.+a*.07+dot(N.xz,normalize(vec2(-.46,-.89)))*.95); vec3 c=mix(body,bed*vec3(.82,.96,.90)*mix(.72,1.,sh),exp(-d*3.8)*.86);
+      vec3 G=normalize(vec3(-16.,30.1,-31.)); vec3 body=mix(deep*vec3(.88,.95,.92),deep,smoothstep(.05,.75,d)); body*=mix(.72,1.,sh)*(1.+a*.07+dot(N.xz,normalize(vec2(-.46,-.89)))*1.35); body+=vec3(.05,.13,.12)*max(wv.z,0.)*sh; vec3 c=mix(body,bed*vec3(.82,.96,.90)*mix(.72,1.,sh),exp(-d*3.8)*.86);
       // what lies on it: the sky with its clouds, the banks near the edge; little when looked at from above, much at a low angle
-      vec3 R=reflect(-V,N); R.y=abs(R.y); float fr=.025+.975*pow(1.-nv,5.); vec3 mir=above(R,1.2+2.2*smoothstep(8.,70.,dist)); mir=mix(mir,vec3(.33,.45,.27)*(.5+.6*low),(1.-smoothstep(.1,1.5,vD))*(1.-smoothstep(.05,.45,R.y))*.7);
+      vec3 R=reflect(-V,N); R.y=abs(R.y); float fr=.025+.975*pow(1.-nv,5.); vec3 mir=above(R,2.4+1.*smoothstep(8.,70.,dist)); mir=mix(mir,vec3(.33,.45,.27)*(.5+.6*low),(1.-smoothstep(.1,1.5,vD))*(1.-smoothstep(.05,.45,R.y))*.7);
       ${LOD.lite ? '' : 'if(uMirOn>.5){ vec4 mp=uMirM*vec4(vW.x,0.,vW.z,1.); vec4 mc=texture2D(uMir,mp.xy/mp.w+N.xz*vec2(.32,.5)*min(1.,9./dist)); mir=mix(mir,mc.rgb,clamp(mc.a,0.,1.)); }'}
-      c=mix(c,mir,min(fr*1.15,.9));
+      float un=dist<48.?under(vW.xz,R):0.; mir=mix(mir,vec3(.17,.12,.085)*(.55+.6*low),un*.85);
+      c=mix(c,mir,min(max(fr*1.15,un*.42),.9));
       // the sun breaks into small sparks on the steep sides of the small waves
       vec3 Ng=normalize(N+vec3(-w3.x,0.,-w3.y)*.13*calm+vec3(-w2.x,0.,-w2.y)*.05*calm); float gl=pow(max(dot(Ng,normalize(V+G)),0.),900.); float spark=texture2D(uWave,p*2.9+vec2(.11,-.31)*t).z; c+=sunC*gl*smoothstep(.56,.78,spark)*smoothstep(.54,.8,texture2D(uWave,mat2(.77,.64,-.64,.77)*p*.83+vec2(-.07,.12)*t).z)*(.95-.5*warm)*sh*calm;
-      vec3 low1=normalize(vec3(sun.x,max(sun.y,.05),sun.z)); float lane=pow(max(dot(normalize(N*vec3(2.2,1.,1.)),normalize(V+low1)),0.),110.); c+=sunC*lane*warm*(.85-.4*dusk)*sh;
+      vec3 low1=normalize(vec3(sun.x,max(sun.y,.05),sun.z)); float lane=pow(max(dot(normalize(N*vec3(2.2,1.,1.)),normalize(V+low1)),0.),110.); c+=sunC*lane*warm*(.85-.4*dusk)*sh*mix(.12+.6*smoothstep(.4,.8,w3.z*.5+.5+w2.z*.2),.5,smoothstep(20.,60.,dist));
       // foam only where the water meets the bank
-      float fine=w3.z*.5+.5, wash=vD-.045-.035*sin(t*.8+vW.x*.5+vW.z*.35)-w2.z*.02, lip=smoothstep(.055,.0,abs(wash))*(.45+.55*fine); c=mix(c,mix(low,vec3(.9,.93,.88),.5)*mix(.75,1.,sh),lip*.2*(1.-smoothstep(12.,40.,dist)));
+      float fine=w3.z*.5+.5, wash=vD-.045-.035*sin(t*.8+vW.x*.5+vW.z*.35)-w2.z*.02, lip=smoothstep(.055,.0,abs(wash))*(.45+.55*fine); c=mix(c,mix(low,vec3(.9,.93,.88),.5)*mix(.75,1.,sh),lip*.2*(1.-smoothstep(12.,40.,dist))); c=mix(c,vec3(.9,.94,.93)*mix(.7,1.,sh),rg.z*.75*smoothstep(.35,.75,fine*.8+w2.z*.25)*(1.-smoothstep(14.,34.,dist)));
       c=air(c,vec3(vW.x,max(vW.y,.0),vW.z),.0056);
       gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
@@ -301,3 +359,10 @@ export const plainWater = () => new T.ShaderMaterial({ side: T.DoubleSide, unifo
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }` });
+// the crown of a coconut palm: the young leaves stand, the old ones hang; each is a strip bent over its rib, and the leaflets are cut out of it while it is painted
+export function crown(k, t, len, wide, n, N, cs, sway) {
+  for (let i = 0; i < n; i++) { const a = i * 2.39996 + rnd(-0.15, 0.15), age = (i + 0.5) / n, L = len * rnd(0.9, 1.1) * (0.82 + 0.18 * Math.sin(age * 3.1)), up = mix(2.3, 0.1, age), fall = mix(1.5, 2.35, age), X = Math.cos(a), Z = Math.sin(a), seed = Math.floor(rnd(900)), roll = rnd(-0.25, 0.25), c = pick(cs), old = age > 0.86 ? 0.45 : 0;
+    const Q = v => [t[0] + X * L * v * (1 - 0.16 * v), t[1] + (up * v - fall * v * v) * len / 3, t[2] + Z * L * v * (1 - 0.16 * v)], at = (v, s) => { const p = Q(v), w = wide * (0.32 + 0.68 * Math.sin(Math.PI * Math.pow(clamp(v), 0.62) * 0.94)) * (v > 0.9 ? 1 - (v - 0.9) * 4 : 1), d = Math.abs(s) * w * (0.38 + 0.4 * v); return [p[0] - Z * s * w, p[1] - d + s * w * roll, p[2] + X * s * w]; };
+    const pos = [], nor = [], gp = [], put = (v, s) => { pos.push(...at(v, s)); nor.push(-Z * s * 0.45 + X * v * 0.3, 0.88, X * s * 0.45 + Z * v * 0.3); gp.push(s * 200, v * 200, seed, -30000); };
+    for (let j = 0; j < N; j++) { const v = j / N, w = (j + 1) / N; for (const s of [-1, 1]) for (const [y, x] of [[v, 0], [w, 0], [w, s], [v, 0], [w, s], [v, s]]) put(y, x); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('gp', new T.BufferAttribute(new Int16Array(gp), 4)); k.add(g, (x, y) => blend(c, '#c2b862', clamp((t[1] - y - 0.5) * 0.24 + old)), null, null, null, sway); } }

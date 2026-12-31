@@ -1,7 +1,7 @@
 // The journey: the page scrolls, the camera goes down the river from the source to the sea. The words stay ordinary HTML on top.
-import { T, U, MAT, LOD, plainWater, swell, v3, mix, smooth, clamp, stir, GLASS } from './lib.js';
+import { T, U, MAT, LOD, plainWater, swell, v3, mix, smooth, clamp, stir, roll, GLASS } from './lib.js';
 import { THINGS, players, SCENERY, HARBOUR, bed, hyacinths, pondLife, sail } from './things.js';
-import { crowd, settle, shown, forget } from './crowd.js';
+import { crowd, settle, shown, forget, weld } from './crowd.js';
 import { gather, sow, shadows } from './fields.js';
 import { atmosphere, glow } from './air.js';
 import { source } from './source.js';
@@ -85,7 +85,7 @@ function* build(canvas) {
   yield; wild = wildlife([[barn.m.g.localToWorld(v3(-3.5, 0.02, 4.9)), 1.2], [dock.m.g.localToWorld(v3(7.6, 0.74, 1.2)), 1.2]]); scene.add(wild.g);
   // the stage and the market boats have company: a landing, 2 ferries, an angler, 2 egrets by the bank and a row of ducks. x, z, turn, size; for a wide and for a tall window
   port = Object.entries({ quay: [[13.6, -11, 0.12, 1], [9.4, -7, 0.12, 0.78]], caster: [[-4.6, -21.4, 0.2, 0.95], [-5, -21.4, 0.2, 0.78]], rower: [[-8.6, -29, 0, 0.9], [-6.4, -27, 0, 0.78]], egrets: [[0, -15, 0, 1.25], [0, -37, 0, 1.5]], ducks: [[4.6, -5.4, 0.16, 0.72], [1.4, -1.6, 0.12, 0.5]], angler: [[-11.4, -17, -0.34, 0.72], [-6, -16, -0.24, 0.55]] }).map(([n, at]) => { const o = HARBOUR[n](); o.n = n; o.at = at; scene.add(o.g); return o; });
-  chunks = scene.children.flatMap(c => c.isGroup && !c.userData.key ? c.children : [c]).filter(c => c.userData.z !== undefined); yield; gather(scene); yield;
+  chunks = scene.children.flatMap(c => c.isGroup && !c.userData.key ? c.children : [c]).filter(c => c.userData.z !== undefined); yield; { const l = new Set(); scene.traverse(o => [o.geometry, o.userData.near, o.userData.far].forEach(g => g && l.add(g))); let n = 0; for (const g of l) { n += g.attributes.position ? g.attributes.position.count : 0; weld(g); if (n > 30000) { n = 0; yield; } } } gather(scene); yield;
   scene.matrixWorldAutoUpdate = false; crowd(scene, small); chunks.forEach(c => { c.updateMatrix(); c.matrixAutoUpdate = false; });
 }
 
@@ -210,14 +210,21 @@ const METER = /[?&]fps\b/.test(location.search), took2 = []; let board = null, s
 function meter(ms) { if (!(ms > 0) || ms > 1000) return; took2.push(ms); sum2 += ms; if (!board) { board = document.createElement('output'); board.style.cssText = 'position:fixed;left:8px;top:64px;z-index:99;padding:4px 9px;border-radius:8px;background:#201a14d9;color:#fff;font:600 13px/1.4 Inter,sans-serif;pointer-events:none'; document.body.appendChild(board); } if (sum2 < 2000) return; board.textContent = `${Math.round(took2.length / sum2 * 1000)} fps · slowest ${Math.round(Math.max(...took2))} ms · sharpness ${R.getPixelRatio().toFixed(1)} · step ${level}${flows === 'full' ? '' : ' · water ' + flows}`; took2.length = 0; sum2 = 0; }
 // 1 step coarser or finer
 let floor = 1; const tries = [];
+// a coarser picture is kept only if it helps: the mean time before and after are compared at the same place, and if nothing is won the sharpness comes back
+const SHARP = [2, 2, 1.7, 1.5, 1.35, 1.2], trial = { sum: 0, n: 0, was: 0, at: 0, open: false }; let hold = 5, again = 0;
+function judge(w, h) {
+  const mean = trial.sum / trial.n; trial.open = false; if (Math.abs(at - trial.at) > 0.12 || mean < 17.4 || mean < trial.was * 0.95) return;
+  hold = level - 1; trial.at = at; ratio = SHARP[Math.min(level, hold)]; frames = 0; slow = 16; trial.sum = trial.n = 0; calm = performance.now() + 400; R.setPixelRatio(ratio); R.setSize(w, h, false); if (shine) shine.draw(scene, cam); else R.render(scene, cam);
+}
 function step(to, w, h) {
-  const down = to > level; level = to; frames = 0; slow = 16; if (small) calm = performance.now() + 400; if (level === 4 && down) shadows(false); else if (level === 3 && !down) shadows(true); if (shine) shine.calm(level); if (!(level > (shine ? 0 : 1) || small)) return;
-  ratio = devicePixelRatio >= 2 && small ? [2, 2, 1.7, 1.5, 1.35, 1.2][level] : Math.max(0.75, ratio * (level > 3 ? 0.88 : 0.85));      // on a sharp small screen steps on the edges are seen at once
+  const down = to > level, dull = devicePixelRatio >= 2 && small; if (dull) { if (to === 5 && down && hold < 5 && again < 2 && Math.abs(at - trial.at) > 1) { hold = 5; again++; } trial.open = down && SHARP[Math.min(to, hold)] < SHARP[Math.min(level, hold)] && trial.n > 20; trial.was = trial.sum / (trial.n || 1); trial.at = trial.open ? at : trial.at; trial.sum = trial.n = 0; } level = to; frames = 0; slow = 16; if (small) calm = performance.now() + 400; if (level === 4 && down) shadows(false); else if (level === 3 && !down) shadows(true); if (shine) shine.calm(level); if (!(level > (shine ? 0 : 1) || small)) return;
+  ratio = dull ? SHARP[Math.min(level, hold)] : Math.max(0.75, ratio * (level > 3 ? 0.88 : 0.85));      // on a sharp small screen steps on the edges are seen at once
   R.setPixelRatio(ratio); R.setSize(w, h, false); if (shine) shine.draw(scene, cam); else R.render(scene, cam);      // a new size empties the canvas, so it is filled again at once, and by the same way: the other way needs all shaders anew, seconds of standing still
 }
 // a phone screen that shows 120 pictures a second gets 60, evenly: a pace that changes between 120 and 60 looks jerky. How quick the screen is, is read from the shortest gaps
 let raw = 0, twice = false; const gaps = [];
 function pace(now) { if (gaps.length < 40) { if (raw && now > raw) gaps.push(now - raw); raw = now; if (gaps.length === 40) { gaps.sort((a, b) => a - b); if (gaps[6] < 9.5) twice = true; } } return twice && now - last < 13; }
+const wet = (x, z) => ground(x, z) < -0.12;
 function frame(now) {
   raf = 0; if (!page && (!tale || !tale.isConnected)) return;
   if (page && now - last < (small ? 31 : 15)) { raf = requestAnimationFrame(frame); return; }      // behind the words it may be calmer
@@ -241,17 +248,18 @@ function frame(now) {
     if (bs.z === null || reduce || hid || Math.abs(d) > 95) { bs.z = aimZ; bs.v = 0; bs.turn = 0; bs.down = true; } else for (let i = 0; i < steps; i++) { const d = aimZ - bs.z, top = 4.5 + Math.abs(d) * 0.42; const way = d < 0 && d > -9 && bs.down ? 0 : clamp(d * 0.8, -top, top), t1 = bs.turn; if (way && Math.abs(d) > 1.5) bs.down = d > 0; bs.turn = clamp(t1 + (bs.down ? -ds : ds) * 0.7); bs.v += (way * (way < 0 ? smooth(0.35, 1, t1) : 1 - smooth(0, 0.65, t1)) - bs.v) * (1 - Math.exp(-ds * 1.4)); bs.z += bs.v * ds; if (bs.z > cz - 12) bs.z = cz - 12; }
     const lane = z => midX(z) + course(z) * half(z), bz = bs.z, x = lane(bz), slope = (lane(bz + 1.5) - lane(bz - 1.5)) / 3;
     boat.g.position.set(out ? tall ? 3.4 : 10 : x, 0.3, out ? 425 : bz); boat.g.rotation.set(0, -Math.atan2(1, slope) + 0.42 + Math.PI * smooth(0, 1, bs.turn), 0); boat.g.visible = out ? cz > 420 : !hid && cz - bz < 110; if (boat.g.visible) boat.act(clock, Math.abs(bs.v), U.wind.value, dt); }
-  stations.forEach((s, i) => { if (!s.shore) return; const near = Math.abs(at - i) < (level ? 1.15 : 1.4), see = clamp((0.45 - Math.abs(at - i)) / 0.3); s.shore.items.forEach((o, n) => { o.g.visible = near && ahead(o.g.position.z, -9, small ? 78 : 95); if (!o.g.visible) return; if (o.on) o.w += reduce ? 9 : dt; else o.w = 0; o.h = mix(o.h || 0, +(over === o.key || o.on), 1 - Math.exp(-dt * 3)); o.act(0, clock + n, o.w, o.h); const gone = target && target !== o && !o.stays && s.shore.items.includes(target) ? smooth(0, 0.75, focus) : 0; o.g.scale.setScalar(o.big * (1 - gone) + 0.0001); if (gone > 0.99) o.g.visible = false; }); if (Math.abs(at - i) < 0.7 || s.shore.shown) { s.shore.shown = Math.abs(at - i) < 0.7; label(s.shore, see, w, h); } if (s.shore.name === 'pond') { weed.g.visible = near; life.g.visible = near; more.g.visible = near; if (near) { weed.act(clock, [...s.shore.items, ...more.lots.filter(o => o.on)], tall, focus); more.act(clock, focus); life.act(clock, tall, h * ratio / 150); } } });
+  stations.forEach((s, i) => { if (!s.shore) return; const near = Math.abs(at - i) < (level ? 1.15 : 1.4), see = clamp((0.45 - Math.abs(at - i)) / 0.3); s.shore.items.forEach((o, n) => { o.g.visible = near && ahead(o.g.position.z, -9, small ? 78 : 95); if (!o.g.visible) return; if (o.on) o.w += reduce ? 9 : dt; else o.w = 0; o.h = mix(o.h || 0, +(over === o.key || o.on), 1 - Math.exp(-dt * 3)); o.act(0, clock + n, o.w, o.h); const gone = target && target !== o && !o.stays && s.shore.items.includes(target) ? smooth(0, 0.75, focus) : 0; o.g.scale.setScalar(o.big * (1 - gone) + 0.0001); if (gone > 0.99) o.g.visible = false; }); if (Math.abs(at - i) < 0.7 || s.shore.shown) { s.shore.shown = Math.abs(at - i) < 0.7; label(s.shore, see, w, h); } if (s.shore.name === 'pond') { weed.g.visible = near; life.g.visible = near; more.g.visible = near; if (near) { weed.act(clock, [...s.shore.items, ...more.lots.filter(o => o.on)], tall, focus, wet); more.act(clock, focus); life.act(clock, tall, h * ratio / 150); } } });
   sun.target.position.set(to.x, 0, to.z); const q = sun.shadow.camera, r = tall ? 17 : 21; if (q.right !== r) { Object.assign(q, { left: -r, right: r, top: r, bottom: -r }); q.updateProjectionMatrix(); } const g = 1.5; sun.target.position.x = Math.round(to.x / g) * g; sun.target.position.z = Math.round(to.z / g) * g; sun.position.copy(sun.target.position).add(tmp.set(-16, 30, 20)); 
-  R.shadowMap.needsUpdate = tick++ % (level > 2 ? 6 : level || small ? 4 : 1) === 0; sow(cam, sun); settle(scene); stir(cam, shown);
+  R.shadowMap.needsUpdate = tick++ % (level > 2 ? 6 : level || small ? 4 : 1) === 0; sow(cam, sun); settle(scene); stir(cam, shown); roll(R);
   if (tick % 12 === 1) clouds(); if (glass) { if (level < 1 && !reduce) glass(cam); else GLASS.uMirOn.value = 0; }
   haze.act(cam, h * ratio / 900, cz - 26);
   if (shine) drawn = shine.draw(scene, cam); else { R.render(scene, cam); drawn = null; }
   // on a phone the picture gets as sharp as the screen when the view has come to rest at a house or a project, and is quick again on the way
   if (small && !page && devicePixelRatio > 2 && crisp >= 0) { const rest = level < 3 && (gaze === 1 || focus === 1), late = crisp && now > calm && slow > 18.2 && frames > 36; if (rest && !late ? !crisp : crisp) { crisp = late ? -1 : +!crisp; frames = 0; slow = 16; calm = now + 500; R.setPixelRatio(crisp > 0 ? Math.min(devicePixelRatio, 2.6) : ratio); R.setSize(w, h, false); R.render(scene, cam); } }
   // a slow machine gets a coarser picture, not a slower page; and the sharp one comes back when there is room again
-  if (now - (frame.t || now) > 0 && document.visibilityState === 'visible') { const ms = now - frame.t; if (ms < 200 && now > calm) { slow = slow * 0.96 + Math.min(ms, 50) * 0.04; frames++; }
-    if (frames > (small ? 36 : 60) && slow > (small ? 18.2 : 20) && level < 5 && !(crisp > 0)) step(level + 1, w, h);
+  if (now - (frame.t || now) > 0 && document.visibilityState === 'visible') { const ms = now - frame.t; if (ms < 200 && now > calm) { slow = slow * 0.96 + Math.min(ms, 50) * 0.04; frames++; if (frames > 6) { trial.sum += Math.min(ms, 50); trial.n++; } }
+    if (trial.open && trial.n >= 40) judge(w, h);
+    if (!trial.open && frames > (small ? 36 : 60) && slow > (small ? 18.2 : 20) && level < 5 && !(crisp > 0)) step(level + 1, w, h);
     else if (small && level > floor && frames > 300 && slow < 17.4 && Math.abs(av) < 0.01 && !(crisp > 0)) { floor = Math.max(floor, (tries[level - 1] = (tries[level - 1] || 0) + 1) > 2 ? level : floor); if (level > floor) step(level - 1, w, h); } }
   if (METER) meter(now - frame.t);
   frame.t = now;
@@ -296,7 +304,7 @@ function stageFor(host) { if (!stageBox) { stageBox = document.createElement('di
 function go() { bandH = 0; measure(); if (resize) resize.disconnect(); resize = new ResizeObserver(measure); if (tale) resize.observe(tale); resize.observe(stageBox); frames = 0; frame.t = 0; last = performance.now(); calm = last + 4000; if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
 // once a shape is on the graphics chip its copy in the page's memory is let go; shapes that change every moment keep theirs
 let light = false;
-function lighten() { if (light) return; light = true; forget(); const drop = function () { this.array = null; }, f = g => { if (!g || g.userData.live) return; if (!g.boundingSphere) g.computeBoundingSphere(); for (const a of [...Object.values(g.attributes), g.index]) if (a && a.onUpload) a.onUpload(drop); }; scene.traverse(o => { f(o.geometry); f(o.userData.near); f(o.userData.far); }); R.domElement.addEventListener('webglcontextlost', () => { gone = true; quit('the graphics chip was reset'); }); }
+function lighten() { if (light) return; light = true; forget(); const drop = function () { this.array = null; }, short = function () { this.array = this.array.subarray(0, 0).slice(); }, f = g => { if (!g || g.userData.live) return; if (!g.boundingSphere) g.computeBoundingSphere(); for (const a of [...Object.values(g.attributes), g.index]) if (a && a.onUpload) a.onUpload(a === g.index ? short : drop); }; scene.traverse(o => { f(o.geometry); f(o.userData.near); f(o.userData.far); }); R.domElement.addEventListener('webglcontextlost', () => { gone = true; quit('the graphics chip was reset'); }); }
 let gone = false, working = false; const took = [], STEPS = 62;
 const soon = f => setTimeout(f, 0), idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 400 }) : f => setTimeout(f, 60), tell = part => window.dispatchEvent(new CustomEvent('river3d:load', { detail: part }));
 function work() {
@@ -345,7 +353,7 @@ function open() {
   looks = false; gaze = 0; all().forEach(o => { o.on = false; }); at = leave ? leave.i : null; go(); root.classList.add('is-drawn');
 }
 // everything goes to the graphics chip before the page is shown, so that nothing stutters on the way down
-function* warm() { R.setPixelRatio(1); R.setSize(96, 64, false); scene.traverse(o => { o.visible = true; }); hour(0); aim(1.5, 64); for (let i = 0; i < stations.length; i += 1) { pose(i); R.shadowMap.needsUpdate = i % 4 === 0; scene.traverse(o => { if (o.userData.far) o.geometry = i % 2 ? o.userData.near : o.userData.far; }); settle(scene); shine ? shine.draw(scene, cam) : R.render(scene, cam); yield; } }
+function* warm() { roll(R); R.setPixelRatio(1); R.setSize(96, 64, false); scene.traverse(o => { o.visible = true; }); hour(0); aim(1.5, 64); for (let i = 0; i < stations.length; i += 1) { pose(i); R.shadowMap.needsUpdate = i % 4 === 0; scene.traverse(o => { if (o.userData.far) o.geometry = i % 2 ? o.userData.near : o.userData.far; }); settle(scene); shine ? shine.draw(scene, cam) : R.render(scene, cam); yield; } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && started && (page || tale && !cold) && !raf) { last = performance.now(); frame.t = 0; raf = requestAnimationFrame(frame); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && tale && started && !cold) { wake(null); look(null); } });
 window.__river = { get at() { return at; }, get R() { return R; }, get river() { return river; }, get scene() { return scene; }, get cam() { return cam; }, get boat() { return boat && boat.g; }, get by() { return [...by.map(o => o.g), ...places.map(o => o.m.g)]; }, stations, info: () => drawn || R.info.render, wake, get ratio() { return ratio; }, get level() { return level; }, set rows(f) { rows = f; }, get want() { return lead; }, set want(v) { lead = v; }, jump(p) { at = p; }, look, behind, took, get flows() { return flows; }, get focus() { return focus; }, get gaze() { return gaze; } };

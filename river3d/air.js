@@ -1,5 +1,5 @@
 // What hangs in the air and in the light: dust, leaves on the wind, mist, smoke, shafts of sun, and the glow of the picture.
-import { T, U, DAY, NOISE, SKY, LOD, rnd, reseed, v3 } from './lib.js';
+import { T, U, DAY, NOISE, SKY, LOD, STIR, sized, rnd, reseed, v3 } from './lib.js';
 import { midX, half, ground, SMOKE } from './world.js';
 const V = `uniform float uTime; `, unis = more => ({ uTime: U.time, uNoise: U.noise, ...DAY, ...more });
 // a field that is always around the camera: each point has its place in a box that repeats
@@ -14,6 +14,20 @@ export function atmosphere() {
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` }); const p = new T.Points(q, m); p.frustumCulled = false; p.renderOrder = 8; g.add(p); g.userData.dust = m; }
+  // foam on the river. The first ones start at the edge of what stands or floats in it, go down with the current and burst; the others are flecks that ride the current in small groups, so that one sees the water go. No work for the processor: each point knows its own way
+  { const at = [], own = [], m1 = STIR.uA.value.length, many = LOD.low ? 26 : 44, groups = LOD.low ? 16 : 26; for (let i = 0; i < m1 * many; i++) { at.push(rnd(), rnd(), rnd()); own.push(i % m1, rnd()); }
+    for (let i = 0; i < groups; i++) { const x = rnd(), z = rnd(), n = 3 + Math.floor(rnd(7)); for (let j = 0; j < n; j++) { const a = rnd(6.283), r = Math.sqrt(rnd()) * 0.42; at.push(x + Math.cos(a) * r / 24, 0, z + Math.sin(a) * r * 2.1 / 30); own.push(-1, rnd()); } }
+    const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(at, 3)); q.setAttribute('own', new T.Float32BufferAttribute(own, 2));
+    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: unis({ ...STIR, uAhead: ahead, uTall: { value: 400 } }), vertexShader: `${V} attribute vec2 own; uniform vec3 uAhead; uniform vec4 uA[${m1}],uB[${m1}]; uniform int uN; uniform float uTall; varying float vA,vR; varying vec3 vW; ${WRAP}
+      void main(){ vec3 p=vec3(0.); float s=.03+.05*own.y*own.y, a=0.; int i=int(own.x+.5);
+        if(own.x<-.5){ p=wrap(position,vec3(24.,1.,30.),vec3(sin(uTime*.13+position.x*30.)*.5,0.,uTime*.62)); a=.55; }
+        else if(i<uN&&uB[i].x<0.&&uB[i].y>.25){ vec4 A=uA[i],B=uB[i]; float k=uTime*(.2+.14*own.y)+position.y*9., life=fract(k), c=fract(position.x+floor(k)*.618), g=c*6.2832; vec2 n=vec2(cos(g),sin(g)), h=A.xy+A.zw*clamp((fract(position.z+floor(k)*.38)*2.-1.),-1.,1.)*step(.3,own.y); if(own.y<.3) h=A.xy+A.zw*sign(dot(n,A.zw)+1e-4);
+          p.xz=h+n*(B.z*1.24+.03+.22*life)+vec2(sin(k*5.+position.z*6.)*.08*life,life*(1.1+.9*own.y)); a=smoothstep(0.,.08,life)*(1.-life)*1.1*min(B.y*1.5,1.); s*=1.+life*.5; }
+        p.y=.015; vec4 w=viewMatrix*vec4(p,1.); float d=-w.z; vA=a*smoothstep(1.5,4.,d)*(1.-smoothstep(16.,30.,d)); float px=s*projectionMatrix[1][1]*uTall/max(d,.5); vA*=min(px/1.6,1.); vR=px; vW=p; gl_PointSize=max(px,1.6); gl_Position=vA<.01?vec4(2.,2.,2.,1.):projectionMatrix*w; }`,
+      fragmentShader: `varying float vA,vR; varying vec3 vW; ${SKY} void main(){ vec2 q=gl_PointCoord*2.-1.; q.y*=1.5; float r=length(q); if(r>1.) discard; float ring=mix(1.,.45+.55*smoothstep(.35,.8,r),smoothstep(4.,9.,vR)); vec3 c=mix(vec3(.93,.96,.95),low+.18,.35+.3*warm); gl_FragColor=vec4(air(c,vW,.0056),vA*ring*(1.-smoothstep(.7,1.,r)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }` }); const p = new T.Points(q, m); sized(p); p.renderOrder = 5; g.add(p); }
   // leaves on the wind; over the lotus pond they are petals
   { const n = LOD.low ? 24 : 64, q = new T.InstancedBufferGeometry(), s = []; for (let i = 0; i < n; i++) s.push(rnd(), rnd(), rnd(), rnd()); q.setAttribute('position', new T.Float32BufferAttribute([0, 1, 2, 3, 4].flatMap(i => [-1, 1].flatMap(s => { const e = v => [s * 0.36 * Math.sin(3.1416 * Math.pow(v, 0.85)), 0.12 * Math.sin(3.1416 * v), v * 2 - 1], m = v => [0, 0, v * 2 - 1], a = i / 5, b = (i + 1) / 5; return [...m(a), ...e(a), ...e(b), ...m(a), ...e(b), ...m(b)]; })), 3)); q.setAttribute('seed', new T.InstancedBufferAttribute(new Float32Array(s), 4)); q.instanceCount = n;
     const m = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: unis({ uAhead: ahead, uPetal: petal }), vertexShader: `${V} attribute vec4 seed; uniform vec3 uAhead; varying float vL,vS; varying vec3 vW; ${WRAP} void main(){ float t=uTime*(.7+seed.w*.5)+seed.x*60.; vec3 c=wrap(seed.xyz,vec3(26.,9.,28.),vec3(uTime*.55+sin(t*.8)*.8,-uTime*(.34+seed.w*.22),cos(t*.6)*.7)); float sink=.34+seed.w*.22, lie=max(2.2-c.y,0.)/sink, on=smoothstep(0.,.5,lie); c.y=max(c.y-2.2,0.)+.03; c.x-=lie*.55; c.z+=lie*.3; t-=lie*(.7+seed.w*.5); float a=mix(t*1.3,0.,on),b=mix(t*.9+seed.y*6.,.06*sin(uTime*1.3+seed.x*40.),on); mat3 A=mat3(cos(a),sin(a),0.,-sin(a),cos(a),0.,0.,0.,1.), B=mat3(1.,0.,0.,0.,cos(b),sin(b),0.,-sin(b),cos(b)); vec3 e=c-cameraPosition; float k=smoothstep(4.,8.,length(e))*smoothstep(2.2/sink,2.2/sink-1.2,lie)*(.075+.05*seed.w); vec3 p=c+A*(B*position)*k; vL=abs((A*(B*vec3(0.,1.,0.))).y); vS=seed.w; vW=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
@@ -24,7 +38,7 @@ export function atmosphere() {
   // soft clouds that face the reader: mist that lies on the river, spray of the waterfall, smoke of the cooking fires
   { const list = [], put = (x, y, z, w, h, a, rise, ph, kind) => list.push([x, y, z, w, h, a, rise, ph, kind]);
     for (let z = -46; z < 470; z += LOD.low ? 26 : 15) put(midX(z) + rnd(-0.7, 0.7) * half(z), 1.0, z, rnd(11, 19), rnd(2.2, 3.6), z < 60 ? 0.5 : z > 400 ? 0.42 : 0.3, 0, rnd(), 0);
-    for (let i = 0; i < (LOD.low ? 10 : 20); i++) put(midX(-61) + rnd(-3, 3), 0, -61 + rnd(-1, 4), 4, 4, 0.5, 5.5, i / (LOD.low ? 10 : 20), 1);
+    for (let i = 0; i < (LOD.low ? 10 : 20); i++) put(midX(-61) + rnd(-3.6, 3.6), 0, -59 + rnd(-1, 4), 4, 4, 0.62, 5, i / (LOD.low ? 10 : 20), 1);
     SMOKE.slice(0, LOD.low ? 5 : 10).forEach(([x, y, z]) => { const n = LOD.low ? 5 : 8; for (let i = 0; i < n; i++) put(x, y, z, 1.5, 1.5, 0.34, 6.5, i / n, 2); });
     const q = new T.InstancedBufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); q.setIndex([0, 1, 2, 0, 2, 3]); q.setAttribute('at', new T.InstancedBufferAttribute(new Float32Array(list.flatMap(l => l.slice(0, 3))), 3)); q.setAttribute('sz', new T.InstancedBufferAttribute(new Float32Array(list.flatMap(l => [l[3], l[4], l[5], l[6]])), 4)); q.setAttribute('ph', new T.InstancedBufferAttribute(new Float32Array(list.flatMap(l => [l[7], l[8]])), 2)); q.instanceCount = list.length;
     const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: unis(), vertexShader: `${V} attribute vec3 at; attribute vec4 sz; attribute vec2 ph; varying vec2 vU,vQ; varying float vA,vK; varying vec3 vW; void main(){ float t=fract(uTime*(ph.y>1.5?.075:.2)+ph.x); vec3 c=at; vec2 s=sz.xy; float a=sz.z; if(ph.y>.5){ c.y+=t*sz.w; c.x+=(ph.y>1.5?t*t*3.2+sin(uTime*.5+t*5.)*.25*t:(ph.x-.5)*t*4.); s*=(ph.y>1.5?.35:.6)+t*1.5; a*=sin(3.1416*pow(t,.6)); } else c.x+=sin(uTime*.05+ph.x*6.)*3.;

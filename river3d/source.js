@@ -1,5 +1,5 @@
 // The source of the river: a wall of rock in 4 steps, green on its ledges, and the water that falls over it.
-import { T, Kit, MAT, KIND, NOISE, SKY, LOD, U, DAY, paint, blend, clamp, mix, smooth, rnd, reseed, v3, stirrer } from './lib.js';
+import { T, Kit, MAT, KIND, NOISE, SKY, LOD, U, DAY, paint, blend, clamp, mix, smooth, rnd, reseed, v3, stirrer, drops } from './lib.js';
 import { midX, noise, ground, PLANT } from './world.js';
 const STEP = 4.3, n2 = (hi, lo) => LOD.low ? lo : hi;
 
@@ -21,10 +21,10 @@ export function source() {
 
   const leaf = paint({ sway: 1, air: 0.0036 }), sprig = paint({ sway: 1, sprig: 1, air: 0.0036 });
   // green: bushes and hanging plants on the ledges, trees along the edge
-  { const put = { tree: [], bush: [], bamboo: [], vine: [] }; let x, y;
-    for (let i = 0; i < n2(150, 70); i++) { x = rnd(-34, 34); const s = 1 + Math.floor(rnd(4)); y = s * STEP - wavy(x) - 0.12; if (Math.abs(x) < 3.6 || y < 1 || y > top(x) - 1) continue; const z = face(x, y); if (i % 3) put.bush.push([x, y - 0.1, z + 0.35, rnd(0.35, 0.95)]); else put.vine.push([x, y + 0.1, z + 0.55, rnd(0.7, 1.35)]); }
-    for (let i = 0; i < n2(64, 32); i++) { x = rnd(-36, 36); if (Math.abs(x) < 4) continue; const t = top(x); put[i % 5 === 0 ? 'bamboo' : 'tree'].push([x, t - 0.1, face(x, t) - rnd(0.4, 6.5), rnd(0.65, 1.35)]); }
-    for (let i = 0; i < n2(46, 22); i++) { x = rnd(-35, 35); if (Math.abs(x) < 3.4) continue; const t = top(x); put.bush.push([x, t - 0.15, face(x, t) - rnd(-0.3, 1.4), rnd(0.6, 1.3)]); }
+  { const put = { tree: [], bush: [], bamboo: [], vine: [] }, side = x => Math.abs(x - 5.7) < 1.7; let x, y;      // side: where the small stream comes down, nothing grows
+    for (let i = 0; i < n2(150, 70); i++) { x = rnd(-34, 34); const s = 1 + Math.floor(rnd(4)); y = s * STEP - wavy(x) - 0.12; if (Math.abs(x) < 3.6 || side(x) || y < 1 || y > top(x) - 1) continue; const z = face(x, y); if (i % 3) put.bush.push([x, y - 0.1, z + 0.35, rnd(0.35, 0.95)]); else put.vine.push([x, y + 0.1, z + 0.55, rnd(0.7, 1.35)]); }
+    for (let i = 0; i < n2(64, 32); i++) { x = rnd(-36, 36); if (Math.abs(x) < 4 || side(x)) continue; const t = top(x); put[i % 5 === 0 ? 'bamboo' : 'tree'].push([x, t - 0.1, face(x, t) - rnd(0.4, 6.5), rnd(0.65, 1.35)]); }
+    for (let i = 0; i < n2(46, 22); i++) { x = rnd(-35, 35); if (Math.abs(x) < 3.4 || side(x)) continue; const t = top(x); put.bush.push([x, t - 0.15, face(x, t) - rnd(-0.3, 1.4), rnd(0.6, 1.3)]); }
     PLANT.vine ||= () => { reseed(931); const k = new Kit(); for (let i = 0; i < n2(5, 3); i++) { const X = rnd(-0.55, 0.55), L = rnd(1.1, 2.6); k.as('leaf').sheet((u, v) => [X + (u - 0.5) * 0.3 * (1 - v * 0.6) * (1 + 0.5 * Math.sin(v * 29 + i)), -v * L, 0.12 * Math.sin(v * 5 + i) + Math.abs(u - 0.5) * -0.12], 4, n2(16, 9), (u, v) => blend(blend('#47783e', '#8fb653', v), '#c3cc72', Math.floor(v * 24 + u * 3) % 3 === 0 ? 0.35 : 0), (X, Y) => -Y * 0.03); } return k.geo(true); };
     const M = new T.Matrix4(), Q = new T.Quaternion(), UP = v3(0, 1, 0), C = new T.Color(); for (const [name, l] of Object.entries(put)) { const m = new T.InstancedMesh(PLANT[name](0.5), name === 'tree' || name === 'bush' ? sprig : leaf, l.length); l.forEach(([a, b, z, s], i) => { M.compose(v3(fx + a, b, z), Q.setFromAxisAngle(UP, name === 'vine' ? 0 : rnd(6.283)), v3(s, s, s)); m.setMatrixAt(i, M); m.setColorAt(i, C.set('#ffffff').multiplyScalar(rnd(0.82, 1.08))); }); m.computeBoundingSphere(); m.castShadow = name === 'tree' || name === 'bush'; g.add(m); } }
 
@@ -46,7 +46,10 @@ export function source() {
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const q = j / nv, U = i / nu * 2 - 1, w = mix(w0, w1, smooth(0, 1, q)); let Z = 0, h = 0; for (let d = -1; d <= 1; d++) { const I = clamp(i + d, 0, nu); Z += z[I][j] / 3; for (let e = -2; e <= 1; e++) h = Math.max(h, hit[I][clamp(j + e, 0, nv)]); } p.push(fx + x0 + U * w + 0.22 * Math.sin(q * 6 + x0), mix(y0, y1, q) + (j < 2 ? 0.15 : 0), Z); f.push(x0 + U * w, (y0 - y1) * q, U, h + smooth(0.93, 1, q)); }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); }
     const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(p, 3)); q.setAttribute('fl', new T.Float32BufferAttribute(f, 4)); q.setIndex(ix); const m = new T.Mesh(q, mat); m.renderOrder = 2; g.add(m); };
-  fall(0, 2.5, 3.9, top(0) + 0.1, -0.1, 16); fall(-0.7, 1.3, 2.1, top(0) + 0.15, -0.1, 8, 1.1); fall(1.1, 0.8, 1.5, top(0) + 0.12, -0.1, 6, 0.9); fall(-5.4, 0.22, 0.6, 12.6, 0.2, 4); fall(5.7, 0.28, 0.75, 9.2, 0.2, 4); fall(-10.5, 0.16, 0.42, top(-10.5) + 0.1, 1.4, 3);
+  fall(0, 2.5, 3.9, top(0) + 0.1, -0.1, 16); fall(-0.7, 1.3, 2.1, top(0) + 0.15, -0.1, 8, 1.1); fall(1.1, 0.8, 1.5, top(0) + 0.12, -0.1, 6, 0.9); fall(5.7, 0.34, 0.85, top(5.7) + 0.08, -0.2, 5);      // a small stream beside it: it too comes over the edge at the top and ends among the rocks
   stirrer(g, 3, 0.6, 1.6).position.set(fx, 0, -57.4);
+  // it breaks into drops on the way down and at the foot, and the foam goes down the river
+  { const l = [], N = LOD.low ? 1 : 2; for (let i = 0; i < 170 * N; i++) { const s = rnd(-1, 1), up = rnd(2.4, 6.8); l.push([fx + s * 3.6, 0.1, -57 + rnd(-0.5, 0.9), s * rnd(0.4, 2.2), up, rnd(0.3, 2.6), up / 4.9 + 0.1, rnd(0.09, 0.27), 0, 0]); }; for (let i = 0; i < 60 * N; i++) { const y = rnd(2.5, 12), x = rnd(-3, 3); l.push([fx + x, y, face(x, y) + rnd(0.5, 1.1), rnd(-0.3, 0.3), 0.3, rnd(0.4, 1.4), Math.sqrt(y / 4.9), rnd(0.09, 0.22), 0, 0]); } for (let i = 0; i < 120 * N; i++) l.push([fx + rnd(-4, 4), 0.05, -57 + rnd(-0.5, 1.2), rnd(-0.3, 0.3), 0, rnd(0.7, 1.7), rnd(3, 7), rnd(0.12, 0.34), 0, 1]);
+    for (const [x, y] of [[5.7, 0.6]]) for (let i = 0; i < 14 * N; i++) l.push([fx + x + rnd(-0.5, 0.5), y, face(x, y) + 0.5, rnd(-0.8, 0.8), rnd(1.4, 3.2), rnd(0.2, 1.4), rnd(0.6, 0.9), rnd(0.05, 0.12), 0, 0]); g.add(drops(l, [1, 1, 1])); }
   return { g };
 }
