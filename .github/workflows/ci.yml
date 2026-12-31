@@ -45,7 +45,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: ./site
+          path: ./stay-tuned   # the whole site rests behind 1 plain page for now; ./site shows it again
 
   deploy:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
